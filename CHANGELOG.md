@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+- Add brand discovery and Google integration resources, including GA4 and Search Console.
+- Support Grok, cron schedules, immediate tracker runs and the current mention markets.
+- Refresh nullable response fields and typed errors for rate limits and missing saved brands.
+
 ## 0.1.0 — 2026-09-20
 
 - Initial TypeScript SDK generated from Trackee's public OpenAPI contract.

@@ -285,3 +285,23 @@ describe('retries and cancellation', () => {
     expect(vi.getTimerCount()).toBe(0);
   });
 });
+
+it('routes discovery and Search Console requests and accepts cron-only Grok trackers', async () => {
+  const requests: Request[] = [];
+  const client = makeClient(async (input) => {
+    requests.push(input as Request);
+    return json({ success: true });
+  });
+  await client.brandDiscoveries.create({ body: { brand_id: 'brand' } });
+  await client.integrations.gsc.queries({ path: { id: 'connection' }, query: { segment: 'climbing' } });
+  await client.trackers.create({
+    body: { brandId: 'brand', cronExpression: '0 9 * * *', timezone: 'UTC', engines: ['grok'], runNow: true },
+  });
+  expect(requests.map((r) => new URL(r.url).pathname)).toEqual([
+    '/v1/brand-discoveries/',
+    '/v1/integrations/connection/gsc/queries',
+    '/v1/trackers/',
+  ]);
+  expect(new URL(requests[1]!.url).searchParams.get('segment')).toBe('climbing');
+  expect(await requests[2]!.json()).toMatchObject({ engines: ['grok'], runNow: true });
+});

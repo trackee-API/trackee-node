@@ -91,26 +91,30 @@ await request; // Rejects with APIUserAbortError
 
 ## Resources
 
-All 50 operations in the current API contract are available:
+All 64 operations in the current API contract are available:
 
-| Resource                                                                             | Methods                                                             |
-| ------------------------------------------------------------------------------------ | ------------------------------------------------------------------- |
-| `health`                                                                             | `check`, `verifyAccessKey`                                          |
-| `usage`                                                                              | `get`                                                               |
-| `brands`                                                                             | `create`, `list`, `get`, `update`, `delete`, `timeline`, `overview` |
-| `brands.prompts`                                                                     | `get`, `set`                                                        |
-| `brands.competitors`                                                                 | `get`, `set`                                                        |
-| `brands.keywords`                                                                    | `get`, `set`                                                        |
-| `trackers`                                                                           | `create`, `list`, `get`, `update`, `delete`, `run`                  |
-| `scans`                                                                              | `create`, `list`, `get`                                             |
-| `notifications`                                                                      | `create`, `list`, `get`, `update`, `delete`, `rotateSecret`, `test` |
-| `prompts`                                                                            | `run`                                                               |
-| `models`                                                                             | `list`                                                              |
-| `snapshots`                                                                          | `query`                                                             |
-| `mentions`                                                                           | `get`, `history`                                                    |
-| `rank`, `keywords`, `keywordIdeas`, `aiKeywordVolume`                                | `get`                                                               |
-| `visibility`, `alerts`, `recommendations`                                            | `get`                                                               |
-| `backlinks`, `domainOverview`, `rankedKeywords`, `audit`, `citations`, `competitors` | `get`                                                               |
+| Resource                                                                             | Methods                                                                   |
+| ------------------------------------------------------------------------------------ | ------------------------------------------------------------------------- |
+| `health`                                                                             | `check`, `verifyAccessKey`                                                |
+| `usage`                                                                              | `get`                                                                     |
+| `brands`                                                                             | `create`, `list`, `get`, `update`, `delete`, `timeline`, `overview`       |
+| `brands.prompts`                                                                     | `get`, `set`                                                              |
+| `brands.competitors`                                                                 | `get`, `set`                                                              |
+| `brands.keywords`                                                                    | `get`, `set`                                                              |
+| `brandDiscoveries`                                                                   | `create`, `get`                                                           |
+| `integrations`                                                                       | `createConnectLink`, `list`, `get`, `update`, `delete`                    |
+| `integrations.ga4`                                                                   | `listProperties`, `traffic`                                               |
+| `integrations.gsc`                                                                   | `listSites`, `queries`, `trackAsPrompt`, `trackAsKeyword`, `listSitemaps` |
+| `trackers`                                                                           | `create`, `list`, `get`, `update`, `delete`, `run`                        |
+| `scans`                                                                              | `create`, `list`, `get`                                                   |
+| `notifications`                                                                      | `create`, `list`, `get`, `update`, `delete`, `rotateSecret`, `test`       |
+| `prompts`                                                                            | `run`                                                                     |
+| `models`                                                                             | `list`                                                                    |
+| `snapshots`                                                                          | `query`                                                                   |
+| `mentions`                                                                           | `get`, `history`                                                          |
+| `rank`, `keywords`, `keywordIdeas`, `aiKeywordVolume`                                | `get`                                                                     |
+| `visibility`, `alerts`, `recommendations`                                            | `get`                                                                     |
+| `backlinks`, `domainOverview`, `rankedKeywords`, `audit`, `citations`, `competitors` | `get`                                                                     |
 
 Parameters are grouped under `body`, `path`, `query`, and `headers`:
 
@@ -180,7 +184,7 @@ pnpm check
 
 For current local routes, run the API's `generate:openapi` script with an absolute output path, then import that file here. New operation IDs must be assigned a resource path in `openapi-ts.config.ts`; generation fails if any mapping is missing.
 
-`scripts/normalize-spec.ts` converts Fastify's nullable type arrays to OpenAPI 3.0 `nullable` schemas during generation. This preserves useful TypeScript unions without changing the raw contract. Generated files under `src/generated` must not be edited by hand. Keep the contract and generated files together when committing.
+`scripts/normalize-spec.ts` supports older exports by converting Fastify's nullable type arrays to OpenAPI 3.0 `nullable` schemas during generation. This preserves useful TypeScript unions without changing the raw contract. Generated files under `src/generated` must not be edited by hand. Keep the contract and generated files together when committing.
 
 ### Local package verification and releases
 

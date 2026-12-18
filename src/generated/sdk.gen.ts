@@ -2,7 +2,7 @@
 
 import type { Client, ClientMeta, Options as Options2, RequestResult, TDataShape } from './client';
 import { client } from './client.gen';
-import type { DeleteV1BrandsByIdData, DeleteV1BrandsByIdErrors, DeleteV1BrandsByIdResponses, DeleteV1NotificationsByIdData, DeleteV1NotificationsByIdErrors, DeleteV1NotificationsByIdResponses, DeleteV1TrackersByIdData, DeleteV1TrackersByIdErrors, DeleteV1TrackersByIdResponses, GetV1AlertsData, GetV1AlertsErrors, GetV1AlertsResponses, GetV1BrandsByIdCompetitorsData, GetV1BrandsByIdCompetitorsErrors, GetV1BrandsByIdCompetitorsResponses, GetV1BrandsByIdData, GetV1BrandsByIdErrors, GetV1BrandsByIdKeywordsData, GetV1BrandsByIdKeywordsErrors, GetV1BrandsByIdKeywordsResponses, GetV1BrandsByIdOverviewData, GetV1BrandsByIdOverviewErrors, GetV1BrandsByIdOverviewResponses, GetV1BrandsByIdPromptsData, GetV1BrandsByIdPromptsErrors, GetV1BrandsByIdPromptsResponses, GetV1BrandsByIdResponses, GetV1BrandsByIdTimelineData, GetV1BrandsByIdTimelineErrors, GetV1BrandsByIdTimelineResponses, GetV1BrandsData, GetV1BrandsErrors, GetV1BrandsResponses, GetV1HealthAuthData, GetV1HealthAuthResponses, GetV1HealthData, GetV1HealthResponses, GetV1ModelsData, GetV1ModelsErrors, GetV1ModelsResponses, GetV1NotificationsByIdData, GetV1NotificationsByIdErrors, GetV1NotificationsByIdResponses, GetV1NotificationsData, GetV1NotificationsErrors, GetV1NotificationsResponses, GetV1ScansByIdData, GetV1ScansByIdErrors, GetV1ScansByIdResponses, GetV1ScansData, GetV1ScansErrors, GetV1ScansResponses, GetV1SnapshotsData, GetV1SnapshotsErrors, GetV1SnapshotsResponses, GetV1TrackersByIdData, GetV1TrackersByIdErrors, GetV1TrackersByIdResponses, GetV1TrackersData, GetV1TrackersErrors, GetV1TrackersResponses, GetV1UsageData, GetV1UsageErrors, GetV1UsageResponses, PatchV1BrandsByIdData, PatchV1BrandsByIdErrors, PatchV1BrandsByIdResponses, PatchV1NotificationsByIdData, PatchV1NotificationsByIdErrors, PatchV1NotificationsByIdResponses, PatchV1TrackersByIdData, PatchV1TrackersByIdErrors, PatchV1TrackersByIdResponses, PostV1AiKeywordVolumeData, PostV1AiKeywordVolumeErrors, PostV1AiKeywordVolumeResponses, PostV1AuditData, PostV1AuditErrors, PostV1AuditResponses, PostV1BacklinksData, PostV1BacklinksErrors, PostV1BacklinksResponses, PostV1BrandsData, PostV1BrandsErrors, PostV1BrandsResponses, PostV1CitationsData, PostV1CitationsErrors, PostV1CitationsResponses, PostV1CompetitorsData, PostV1CompetitorsErrors, PostV1CompetitorsResponses, PostV1DomainOverviewData, PostV1DomainOverviewErrors, PostV1DomainOverviewResponses, PostV1KeywordIdeasData, PostV1KeywordIdeasErrors, PostV1KeywordIdeasResponses, PostV1KeywordsData, PostV1KeywordsErrors, PostV1KeywordsResponses, PostV1MentionsData, PostV1MentionsErrors, PostV1MentionsHistoryData, PostV1MentionsHistoryErrors, PostV1MentionsHistoryResponses, PostV1MentionsResponses, PostV1NotificationsByIdRotateSecretData, PostV1NotificationsByIdRotateSecretErrors, PostV1NotificationsByIdRotateSecretResponses, PostV1NotificationsByIdTestData, PostV1NotificationsByIdTestErrors, PostV1NotificationsByIdTestResponses, PostV1NotificationsData, PostV1NotificationsErrors, PostV1NotificationsResponses, PostV1PromptsRunData, PostV1PromptsRunErrors, PostV1PromptsRunResponses, PostV1RankData, PostV1RankedKeywordsData, PostV1RankedKeywordsErrors, PostV1RankedKeywordsResponses, PostV1RankErrors, PostV1RankResponses, PostV1RecommendationsData, PostV1RecommendationsErrors, PostV1RecommendationsResponses, PostV1ScansData, PostV1ScansErrors, PostV1ScansResponses, PostV1TrackersByIdRunData, PostV1TrackersByIdRunErrors, PostV1TrackersByIdRunResponses, PostV1TrackersData, PostV1TrackersErrors, PostV1TrackersResponses, PostV1VisibilityData, PostV1VisibilityErrors, PostV1VisibilityResponses, PutV1BrandsByIdCompetitorsData, PutV1BrandsByIdCompetitorsErrors, PutV1BrandsByIdCompetitorsResponses, PutV1BrandsByIdKeywordsData, PutV1BrandsByIdKeywordsErrors, PutV1BrandsByIdKeywordsResponses, PutV1BrandsByIdPromptsData, PutV1BrandsByIdPromptsErrors, PutV1BrandsByIdPromptsResponses } from './types.gen';
+import type { DeleteV1BrandsByIdData, DeleteV1BrandsByIdErrors, DeleteV1BrandsByIdResponses, DeleteV1IntegrationsByIdData, DeleteV1IntegrationsByIdErrors, DeleteV1IntegrationsByIdResponses, DeleteV1NotificationsByIdData, DeleteV1NotificationsByIdErrors, DeleteV1NotificationsByIdResponses, DeleteV1TrackersByIdData, DeleteV1TrackersByIdErrors, DeleteV1TrackersByIdResponses, GetV1AlertsData, GetV1AlertsErrors, GetV1AlertsResponses, GetV1BrandDiscoveriesByIdData, GetV1BrandDiscoveriesByIdErrors, GetV1BrandDiscoveriesByIdResponses, GetV1BrandsByIdCompetitorsData, GetV1BrandsByIdCompetitorsErrors, GetV1BrandsByIdCompetitorsResponses, GetV1BrandsByIdData, GetV1BrandsByIdErrors, GetV1BrandsByIdKeywordsData, GetV1BrandsByIdKeywordsErrors, GetV1BrandsByIdKeywordsResponses, GetV1BrandsByIdOverviewData, GetV1BrandsByIdOverviewErrors, GetV1BrandsByIdOverviewResponses, GetV1BrandsByIdPromptsData, GetV1BrandsByIdPromptsErrors, GetV1BrandsByIdPromptsResponses, GetV1BrandsByIdResponses, GetV1BrandsByIdTimelineData, GetV1BrandsByIdTimelineErrors, GetV1BrandsByIdTimelineResponses, GetV1BrandsData, GetV1BrandsErrors, GetV1BrandsResponses, GetV1HealthAuthData, GetV1HealthAuthErrors, GetV1HealthAuthResponses, GetV1HealthData, GetV1HealthErrors, GetV1HealthResponses, GetV1IntegrationsByIdData, GetV1IntegrationsByIdErrors, GetV1IntegrationsByIdGa4PropertiesData, GetV1IntegrationsByIdGa4PropertiesErrors, GetV1IntegrationsByIdGa4PropertiesResponses, GetV1IntegrationsByIdGa4TrafficData, GetV1IntegrationsByIdGa4TrafficErrors, GetV1IntegrationsByIdGa4TrafficResponses, GetV1IntegrationsByIdGscQueriesData, GetV1IntegrationsByIdGscQueriesErrors, GetV1IntegrationsByIdGscQueriesResponses, GetV1IntegrationsByIdGscSitemapsData, GetV1IntegrationsByIdGscSitemapsErrors, GetV1IntegrationsByIdGscSitemapsResponses, GetV1IntegrationsByIdGscSitesData, GetV1IntegrationsByIdGscSitesErrors, GetV1IntegrationsByIdGscSitesResponses, GetV1IntegrationsByIdResponses, GetV1IntegrationsData, GetV1IntegrationsErrors, GetV1IntegrationsResponses, GetV1ModelsData, GetV1ModelsErrors, GetV1ModelsResponses, GetV1NotificationsByIdData, GetV1NotificationsByIdErrors, GetV1NotificationsByIdResponses, GetV1NotificationsData, GetV1NotificationsErrors, GetV1NotificationsResponses, GetV1ScansByIdData, GetV1ScansByIdErrors, GetV1ScansByIdResponses, GetV1ScansData, GetV1ScansErrors, GetV1ScansResponses, GetV1SnapshotsData, GetV1SnapshotsErrors, GetV1SnapshotsResponses, GetV1TrackersByIdData, GetV1TrackersByIdErrors, GetV1TrackersByIdResponses, GetV1TrackersData, GetV1TrackersErrors, GetV1TrackersResponses, GetV1UsageData, GetV1UsageErrors, GetV1UsageResponses, PatchV1BrandsByIdData, PatchV1BrandsByIdErrors, PatchV1BrandsByIdResponses, PatchV1IntegrationsByIdData, PatchV1IntegrationsByIdErrors, PatchV1IntegrationsByIdResponses, PatchV1NotificationsByIdData, PatchV1NotificationsByIdErrors, PatchV1NotificationsByIdResponses, PatchV1TrackersByIdData, PatchV1TrackersByIdErrors, PatchV1TrackersByIdResponses, PostV1AiKeywordVolumeData, PostV1AiKeywordVolumeErrors, PostV1AiKeywordVolumeResponses, PostV1AuditData, PostV1AuditErrors, PostV1AuditResponses, PostV1BacklinksData, PostV1BacklinksErrors, PostV1BacklinksResponses, PostV1BrandDiscoveriesData, PostV1BrandDiscoveriesErrors, PostV1BrandDiscoveriesResponses, PostV1BrandsData, PostV1BrandsErrors, PostV1BrandsResponses, PostV1CitationsData, PostV1CitationsErrors, PostV1CitationsResponses, PostV1CompetitorsData, PostV1CompetitorsErrors, PostV1CompetitorsResponses, PostV1DomainOverviewData, PostV1DomainOverviewErrors, PostV1DomainOverviewResponses, PostV1IntegrationsByIdGscTrackAsKeywordData, PostV1IntegrationsByIdGscTrackAsKeywordErrors, PostV1IntegrationsByIdGscTrackAsKeywordResponses, PostV1IntegrationsByIdGscTrackAsPromptData, PostV1IntegrationsByIdGscTrackAsPromptErrors, PostV1IntegrationsByIdGscTrackAsPromptResponses, PostV1IntegrationsConnectLinkData, PostV1IntegrationsConnectLinkErrors, PostV1IntegrationsConnectLinkResponses, PostV1KeywordIdeasData, PostV1KeywordIdeasErrors, PostV1KeywordIdeasResponses, PostV1KeywordsData, PostV1KeywordsErrors, PostV1KeywordsResponses, PostV1MentionsData, PostV1MentionsErrors, PostV1MentionsHistoryData, PostV1MentionsHistoryErrors, PostV1MentionsHistoryResponses, PostV1MentionsResponses, PostV1NotificationsByIdRotateSecretData, PostV1NotificationsByIdRotateSecretErrors, PostV1NotificationsByIdRotateSecretResponses, PostV1NotificationsByIdTestData, PostV1NotificationsByIdTestErrors, PostV1NotificationsByIdTestResponses, PostV1NotificationsData, PostV1NotificationsErrors, PostV1NotificationsResponses, PostV1PromptsRunData, PostV1PromptsRunErrors, PostV1PromptsRunResponses, PostV1RankData, PostV1RankedKeywordsData, PostV1RankedKeywordsErrors, PostV1RankedKeywordsResponses, PostV1RankErrors, PostV1RankResponses, PostV1RecommendationsData, PostV1RecommendationsErrors, PostV1RecommendationsResponses, PostV1ScansData, PostV1ScansErrors, PostV1ScansResponses, PostV1TrackersByIdRunData, PostV1TrackersByIdRunErrors, PostV1TrackersByIdRunResponses, PostV1TrackersData, PostV1TrackersErrors, PostV1TrackersResponses, PostV1VisibilityData, PostV1VisibilityErrors, PostV1VisibilityResponses, PutV1BrandsByIdCompetitorsData, PutV1BrandsByIdCompetitorsErrors, PutV1BrandsByIdCompetitorsResponses, PutV1BrandsByIdKeywordsData, PutV1BrandsByIdKeywordsErrors, PutV1BrandsByIdKeywordsResponses, PutV1BrandsByIdPromptsData, PutV1BrandsByIdPromptsErrors, PutV1BrandsByIdPromptsResponses } from './types.gen';
 
 export type Options<TData extends TDataShape = TDataShape, ThrowOnError extends boolean = boolean, TResponse = unknown> = Options2<TData, ThrowOnError, TResponse> & {
     /**
@@ -50,15 +50,15 @@ export class Health extends HeyApiClient {
     /**
      * Health check
      */
-    public check<ThrowOnError extends boolean = true>(options?: Options<GetV1HealthData, ThrowOnError>): RequestResult<GetV1HealthResponses, unknown, ThrowOnError> {
-        return (options?.client ?? this.client).get<GetV1HealthResponses, unknown, ThrowOnError>({ url: '/v1/health', ...options });
+    public check<ThrowOnError extends boolean = true>(options?: Options<GetV1HealthData, ThrowOnError>): RequestResult<GetV1HealthResponses, GetV1HealthErrors, ThrowOnError> {
+        return (options?.client ?? this.client).get<GetV1HealthResponses, GetV1HealthErrors, ThrowOnError>({ url: '/v1/health', ...options });
     }
     
     /**
      * Verify that the provided access key is valid
      */
-    public verifyAccessKey<ThrowOnError extends boolean = true>(options?: Options<GetV1HealthAuthData, ThrowOnError>): RequestResult<GetV1HealthAuthResponses, unknown, ThrowOnError> {
-        return (options?.client ?? this.client).get<GetV1HealthAuthResponses, unknown, ThrowOnError>({
+    public verifyAccessKey<ThrowOnError extends boolean = true>(options?: Options<GetV1HealthAuthData, ThrowOnError>): RequestResult<GetV1HealthAuthResponses, GetV1HealthAuthErrors, ThrowOnError> {
+        return (options?.client ?? this.client).get<GetV1HealthAuthResponses, GetV1HealthAuthErrors, ThrowOnError>({
             security: [{ name: 'x-access-key', type: 'apiKey' }],
             url: '/v1/health/auth',
             ...options
@@ -277,6 +277,218 @@ export class Brands extends HeyApiClient {
     }
 }
 
+export class BrandDiscoveries extends HeyApiClient {
+    /**
+     * Discover starter prompts for a saved brand
+     *
+     * Starts an asynchronous, review-first setup job from the saved brand's domain. Returned competitor candidates are an internal SEO watchlist: they are not saved as competitors until later AI answers provide evidence. Poll the returned discovery URL. A useful completed job costs 20 credits; failed jobs cost 0.
+     */
+    public create<ThrowOnError extends boolean = true>(options: Options<PostV1BrandDiscoveriesData, ThrowOnError>): RequestResult<PostV1BrandDiscoveriesResponses, PostV1BrandDiscoveriesErrors, ThrowOnError> {
+        return (options.client ?? this.client).post<PostV1BrandDiscoveriesResponses, PostV1BrandDiscoveriesErrors, ThrowOnError>({
+            security: [{ name: 'x-access-key', type: 'apiKey' }],
+            url: '/v1/brand-discoveries/',
+            ...options,
+            headers: {
+                'Content-Type': 'application/json',
+                ...options.headers
+            }
+        });
+    }
+    
+    /**
+     * Get brand discovery status and suggestions
+     *
+     * Returns job status, starter prompts, the SEO competitor watchlist used for later answer detection, warnings, and charged credits. Free to poll.
+     */
+    public get<ThrowOnError extends boolean = true>(options: Options<GetV1BrandDiscoveriesByIdData, ThrowOnError>): RequestResult<GetV1BrandDiscoveriesByIdResponses, GetV1BrandDiscoveriesByIdErrors, ThrowOnError> {
+        return (options.client ?? this.client).get<GetV1BrandDiscoveriesByIdResponses, GetV1BrandDiscoveriesByIdErrors, ThrowOnError>({
+            security: [{ name: 'x-access-key', type: 'apiKey' }],
+            url: '/v1/brand-discoveries/{id}',
+            ...options
+        });
+    }
+}
+
+export class Ga4 extends HeyApiClient {
+    /**
+     * List GA4 properties the connected account can access
+     */
+    public listProperties<ThrowOnError extends boolean = true>(options: Options<GetV1IntegrationsByIdGa4PropertiesData, ThrowOnError>): RequestResult<GetV1IntegrationsByIdGa4PropertiesResponses, GetV1IntegrationsByIdGa4PropertiesErrors, ThrowOnError> {
+        return (options.client ?? this.client).get<GetV1IntegrationsByIdGa4PropertiesResponses, GetV1IntegrationsByIdGa4PropertiesErrors, ThrowOnError>({
+            security: [{ name: 'x-access-key', type: 'apiKey' }],
+            url: '/v1/integrations/{id}/ga4/properties',
+            ...options
+        });
+    }
+    
+    /**
+     * AI-assistant traffic from GA4
+     *
+     * Sessions from AI assistants (ChatGPT, Gemini, Claude, Perplexity, and more) and the pages they land on, from the connected GA4 property. Free.
+     */
+    public traffic<ThrowOnError extends boolean = true>(options: Options<GetV1IntegrationsByIdGa4TrafficData, ThrowOnError>): RequestResult<GetV1IntegrationsByIdGa4TrafficResponses, GetV1IntegrationsByIdGa4TrafficErrors, ThrowOnError> {
+        return (options.client ?? this.client).get<GetV1IntegrationsByIdGa4TrafficResponses, GetV1IntegrationsByIdGa4TrafficErrors, ThrowOnError>({
+            security: [{ name: 'x-access-key', type: 'apiKey' }],
+            url: '/v1/integrations/{id}/ga4/traffic',
+            ...options
+        });
+    }
+}
+
+export class Gsc extends HeyApiClient {
+    /**
+     * List Search Console sites the connected account can access
+     */
+    public listSites<ThrowOnError extends boolean = true>(options: Options<GetV1IntegrationsByIdGscSitesData, ThrowOnError>): RequestResult<GetV1IntegrationsByIdGscSitesResponses, GetV1IntegrationsByIdGscSitesErrors, ThrowOnError> {
+        return (options.client ?? this.client).get<GetV1IntegrationsByIdGscSitesResponses, GetV1IntegrationsByIdGscSitesErrors, ThrowOnError>({
+            security: [{ name: 'x-access-key', type: 'apiKey' }],
+            url: '/v1/integrations/{id}/gsc/sites',
+            ...options
+        });
+    }
+    
+    /**
+     * Search Console queries next to your brand
+     *
+     * Clicks, impressions, CTR and position by query and page from the connected Search Console site. Optional segment: pageTwo (near-wins), impressionsNoClick, or climbing (improved vs the prior period). Free.
+     */
+    public queries<ThrowOnError extends boolean = true>(options: Options<GetV1IntegrationsByIdGscQueriesData, ThrowOnError>): RequestResult<GetV1IntegrationsByIdGscQueriesResponses, GetV1IntegrationsByIdGscQueriesErrors, ThrowOnError> {
+        return (options.client ?? this.client).get<GetV1IntegrationsByIdGscQueriesResponses, GetV1IntegrationsByIdGscQueriesErrors, ThrowOnError>({
+            security: [{ name: 'x-access-key', type: 'apiKey' }],
+            url: '/v1/integrations/{id}/gsc/queries',
+            ...options
+        });
+    }
+    
+    /**
+     * Track a Search Console query as a brand prompt
+     *
+     * Adds a Search Console query to the integration's brand as a tracked prompt (de-duplicated). Free.
+     */
+    public trackAsPrompt<ThrowOnError extends boolean = true>(options: Options<PostV1IntegrationsByIdGscTrackAsPromptData, ThrowOnError>): RequestResult<PostV1IntegrationsByIdGscTrackAsPromptResponses, PostV1IntegrationsByIdGscTrackAsPromptErrors, ThrowOnError> {
+        return (options.client ?? this.client).post<PostV1IntegrationsByIdGscTrackAsPromptResponses, PostV1IntegrationsByIdGscTrackAsPromptErrors, ThrowOnError>({
+            security: [{ name: 'x-access-key', type: 'apiKey' }],
+            url: '/v1/integrations/{id}/gsc/track-as-prompt',
+            ...options,
+            headers: {
+                'Content-Type': 'application/json',
+                ...options.headers
+            }
+        });
+    }
+    
+    /**
+     * Track a Search Console query as a brand keyword
+     *
+     * Adds a Search Console query to the integration's brand as a tracked keyword (de-duplicated). Free.
+     */
+    public trackAsKeyword<ThrowOnError extends boolean = true>(options: Options<PostV1IntegrationsByIdGscTrackAsKeywordData, ThrowOnError>): RequestResult<PostV1IntegrationsByIdGscTrackAsKeywordResponses, PostV1IntegrationsByIdGscTrackAsKeywordErrors, ThrowOnError> {
+        return (options.client ?? this.client).post<PostV1IntegrationsByIdGscTrackAsKeywordResponses, PostV1IntegrationsByIdGscTrackAsKeywordErrors, ThrowOnError>({
+            security: [{ name: 'x-access-key', type: 'apiKey' }],
+            url: '/v1/integrations/{id}/gsc/track-as-keyword',
+            ...options,
+            headers: {
+                'Content-Type': 'application/json',
+                ...options.headers
+            }
+        });
+    }
+    
+    /**
+     * List Search Console sitemaps + indexing status for the brand
+     *
+     * Returns the submitted sitemaps for the connected Search Console site with their last-downloaded date and error/warning counts, to surface indexing problems. Sitemap-level only. Free.
+     */
+    public listSitemaps<ThrowOnError extends boolean = true>(options: Options<GetV1IntegrationsByIdGscSitemapsData, ThrowOnError>): RequestResult<GetV1IntegrationsByIdGscSitemapsResponses, GetV1IntegrationsByIdGscSitemapsErrors, ThrowOnError> {
+        return (options.client ?? this.client).get<GetV1IntegrationsByIdGscSitemapsResponses, GetV1IntegrationsByIdGscSitemapsErrors, ThrowOnError>({
+            security: [{ name: 'x-access-key', type: 'apiKey' }],
+            url: '/v1/integrations/{id}/gsc/sitemaps',
+            ...options
+        });
+    }
+}
+
+export class Integrations extends HeyApiClient {
+    /**
+     * Create a hosted Google connect link for a brand
+     *
+     * Returns a short-lived hosted URL your own end-users can open to connect their Google Analytics and/or Search Console to one of your brands, without a Trackee login. Each service is connected separately on the page. Free, no credits.
+     */
+    public createConnectLink<ThrowOnError extends boolean = true>(options: Options<PostV1IntegrationsConnectLinkData, ThrowOnError>): RequestResult<PostV1IntegrationsConnectLinkResponses, PostV1IntegrationsConnectLinkErrors, ThrowOnError> {
+        return (options.client ?? this.client).post<PostV1IntegrationsConnectLinkResponses, PostV1IntegrationsConnectLinkErrors, ThrowOnError>({
+            security: [{ name: 'x-access-key', type: 'apiKey' }],
+            url: '/v1/integrations/connect-link',
+            ...options,
+            headers: {
+                'Content-Type': 'application/json',
+                ...options.headers
+            }
+        });
+    }
+    
+    /**
+     * List connected integrations
+     *
+     * Lists the organization's Google (GA4 + GSC) connections, optionally filtered by brand. Free, no credits.
+     */
+    public list<ThrowOnError extends boolean = true>(options?: Options<GetV1IntegrationsData, ThrowOnError>): RequestResult<GetV1IntegrationsResponses, GetV1IntegrationsErrors, ThrowOnError> {
+        return (options?.client ?? this.client).get<GetV1IntegrationsResponses, GetV1IntegrationsErrors, ThrowOnError>({
+            security: [{ name: 'x-access-key', type: 'apiKey' }],
+            url: '/v1/integrations/',
+            ...options
+        });
+    }
+    
+    /**
+     * Disconnect an integration
+     *
+     * Removes the connection and revokes the token with Google. Free.
+     */
+    public delete<ThrowOnError extends boolean = true>(options: Options<DeleteV1IntegrationsByIdData, ThrowOnError>): RequestResult<DeleteV1IntegrationsByIdResponses, DeleteV1IntegrationsByIdErrors, ThrowOnError> {
+        return (options.client ?? this.client).delete<DeleteV1IntegrationsByIdResponses, DeleteV1IntegrationsByIdErrors, ThrowOnError>({
+            security: [{ name: 'x-access-key', type: 'apiKey' }],
+            url: '/v1/integrations/{id}',
+            ...options
+        });
+    }
+    
+    /**
+     * Get an integration
+     */
+    public get<ThrowOnError extends boolean = true>(options: Options<GetV1IntegrationsByIdData, ThrowOnError>): RequestResult<GetV1IntegrationsByIdResponses, GetV1IntegrationsByIdErrors, ThrowOnError> {
+        return (options.client ?? this.client).get<GetV1IntegrationsByIdResponses, GetV1IntegrationsByIdErrors, ThrowOnError>({
+            security: [{ name: 'x-access-key', type: 'apiKey' }],
+            url: '/v1/integrations/{id}',
+            ...options
+        });
+    }
+    
+    /**
+     * Select the GA4 property and/or GSC site to use
+     */
+    public update<ThrowOnError extends boolean = true>(options: Options<PatchV1IntegrationsByIdData, ThrowOnError>): RequestResult<PatchV1IntegrationsByIdResponses, PatchV1IntegrationsByIdErrors, ThrowOnError> {
+        return (options.client ?? this.client).patch<PatchV1IntegrationsByIdResponses, PatchV1IntegrationsByIdErrors, ThrowOnError>({
+            security: [{ name: 'x-access-key', type: 'apiKey' }],
+            url: '/v1/integrations/{id}',
+            ...options,
+            headers: {
+                'Content-Type': 'application/json',
+                ...options.headers
+            }
+        });
+    }
+    
+    private _ga4?: Ga4;
+    get ga4(): Ga4 {
+        return this._ga4 ??= new Ga4({ client: this.client });
+    }
+    
+    private _gsc?: Gsc;
+    get gsc(): Gsc {
+        return this._gsc ??= new Gsc({ client: this.client });
+    }
+}
+
 export class Rank extends HeyApiClient {
     /**
      * Google rank and AI Overview presence for a keyword
@@ -357,7 +569,7 @@ export class Visibility extends HeyApiClient {
     /**
      * Check whether AI models mention a brand for a prompt
      *
-     * Runs a prompt across the selected AI engines (ChatGPT, Claude, Gemini, Perplexity) and reports whether the brand is mentioned, its position, competitors named alongside it, and a coverage / share-of-voice / sentiment rollup. Costs 3 credits per engine (+1 per engine when sentiment is enabled).
+     * Runs a prompt across the selected AI engines (ChatGPT, Claude, Gemini, Perplexity, Grok) and reports whether the brand is mentioned, its position, competitors named alongside it, and a coverage / share-of-voice / sentiment rollup. Costs 3 credits per successful engine or 6 for Grok. Web search adds 8 per successful engine (+1 per engine when sentiment is enabled).
      */
     public get<ThrowOnError extends boolean = true>(options: Options<PostV1VisibilityData, ThrowOnError>): RequestResult<PostV1VisibilityResponses, PostV1VisibilityErrors, ThrowOnError> {
         return (options.client ?? this.client).post<PostV1VisibilityResponses, PostV1VisibilityErrors, ThrowOnError>({
@@ -376,7 +588,7 @@ export class Prompts2 extends HeyApiClient {
     /**
      * Run a prompt across AI models and get their answers
      *
-     * Sends one prompt to the selected AI engines (ChatGPT, Claude, Gemini, Perplexity) and returns each model's full answer plus the sources it cited. Optionally pick the model per engine with `models`. Costs 3 credits per engine.
+     * Sends one prompt to the selected AI engines (ChatGPT, Claude, Gemini, Perplexity, Grok) and returns each model's full answer plus the sources it cited. Optionally pick the model per engine with `models`. Costs 3 credits per successful engine or 6 for Grok. Web search adds 8 per successful engine.
      */
     public run<ThrowOnError extends boolean = true>(options: Options<PostV1PromptsRunData, ThrowOnError>): RequestResult<PostV1PromptsRunResponses, PostV1PromptsRunErrors, ThrowOnError> {
         return (options.client ?? this.client).post<PostV1PromptsRunResponses, PostV1PromptsRunErrors, ThrowOnError>({
@@ -395,7 +607,7 @@ export class Models extends HeyApiClient {
     /**
      * List the AI models available per engine
      *
-     * Returns the models you can choose per engine on the visibility, prompt, and scan endpoints, plus each engine's default. Pass a chosen model through the `models` field on those endpoints. Free, no credits.
+     * Returns the models you can choose per engine on the visibility, prompt, and scan endpoints, plus each engine's default. Grok and Perplexity are live-only. Pass a chosen model through the `models` field on those endpoints. Free, no credits.
      */
     public list<ThrowOnError extends boolean = true>(options?: Options<GetV1ModelsData, ThrowOnError>): RequestResult<GetV1ModelsResponses, GetV1ModelsErrors, ThrowOnError> {
         return (options?.client ?? this.client).get<GetV1ModelsResponses, GetV1ModelsErrors, ThrowOnError>({
@@ -438,7 +650,7 @@ export class Trackers extends HeyApiClient {
     /**
      * Schedule a recurring visibility scan for a brand
      *
-     * Creates a tracker that re-runs a saved brand's prompts across its AI engines on a schedule, saving a snapshot each time for history and alerts. Managing trackers is free; each scheduled run spends 3 credits per engine per prompt.
+     * Creates a tracker that re-runs a saved brand's prompts across its AI engines on either an interval or cron schedule. Set runNow=true to enqueue the first scan immediately. Managing trackers is free; each successful prompt and engine combination costs 3 credits or 6 for Grok, plus 1 with sentiment.
      */
     public create<ThrowOnError extends boolean = true>(options: Options<PostV1TrackersData, ThrowOnError>): RequestResult<PostV1TrackersResponses, PostV1TrackersErrors, ThrowOnError> {
         return (options.client ?? this.client).post<PostV1TrackersResponses, PostV1TrackersErrors, ThrowOnError>({
@@ -520,7 +732,7 @@ export class Scans extends HeyApiClient {
     /**
      * Start a bulk AI visibility scan
      *
-     * Runs a grid of prompts × engines as a background job. Returns a scan id immediately (status 'pending'); poll GET /v1/scans/:id until 'completed'. Costs 5 credits per check (prompts × engines), +1 per check with sentiment. Charged upfront.
+     * Runs a grid of prompts × engines as a background job. Returns a scan id immediately (status 'pending'); poll GET /v1/scans/:id until 'completed'. Costs 5 credits per check (prompts × engines), +8 with web search, +1 per check with sentiment. Charged upfront.
      */
     public create<ThrowOnError extends boolean = true>(options: Options<PostV1ScansData, ThrowOnError>): RequestResult<PostV1ScansResponses, PostV1ScansErrors, ThrowOnError> {
         return (options.client ?? this.client).post<PostV1ScansResponses, PostV1ScansErrors, ThrowOnError>({
@@ -849,6 +1061,16 @@ export class Trackee extends HeyApiClient {
     private _brands?: Brands;
     get brands(): Brands {
         return this._brands ??= new Brands({ client: this.client });
+    }
+    
+    private _brandDiscoveries?: BrandDiscoveries;
+    get brandDiscoveries(): BrandDiscoveries {
+        return this._brandDiscoveries ??= new BrandDiscoveries({ client: this.client });
+    }
+    
+    private _integrations?: Integrations;
+    get integrations(): Integrations {
+        return this._integrations ??= new Integrations({ client: this.client });
     }
     
     private _rank?: Rank;
