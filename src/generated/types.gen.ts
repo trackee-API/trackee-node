@@ -11,6 +11,19 @@ export type GetV1HealthData = {
     url: '/v1/health';
 };
 
+export type GetV1HealthErrors = {
+    /**
+     * Request rate exceeded. Plan headers are available for organization limits.
+     */
+    429: {
+        success: boolean;
+        message: string;
+        statusCode?: number;
+    };
+};
+
+export type GetV1HealthError = GetV1HealthErrors[keyof GetV1HealthErrors];
+
 export type GetV1HealthResponses = {
     /**
      * Default Response
@@ -28,6 +41,33 @@ export type GetV1HealthAuthData = {
     query?: never;
     url: '/v1/health/auth';
 };
+
+export type GetV1HealthAuthErrors = {
+    /**
+     * Default Response
+     */
+    401: {
+        success: false;
+        message: string;
+    };
+    /**
+     * Default Response
+     */
+    403: {
+        success: false;
+        message: string;
+    };
+    /**
+     * Request rate exceeded. Plan headers are available for organization limits.
+     */
+    429: {
+        success: boolean;
+        message: string;
+        statusCode?: number;
+    };
+};
+
+export type GetV1HealthAuthError = GetV1HealthAuthErrors[keyof GetV1HealthAuthErrors];
 
 export type GetV1HealthAuthResponses = {
     /**
@@ -81,6 +121,14 @@ export type GetV1UsageErrors = {
     403: {
         success: false;
         message: string;
+    };
+    /**
+     * Request rate exceeded. Plan headers are available for organization limits.
+     */
+    429: {
+        success: boolean;
+        message: string;
+        statusCode?: number;
     };
 };
 
@@ -160,6 +208,14 @@ export type GetV1BrandsErrors = {
         success: false;
         message: string;
     };
+    /**
+     * Request rate exceeded. Plan headers are available for organization limits.
+     */
+    429: {
+        success: boolean;
+        message: string;
+        statusCode?: number;
+    };
 };
 
 export type GetV1BrandsError = GetV1BrandsErrors[keyof GetV1BrandsErrors];
@@ -198,7 +254,7 @@ export type PostV1BrandsData = {
         aliases?: Array<string>;
         category?: string;
         location?: string;
-        engines?: Array<'chatgpt' | 'claude' | 'gemini' | 'perplexity'>;
+        engines?: Array<'chatgpt' | 'claude' | 'gemini' | 'perplexity' | 'grok'>;
         prompts?: Array<string>;
         competitors?: Array<string>;
         keywords?: Array<string>;
@@ -229,6 +285,14 @@ export type PostV1BrandsErrors = {
     403: {
         success: false;
         message: string;
+    };
+    /**
+     * Request rate exceeded. Plan headers are available for organization limits.
+     */
+    429: {
+        success: boolean;
+        message: string;
+        statusCode?: number;
     };
 };
 
@@ -290,6 +354,14 @@ export type DeleteV1BrandsByIdErrors = {
         success: false;
         message: string;
     };
+    /**
+     * Request rate exceeded. Plan headers are available for organization limits.
+     */
+    429: {
+        success: boolean;
+        message: string;
+        statusCode?: number;
+    };
 };
 
 export type DeleteV1BrandsByIdError = DeleteV1BrandsByIdErrors[keyof DeleteV1BrandsByIdErrors];
@@ -340,6 +412,14 @@ export type GetV1BrandsByIdErrors = {
         success: false;
         message: string;
     };
+    /**
+     * Request rate exceeded. Plan headers are available for organization limits.
+     */
+    429: {
+        success: boolean;
+        message: string;
+        statusCode?: number;
+    };
 };
 
 export type GetV1BrandsByIdError = GetV1BrandsByIdErrors[keyof GetV1BrandsByIdErrors];
@@ -376,7 +456,7 @@ export type PatchV1BrandsByIdData = {
         aliases?: Array<string>;
         category?: string;
         location?: string;
-        engines?: Array<'chatgpt' | 'claude' | 'gemini' | 'perplexity'>;
+        engines?: Array<'chatgpt' | 'claude' | 'gemini' | 'perplexity' | 'grok'>;
         prompts?: Array<string>;
         competitors?: Array<string>;
         keywords?: Array<string>;
@@ -416,6 +496,14 @@ export type PatchV1BrandsByIdErrors = {
     404: {
         success: false;
         message: string;
+    };
+    /**
+     * Request rate exceeded. Plan headers are available for organization limits.
+     */
+    429: {
+        success: boolean;
+        message: string;
+        statusCode?: number;
     };
 };
 
@@ -477,6 +565,14 @@ export type GetV1BrandsByIdPromptsErrors = {
         success: false;
         message: string;
     };
+    /**
+     * Request rate exceeded. Plan headers are available for organization limits.
+     */
+    429: {
+        success: boolean;
+        message: string;
+        statusCode?: number;
+    };
 };
 
 export type GetV1BrandsByIdPromptsError = GetV1BrandsByIdPromptsErrors[keyof GetV1BrandsByIdPromptsErrors];
@@ -536,6 +632,14 @@ export type PutV1BrandsByIdPromptsErrors = {
         success: false;
         message: string;
     };
+    /**
+     * Request rate exceeded. Plan headers are available for organization limits.
+     */
+    429: {
+        success: boolean;
+        message: string;
+        statusCode?: number;
+    };
 };
 
 export type PutV1BrandsByIdPromptsError = PutV1BrandsByIdPromptsErrors[keyof PutV1BrandsByIdPromptsErrors];
@@ -585,6 +689,14 @@ export type GetV1BrandsByIdCompetitorsErrors = {
     404: {
         success: false;
         message: string;
+    };
+    /**
+     * Request rate exceeded. Plan headers are available for organization limits.
+     */
+    429: {
+        success: boolean;
+        message: string;
+        statusCode?: number;
     };
 };
 
@@ -645,6 +757,14 @@ export type PutV1BrandsByIdCompetitorsErrors = {
         success: false;
         message: string;
     };
+    /**
+     * Request rate exceeded. Plan headers are available for organization limits.
+     */
+    429: {
+        success: boolean;
+        message: string;
+        statusCode?: number;
+    };
 };
 
 export type PutV1BrandsByIdCompetitorsError = PutV1BrandsByIdCompetitorsErrors[keyof PutV1BrandsByIdCompetitorsErrors];
@@ -694,6 +814,14 @@ export type GetV1BrandsByIdKeywordsErrors = {
     404: {
         success: false;
         message: string;
+    };
+    /**
+     * Request rate exceeded. Plan headers are available for organization limits.
+     */
+    429: {
+        success: boolean;
+        message: string;
+        statusCode?: number;
     };
 };
 
@@ -754,6 +882,14 @@ export type PutV1BrandsByIdKeywordsErrors = {
         success: false;
         message: string;
     };
+    /**
+     * Request rate exceeded. Plan headers are available for organization limits.
+     */
+    429: {
+        success: boolean;
+        message: string;
+        statusCode?: number;
+    };
 };
 
 export type PutV1BrandsByIdKeywordsError = PutV1BrandsByIdKeywordsErrors[keyof PutV1BrandsByIdKeywordsErrors];
@@ -779,7 +915,7 @@ export type GetV1BrandsByIdTimelineData = {
         id: string;
     };
     query?: {
-        engine?: 'chatgpt' | 'claude' | 'gemini' | 'perplexity';
+        engine?: 'chatgpt' | 'claude' | 'gemini' | 'perplexity' | 'grok';
         from?: string;
         to?: string;
     };
@@ -807,6 +943,14 @@ export type GetV1BrandsByIdTimelineErrors = {
     404: {
         success: false;
         message: string;
+    };
+    /**
+     * Request rate exceeded. Plan headers are available for organization limits.
+     */
+    429: {
+        success: boolean;
+        message: string;
+        statusCode?: number;
     };
 };
 
@@ -846,7 +990,7 @@ export type GetV1BrandsByIdOverviewData = {
         id: string;
     };
     query?: {
-        engine?: 'chatgpt' | 'claude' | 'gemini' | 'perplexity';
+        engine?: 'chatgpt' | 'claude' | 'gemini' | 'perplexity' | 'grok';
         from?: string;
         to?: string;
     };
@@ -874,6 +1018,14 @@ export type GetV1BrandsByIdOverviewErrors = {
     404: {
         success: false;
         message: string;
+    };
+    /**
+     * Request rate exceeded. Plan headers are available for organization limits.
+     */
+    429: {
+        success: boolean;
+        message: string;
+        statusCode?: number;
     };
 };
 
@@ -916,6 +1068,1177 @@ export type GetV1BrandsByIdOverviewResponses = {
 };
 
 export type GetV1BrandsByIdOverviewResponse = GetV1BrandsByIdOverviewResponses[keyof GetV1BrandsByIdOverviewResponses];
+
+export type PostV1BrandDiscoveriesData = {
+    body: {
+        brand_id: string;
+        max_prompts?: number;
+        max_competitors?: number;
+    };
+    path?: never;
+    query?: never;
+    url: '/v1/brand-discoveries/';
+};
+
+export type PostV1BrandDiscoveriesErrors = {
+    /**
+     * Default Response
+     */
+    400: {
+        success: false;
+        message: string;
+    };
+    /**
+     * Default Response
+     */
+    401: {
+        success: false;
+        message: string;
+    };
+    /**
+     * Default Response
+     */
+    402: {
+        success: false;
+        message: string;
+    };
+    /**
+     * Default Response
+     */
+    403: {
+        success: false;
+        message: string;
+    };
+    /**
+     * Default Response
+     */
+    404: {
+        success: false;
+        message: string;
+    };
+    /**
+     * Request rate exceeded. Plan headers are available for organization limits.
+     */
+    429: {
+        success: boolean;
+        message: string;
+        statusCode?: number;
+    };
+    /**
+     * Default Response
+     */
+    503: {
+        success: false;
+        message: string;
+    };
+};
+
+export type PostV1BrandDiscoveriesError = PostV1BrandDiscoveriesErrors[keyof PostV1BrandDiscoveriesErrors];
+
+export type PostV1BrandDiscoveriesResponses = {
+    /**
+     * Default Response
+     */
+    202: {
+        success: true;
+        credits: {
+            charged: number;
+            remaining: number;
+        };
+        cost: number;
+        reused: boolean;
+        data: {
+            id: string;
+            brandId: string;
+            status: 'pending' | 'running' | 'completed' | 'failed';
+            done: boolean;
+            maxPrompts: number;
+            maxCompetitors: number;
+            profile: {
+                category: string;
+                summary: string;
+                audiences: Array<string>;
+                capabilities: Array<string>;
+                problems: Array<string>;
+                provenance: 'website' | 'brand_profile';
+            } | null;
+            prompts: Array<{
+                text: string;
+                topic: string;
+                intent: 'category' | 'recommendation' | 'comparison' | 'alternatives' | 'problem' | 'pricing' | 'trust';
+                provenance: 'seo_data' | 'generated';
+                confidence: number | null;
+                reason_codes: Array<string>;
+            }>;
+            competitors: Array<{
+                name: string;
+                domain: string | null;
+                type: 'direct' | 'indirect' | 'publisher' | 'platform' | 'other';
+                provenance: 'seo_data' | 'generated';
+                confidence: number;
+                intersections: number | null;
+                reason_codes: Array<string>;
+            }>;
+            warnings: Array<string>;
+            error: string | null;
+            creditsCharged: number;
+            createdAt: string;
+            startedAt: string | null;
+            completedAt: string | null;
+        };
+    };
+};
+
+export type PostV1BrandDiscoveriesResponse = PostV1BrandDiscoveriesResponses[keyof PostV1BrandDiscoveriesResponses];
+
+export type GetV1BrandDiscoveriesByIdData = {
+    body?: never;
+    path: {
+        id: string;
+    };
+    query?: never;
+    url: '/v1/brand-discoveries/{id}';
+};
+
+export type GetV1BrandDiscoveriesByIdErrors = {
+    /**
+     * Default Response
+     */
+    401: {
+        success: false;
+        message: string;
+    };
+    /**
+     * Default Response
+     */
+    403: {
+        success: false;
+        message: string;
+    };
+    /**
+     * Default Response
+     */
+    404: {
+        success: false;
+        message: string;
+    };
+    /**
+     * Request rate exceeded. Plan headers are available for organization limits.
+     */
+    429: {
+        success: boolean;
+        message: string;
+        statusCode?: number;
+    };
+};
+
+export type GetV1BrandDiscoveriesByIdError = GetV1BrandDiscoveriesByIdErrors[keyof GetV1BrandDiscoveriesByIdErrors];
+
+export type GetV1BrandDiscoveriesByIdResponses = {
+    /**
+     * Default Response
+     */
+    200: {
+        success: true;
+        data: {
+            id: string;
+            brandId: string;
+            status: 'pending' | 'running' | 'completed' | 'failed';
+            done: boolean;
+            maxPrompts: number;
+            maxCompetitors: number;
+            profile: {
+                category: string;
+                summary: string;
+                audiences: Array<string>;
+                capabilities: Array<string>;
+                problems: Array<string>;
+                provenance: 'website' | 'brand_profile';
+            } | null;
+            prompts: Array<{
+                text: string;
+                topic: string;
+                intent: 'category' | 'recommendation' | 'comparison' | 'alternatives' | 'problem' | 'pricing' | 'trust';
+                provenance: 'seo_data' | 'generated';
+                confidence: number | null;
+                reason_codes: Array<string>;
+            }>;
+            competitors: Array<{
+                name: string;
+                domain: string | null;
+                type: 'direct' | 'indirect' | 'publisher' | 'platform' | 'other';
+                provenance: 'seo_data' | 'generated';
+                confidence: number;
+                intersections: number | null;
+                reason_codes: Array<string>;
+            }>;
+            warnings: Array<string>;
+            error: string | null;
+            creditsCharged: number;
+            createdAt: string;
+            startedAt: string | null;
+            completedAt: string | null;
+        };
+    };
+};
+
+export type GetV1BrandDiscoveriesByIdResponse = GetV1BrandDiscoveriesByIdResponses[keyof GetV1BrandDiscoveriesByIdResponses];
+
+export type PostV1IntegrationsConnectLinkData = {
+    body: {
+        brandId: string;
+        externalCustomerRef?: string;
+        /**
+         * Absolute URL to send the user back to after connecting.
+         */
+        returnTo?: string;
+        /**
+         * Which services to offer on the page. Defaults to both.
+         */
+        services?: Array<'ga4' | 'gsc'>;
+    };
+    path?: never;
+    query?: never;
+    url: '/v1/integrations/connect-link';
+};
+
+export type PostV1IntegrationsConnectLinkErrors = {
+    /**
+     * Default Response
+     */
+    400: {
+        success: false;
+        message: string;
+    };
+    /**
+     * Default Response
+     */
+    401: {
+        success: false;
+        message: string;
+    };
+    /**
+     * Default Response
+     */
+    403: {
+        success: false;
+        message: string;
+    };
+    /**
+     * Default Response
+     */
+    404: {
+        success: false;
+        message: string;
+    };
+    /**
+     * Request rate exceeded. Plan headers are available for organization limits.
+     */
+    429: {
+        success: boolean;
+        message: string;
+        statusCode?: number;
+    };
+};
+
+export type PostV1IntegrationsConnectLinkError = PostV1IntegrationsConnectLinkErrors[keyof PostV1IntegrationsConnectLinkErrors];
+
+export type PostV1IntegrationsConnectLinkResponses = {
+    /**
+     * Default Response
+     */
+    200: {
+        success: true;
+        data: {
+            url: string;
+            expiresAt: string;
+        };
+    };
+};
+
+export type PostV1IntegrationsConnectLinkResponse = PostV1IntegrationsConnectLinkResponses[keyof PostV1IntegrationsConnectLinkResponses];
+
+export type GetV1IntegrationsData = {
+    body?: never;
+    path?: never;
+    query?: {
+        brandId?: string;
+    };
+    url: '/v1/integrations/';
+};
+
+export type GetV1IntegrationsErrors = {
+    /**
+     * Default Response
+     */
+    401: {
+        success: false;
+        message: string;
+    };
+    /**
+     * Default Response
+     */
+    403: {
+        success: false;
+        message: string;
+    };
+    /**
+     * Request rate exceeded. Plan headers are available for organization limits.
+     */
+    429: {
+        success: boolean;
+        message: string;
+        statusCode?: number;
+    };
+};
+
+export type GetV1IntegrationsError = GetV1IntegrationsErrors[keyof GetV1IntegrationsErrors];
+
+export type GetV1IntegrationsResponses = {
+    /**
+     * Default Response
+     */
+    200: {
+        success: true;
+        data: {
+            integrations: Array<{
+                id: string;
+                brandId: string;
+                provider: 'google_analytics' | 'google_search_console';
+                service: 'ga4' | 'gsc';
+                googleAccountEmail: string | null;
+                status: string;
+                grantedScopes: Array<string>;
+                ga4Connected: boolean;
+                ga4PropertyId: string | null;
+                ga4PropertyName: string | null;
+                gscConnected: boolean;
+                gscSiteUrl: string | null;
+                needsResourceSelection: boolean;
+                externalCustomerRef: string | null;
+                lastSyncedAt: string | null;
+                createdAt: string;
+                updatedAt: string;
+            }>;
+        };
+    };
+};
+
+export type GetV1IntegrationsResponse = GetV1IntegrationsResponses[keyof GetV1IntegrationsResponses];
+
+export type DeleteV1IntegrationsByIdData = {
+    body?: never;
+    path: {
+        id: string;
+    };
+    query?: never;
+    url: '/v1/integrations/{id}';
+};
+
+export type DeleteV1IntegrationsByIdErrors = {
+    /**
+     * Default Response
+     */
+    401: {
+        success: false;
+        message: string;
+    };
+    /**
+     * Default Response
+     */
+    403: {
+        success: false;
+        message: string;
+    };
+    /**
+     * Default Response
+     */
+    404: {
+        success: false;
+        message: string;
+    };
+    /**
+     * Request rate exceeded. Plan headers are available for organization limits.
+     */
+    429: {
+        success: boolean;
+        message: string;
+        statusCode?: number;
+    };
+};
+
+export type DeleteV1IntegrationsByIdError = DeleteV1IntegrationsByIdErrors[keyof DeleteV1IntegrationsByIdErrors];
+
+export type DeleteV1IntegrationsByIdResponses = {
+    /**
+     * Default Response
+     */
+    200: {
+        success: true;
+        data: {
+            id: string;
+            deleted: boolean;
+        };
+    };
+};
+
+export type DeleteV1IntegrationsByIdResponse = DeleteV1IntegrationsByIdResponses[keyof DeleteV1IntegrationsByIdResponses];
+
+export type GetV1IntegrationsByIdData = {
+    body?: never;
+    path: {
+        id: string;
+    };
+    query?: never;
+    url: '/v1/integrations/{id}';
+};
+
+export type GetV1IntegrationsByIdErrors = {
+    /**
+     * Default Response
+     */
+    401: {
+        success: false;
+        message: string;
+    };
+    /**
+     * Default Response
+     */
+    403: {
+        success: false;
+        message: string;
+    };
+    /**
+     * Default Response
+     */
+    404: {
+        success: false;
+        message: string;
+    };
+    /**
+     * Request rate exceeded. Plan headers are available for organization limits.
+     */
+    429: {
+        success: boolean;
+        message: string;
+        statusCode?: number;
+    };
+};
+
+export type GetV1IntegrationsByIdError = GetV1IntegrationsByIdErrors[keyof GetV1IntegrationsByIdErrors];
+
+export type GetV1IntegrationsByIdResponses = {
+    /**
+     * Default Response
+     */
+    200: {
+        success: true;
+        data: {
+            id: string;
+            brandId: string;
+            provider: 'google_analytics' | 'google_search_console';
+            service: 'ga4' | 'gsc';
+            googleAccountEmail: string | null;
+            status: string;
+            grantedScopes: Array<string>;
+            ga4Connected: boolean;
+            ga4PropertyId: string | null;
+            ga4PropertyName: string | null;
+            gscConnected: boolean;
+            gscSiteUrl: string | null;
+            needsResourceSelection: boolean;
+            externalCustomerRef: string | null;
+            lastSyncedAt: string | null;
+            createdAt: string;
+            updatedAt: string;
+        };
+    };
+};
+
+export type GetV1IntegrationsByIdResponse = GetV1IntegrationsByIdResponses[keyof GetV1IntegrationsByIdResponses];
+
+export type PatchV1IntegrationsByIdData = {
+    body: {
+        ga4PropertyId?: string;
+        ga4PropertyName?: string;
+        gscSiteUrl?: string;
+    };
+    path: {
+        id: string;
+    };
+    query?: never;
+    url: '/v1/integrations/{id}';
+};
+
+export type PatchV1IntegrationsByIdErrors = {
+    /**
+     * Default Response
+     */
+    400: {
+        success: false;
+        message: string;
+    };
+    /**
+     * Default Response
+     */
+    401: {
+        success: false;
+        message: string;
+    };
+    /**
+     * Default Response
+     */
+    403: {
+        success: false;
+        message: string;
+    };
+    /**
+     * Default Response
+     */
+    404: {
+        success: false;
+        message: string;
+    };
+    /**
+     * Request rate exceeded. Plan headers are available for organization limits.
+     */
+    429: {
+        success: boolean;
+        message: string;
+        statusCode?: number;
+    };
+};
+
+export type PatchV1IntegrationsByIdError = PatchV1IntegrationsByIdErrors[keyof PatchV1IntegrationsByIdErrors];
+
+export type PatchV1IntegrationsByIdResponses = {
+    /**
+     * Default Response
+     */
+    200: {
+        success: true;
+        data: {
+            id: string;
+            brandId: string;
+            provider: 'google_analytics' | 'google_search_console';
+            service: 'ga4' | 'gsc';
+            googleAccountEmail: string | null;
+            status: string;
+            grantedScopes: Array<string>;
+            ga4Connected: boolean;
+            ga4PropertyId: string | null;
+            ga4PropertyName: string | null;
+            gscConnected: boolean;
+            gscSiteUrl: string | null;
+            needsResourceSelection: boolean;
+            externalCustomerRef: string | null;
+            lastSyncedAt: string | null;
+            createdAt: string;
+            updatedAt: string;
+        };
+    };
+};
+
+export type PatchV1IntegrationsByIdResponse = PatchV1IntegrationsByIdResponses[keyof PatchV1IntegrationsByIdResponses];
+
+export type GetV1IntegrationsByIdGa4PropertiesData = {
+    body?: never;
+    path: {
+        id: string;
+    };
+    query?: never;
+    url: '/v1/integrations/{id}/ga4/properties';
+};
+
+export type GetV1IntegrationsByIdGa4PropertiesErrors = {
+    /**
+     * Default Response
+     */
+    400: {
+        success: false;
+        message: string;
+    };
+    /**
+     * Default Response
+     */
+    401: {
+        success: false;
+        message: string;
+    };
+    /**
+     * Default Response
+     */
+    403: {
+        success: false;
+        message: string;
+    };
+    /**
+     * Default Response
+     */
+    404: {
+        success: false;
+        message: string;
+    };
+    /**
+     * Default Response
+     */
+    409: {
+        success: false;
+        message: string;
+        code: string;
+    };
+    /**
+     * Request rate exceeded. Plan headers are available for organization limits.
+     */
+    429: {
+        success: boolean;
+        message: string;
+        statusCode?: number;
+    };
+    /**
+     * Default Response
+     */
+    502: {
+        success: false;
+        message: string;
+    };
+};
+
+export type GetV1IntegrationsByIdGa4PropertiesError = GetV1IntegrationsByIdGa4PropertiesErrors[keyof GetV1IntegrationsByIdGa4PropertiesErrors];
+
+export type GetV1IntegrationsByIdGa4PropertiesResponses = {
+    /**
+     * Default Response
+     */
+    200: {
+        success: true;
+        data: {
+            properties: Array<{
+                property: string;
+                displayName: string;
+                account?: string;
+                accountName?: string;
+            }>;
+        };
+    };
+};
+
+export type GetV1IntegrationsByIdGa4PropertiesResponse = GetV1IntegrationsByIdGa4PropertiesResponses[keyof GetV1IntegrationsByIdGa4PropertiesResponses];
+
+export type GetV1IntegrationsByIdGscSitesData = {
+    body?: never;
+    path: {
+        id: string;
+    };
+    query?: never;
+    url: '/v1/integrations/{id}/gsc/sites';
+};
+
+export type GetV1IntegrationsByIdGscSitesErrors = {
+    /**
+     * Default Response
+     */
+    400: {
+        success: false;
+        message: string;
+    };
+    /**
+     * Default Response
+     */
+    401: {
+        success: false;
+        message: string;
+    };
+    /**
+     * Default Response
+     */
+    403: {
+        success: false;
+        message: string;
+    };
+    /**
+     * Default Response
+     */
+    404: {
+        success: false;
+        message: string;
+    };
+    /**
+     * Default Response
+     */
+    409: {
+        success: false;
+        message: string;
+        code: string;
+    };
+    /**
+     * Request rate exceeded. Plan headers are available for organization limits.
+     */
+    429: {
+        success: boolean;
+        message: string;
+        statusCode?: number;
+    };
+    /**
+     * Default Response
+     */
+    502: {
+        success: false;
+        message: string;
+    };
+};
+
+export type GetV1IntegrationsByIdGscSitesError = GetV1IntegrationsByIdGscSitesErrors[keyof GetV1IntegrationsByIdGscSitesErrors];
+
+export type GetV1IntegrationsByIdGscSitesResponses = {
+    /**
+     * Default Response
+     */
+    200: {
+        success: true;
+        data: {
+            sites: Array<{
+                siteUrl: string;
+                permissionLevel: string;
+            }>;
+        };
+    };
+};
+
+export type GetV1IntegrationsByIdGscSitesResponse = GetV1IntegrationsByIdGscSitesResponses[keyof GetV1IntegrationsByIdGscSitesResponses];
+
+export type GetV1IntegrationsByIdGa4TrafficData = {
+    body?: never;
+    path: {
+        id: string;
+    };
+    query?: {
+        /**
+         * YYYY-MM-DD (inclusive)
+         */
+        startDate?: string;
+        /**
+         * YYYY-MM-DD (inclusive)
+         */
+        endDate?: string;
+    };
+    url: '/v1/integrations/{id}/ga4/traffic';
+};
+
+export type GetV1IntegrationsByIdGa4TrafficErrors = {
+    /**
+     * Default Response
+     */
+    400: {
+        success: false;
+        message: string;
+    };
+    /**
+     * Default Response
+     */
+    401: {
+        success: false;
+        message: string;
+    };
+    /**
+     * Default Response
+     */
+    403: {
+        success: false;
+        message: string;
+    };
+    /**
+     * Default Response
+     */
+    404: {
+        success: false;
+        message: string;
+    };
+    /**
+     * Default Response
+     */
+    409: {
+        success: false;
+        message: string;
+        code: string;
+    };
+    /**
+     * Request rate exceeded. Plan headers are available for organization limits.
+     */
+    429: {
+        success: boolean;
+        message: string;
+        statusCode?: number;
+    };
+    /**
+     * Default Response
+     */
+    502: {
+        success: false;
+        message: string;
+    };
+};
+
+export type GetV1IntegrationsByIdGa4TrafficError = GetV1IntegrationsByIdGa4TrafficErrors[keyof GetV1IntegrationsByIdGa4TrafficErrors];
+
+export type GetV1IntegrationsByIdGa4TrafficResponses = {
+    /**
+     * Default Response
+     */
+    200: {
+        success: true;
+        data: {
+            range: {
+                startDate?: string;
+                endDate?: string;
+            };
+            totals: {
+                sessions?: number;
+                totalUsers?: number;
+                pageViews?: number;
+            };
+            rows: Array<{
+                source?: string;
+                channel?: string;
+                landingPage?: string;
+                sessions?: number;
+                totalUsers?: number;
+                pageViews?: number;
+            }>;
+            byLandingPage: Array<{
+                landingPage?: string;
+                sessions?: number;
+                totalUsers?: number;
+                pageViews?: number;
+            }>;
+        };
+    };
+};
+
+export type GetV1IntegrationsByIdGa4TrafficResponse = GetV1IntegrationsByIdGa4TrafficResponses[keyof GetV1IntegrationsByIdGa4TrafficResponses];
+
+export type GetV1IntegrationsByIdGscQueriesData = {
+    body?: never;
+    path: {
+        id: string;
+    };
+    query?: {
+        startDate?: string;
+        endDate?: string;
+        segment?: 'pageTwo' | 'impressionsNoClick' | 'climbing';
+    };
+    url: '/v1/integrations/{id}/gsc/queries';
+};
+
+export type GetV1IntegrationsByIdGscQueriesErrors = {
+    /**
+     * Default Response
+     */
+    400: {
+        success: false;
+        message: string;
+    };
+    /**
+     * Default Response
+     */
+    401: {
+        success: false;
+        message: string;
+    };
+    /**
+     * Default Response
+     */
+    403: {
+        success: false;
+        message: string;
+    };
+    /**
+     * Default Response
+     */
+    404: {
+        success: false;
+        message: string;
+    };
+    /**
+     * Default Response
+     */
+    409: {
+        success: false;
+        message: string;
+        code: string;
+    };
+    /**
+     * Request rate exceeded. Plan headers are available for organization limits.
+     */
+    429: {
+        success: boolean;
+        message: string;
+        statusCode?: number;
+    };
+    /**
+     * Default Response
+     */
+    502: {
+        success: false;
+        message: string;
+    };
+};
+
+export type GetV1IntegrationsByIdGscQueriesError = GetV1IntegrationsByIdGscQueriesErrors[keyof GetV1IntegrationsByIdGscQueriesErrors];
+
+export type GetV1IntegrationsByIdGscQueriesResponses = {
+    /**
+     * Default Response
+     */
+    200: {
+        success: true;
+        data: {
+            range: {
+                startDate?: string;
+                endDate?: string;
+            };
+            segment: string | null;
+            rows: Array<{
+                query?: string;
+                page?: string | null;
+                clicks?: number;
+                impressions?: number;
+                ctr?: number;
+                position?: number;
+                previousPosition?: number;
+                positionDelta?: number;
+            }>;
+        };
+    };
+};
+
+export type GetV1IntegrationsByIdGscQueriesResponse = GetV1IntegrationsByIdGscQueriesResponses[keyof GetV1IntegrationsByIdGscQueriesResponses];
+
+export type PostV1IntegrationsByIdGscTrackAsPromptData = {
+    body: {
+        query: string;
+    };
+    path: {
+        id: string;
+    };
+    query?: never;
+    url: '/v1/integrations/{id}/gsc/track-as-prompt';
+};
+
+export type PostV1IntegrationsByIdGscTrackAsPromptErrors = {
+    /**
+     * Default Response
+     */
+    400: {
+        success: false;
+        message: string;
+    };
+    /**
+     * Default Response
+     */
+    401: {
+        success: false;
+        message: string;
+    };
+    /**
+     * Default Response
+     */
+    403: {
+        success: false;
+        message: string;
+    };
+    /**
+     * Default Response
+     */
+    404: {
+        success: false;
+        message: string;
+    };
+    /**
+     * Request rate exceeded. Plan headers are available for organization limits.
+     */
+    429: {
+        success: boolean;
+        message: string;
+        statusCode?: number;
+    };
+};
+
+export type PostV1IntegrationsByIdGscTrackAsPromptError = PostV1IntegrationsByIdGscTrackAsPromptErrors[keyof PostV1IntegrationsByIdGscTrackAsPromptErrors];
+
+export type PostV1IntegrationsByIdGscTrackAsPromptResponses = {
+    /**
+     * Default Response
+     */
+    200: {
+        success: true;
+        data: {
+            brandId: string;
+            prompts: Array<string>;
+        };
+    };
+};
+
+export type PostV1IntegrationsByIdGscTrackAsPromptResponse = PostV1IntegrationsByIdGscTrackAsPromptResponses[keyof PostV1IntegrationsByIdGscTrackAsPromptResponses];
+
+export type PostV1IntegrationsByIdGscTrackAsKeywordData = {
+    body: {
+        query: string;
+    };
+    path: {
+        id: string;
+    };
+    query?: never;
+    url: '/v1/integrations/{id}/gsc/track-as-keyword';
+};
+
+export type PostV1IntegrationsByIdGscTrackAsKeywordErrors = {
+    /**
+     * Default Response
+     */
+    400: {
+        success: false;
+        message: string;
+    };
+    /**
+     * Default Response
+     */
+    401: {
+        success: false;
+        message: string;
+    };
+    /**
+     * Default Response
+     */
+    403: {
+        success: false;
+        message: string;
+    };
+    /**
+     * Default Response
+     */
+    404: {
+        success: false;
+        message: string;
+    };
+    /**
+     * Request rate exceeded. Plan headers are available for organization limits.
+     */
+    429: {
+        success: boolean;
+        message: string;
+        statusCode?: number;
+    };
+};
+
+export type PostV1IntegrationsByIdGscTrackAsKeywordError = PostV1IntegrationsByIdGscTrackAsKeywordErrors[keyof PostV1IntegrationsByIdGscTrackAsKeywordErrors];
+
+export type PostV1IntegrationsByIdGscTrackAsKeywordResponses = {
+    /**
+     * Default Response
+     */
+    200: {
+        success: true;
+        data: {
+            brandId: string;
+            keywords: Array<string>;
+        };
+    };
+};
+
+export type PostV1IntegrationsByIdGscTrackAsKeywordResponse = PostV1IntegrationsByIdGscTrackAsKeywordResponses[keyof PostV1IntegrationsByIdGscTrackAsKeywordResponses];
+
+export type GetV1IntegrationsByIdGscSitemapsData = {
+    body?: never;
+    path: {
+        id: string;
+    };
+    query?: never;
+    url: '/v1/integrations/{id}/gsc/sitemaps';
+};
+
+export type GetV1IntegrationsByIdGscSitemapsErrors = {
+    /**
+     * Default Response
+     */
+    400: {
+        success: false;
+        message: string;
+    };
+    /**
+     * Default Response
+     */
+    401: {
+        success: false;
+        message: string;
+    };
+    /**
+     * Default Response
+     */
+    403: {
+        success: false;
+        message: string;
+    };
+    /**
+     * Default Response
+     */
+    404: {
+        success: false;
+        message: string;
+    };
+    /**
+     * Default Response
+     */
+    409: {
+        success: false;
+        message: string;
+        code: string;
+    };
+    /**
+     * Request rate exceeded. Plan headers are available for organization limits.
+     */
+    429: {
+        success: boolean;
+        message: string;
+        statusCode?: number;
+    };
+    /**
+     * Default Response
+     */
+    502: {
+        success: false;
+        message: string;
+    };
+};
+
+export type GetV1IntegrationsByIdGscSitemapsError = GetV1IntegrationsByIdGscSitemapsErrors[keyof GetV1IntegrationsByIdGscSitemapsErrors];
+
+export type GetV1IntegrationsByIdGscSitemapsResponses = {
+    /**
+     * Default Response
+     */
+    200: {
+        success: true;
+        data: {
+            sitemaps: Array<{
+                path: string;
+                lastSubmitted: string | null;
+                lastDownloaded: string | null;
+                isPending: boolean;
+                isSitemapsIndex: boolean;
+                errors: number;
+                warnings: number;
+                contents: Array<{
+                    type: string;
+                    submitted: number;
+                    indexed: number;
+                }>;
+            }>;
+        };
+    };
+};
+
+export type GetV1IntegrationsByIdGscSitemapsResponse = GetV1IntegrationsByIdGscSitemapsResponses[keyof GetV1IntegrationsByIdGscSitemapsResponses];
 
 export type PostV1RankData = {
     body: {
@@ -968,6 +2291,14 @@ export type PostV1RankErrors = {
     404: {
         success: false;
         message: string;
+    };
+    /**
+     * Request rate exceeded. Plan headers are available for organization limits.
+     */
+    429: {
+        success: boolean;
+        message: string;
+        statusCode?: number;
     };
 };
 
@@ -1049,6 +2380,14 @@ export type PostV1KeywordsErrors = {
         success: false;
         message: string;
     };
+    /**
+     * Request rate exceeded. Plan headers are available for organization limits.
+     */
+    429: {
+        success: boolean;
+        message: string;
+        statusCode?: number;
+    };
 };
 
 export type PostV1KeywordsError = PostV1KeywordsErrors[keyof PostV1KeywordsErrors];
@@ -1124,6 +2463,14 @@ export type PostV1KeywordIdeasErrors = {
         success: false;
         message: string;
     };
+    /**
+     * Request rate exceeded. Plan headers are available for organization limits.
+     */
+    429: {
+        success: boolean;
+        message: string;
+        statusCode?: number;
+    };
 };
 
 export type PostV1KeywordIdeasError = PostV1KeywordIdeasErrors[keyof PostV1KeywordIdeasErrors];
@@ -1198,6 +2545,14 @@ export type PostV1AiKeywordVolumeErrors = {
         success: false;
         message: string;
     };
+    /**
+     * Request rate exceeded. Plan headers are available for organization limits.
+     */
+    429: {
+        success: boolean;
+        message: string;
+        statusCode?: number;
+    };
 };
 
 export type PostV1AiKeywordVolumeError = PostV1AiKeywordVolumeErrors[keyof PostV1AiKeywordVolumeErrors];
@@ -1233,8 +2588,11 @@ export type PostV1AiKeywordVolumeResponse = PostV1AiKeywordVolumeResponses[keyof
 export type PostV1VisibilityData = {
     body: {
         brand: string;
+        /**
+         * Grok accepts up to 500 characters per prompt.
+         */
         prompt: string;
-        engines?: Array<'chatgpt' | 'claude' | 'gemini' | 'perplexity'>;
+        engines?: Array<'chatgpt' | 'claude' | 'gemini' | 'perplexity' | 'grok'>;
         web_search?: boolean;
         /**
          * Competitor names to detect alongside your brand. Enables `competitors_found` per engine and the `share_of_voice` rollup.
@@ -1249,13 +2607,14 @@ export type PostV1VisibilityData = {
          */
         brandId?: string;
         /**
-         * Optional per-engine model override, e.g. { "chatgpt": "gpt-4o" }. See GET /v1/models for the supported models per engine. Defaults are used for engines you omit.
+         * Optional per-engine model override, e.g. { "chatgpt": "gpt-6.2-sol" }. See GET /v1/models for the supported models per engine. Defaults are used for engines you omit.
          */
         models?: {
             chatgpt?: string;
             claude?: string;
             gemini?: string;
             perplexity?: string;
+            grok?: string;
         };
     };
     path?: never;
@@ -1291,6 +2650,21 @@ export type PostV1VisibilityErrors = {
     403: {
         success: false;
         message: string;
+    };
+    /**
+     * Default Response
+     */
+    404: {
+        success: false;
+        message: string;
+    };
+    /**
+     * Request rate exceeded. Plan headers are available for organization limits.
+     */
+    429: {
+        success: boolean;
+        message: string;
+        statusCode?: number;
     };
     /**
      * Default Response
@@ -1334,6 +2708,7 @@ export type PostV1VisibilityResponses = {
                 mentioned: boolean;
                 position: number | null;
                 competitors_found: Array<string>;
+                competitor_candidates_found: Array<string>;
                 sentiment?: string | null;
                 sources: Array<string>;
                 answer?: string;
@@ -1347,17 +2722,21 @@ export type PostV1VisibilityResponse = PostV1VisibilityResponses[keyof PostV1Vis
 
 export type PostV1PromptsRunData = {
     body: {
+        /**
+         * Grok accepts up to 500 characters per prompt.
+         */
         prompt: string;
-        engines?: Array<'chatgpt' | 'claude' | 'gemini' | 'perplexity'>;
+        engines?: Array<'chatgpt' | 'claude' | 'gemini' | 'grok' | 'perplexity'>;
         web_search?: boolean;
         /**
-         * Optional per-engine model override, e.g. { "chatgpt": "gpt-4o" }. See GET /v1/models for the supported models per engine.
+         * Optional per-engine model override, e.g. { "chatgpt": "gpt-6.2-sol" }. See GET /v1/models for the supported models per engine.
          */
         models?: {
             chatgpt?: string;
             claude?: string;
             gemini?: string;
             perplexity?: string;
+            grok?: string;
         };
     };
     path?: never;
@@ -1393,6 +2772,14 @@ export type PostV1PromptsRunErrors = {
     403: {
         success: false;
         message: string;
+    };
+    /**
+     * Request rate exceeded. Plan headers are available for organization limits.
+     */
+    429: {
+        success: boolean;
+        message: string;
+        statusCode?: number;
     };
     /**
      * Default Response
@@ -1452,6 +2839,14 @@ export type GetV1ModelsErrors = {
         success: false;
         message: string;
     };
+    /**
+     * Request rate exceeded. Plan headers are available for organization limits.
+     */
+    429: {
+        success: boolean;
+        message: string;
+        statusCode?: number;
+    };
 };
 
 export type GetV1ModelsError = GetV1ModelsErrors[keyof GetV1ModelsErrors];
@@ -1479,7 +2874,7 @@ export type GetV1SnapshotsData = {
     path?: never;
     query?: {
         brand_id?: string;
-        engine?: 'chatgpt' | 'claude' | 'gemini' | 'perplexity';
+        engine?: 'chatgpt' | 'claude' | 'gemini' | 'perplexity' | 'grok';
         prompt?: string;
         mentioned?: boolean;
         from?: string;
@@ -1504,6 +2899,14 @@ export type GetV1SnapshotsErrors = {
     403: {
         success: false;
         message: string;
+    };
+    /**
+     * Request rate exceeded. Plan headers are available for organization limits.
+     */
+    429: {
+        success: boolean;
+        message: string;
+        statusCode?: number;
     };
 };
 
@@ -1530,7 +2933,8 @@ export type GetV1SnapshotsResponses = {
                 position: number | null;
                 sources_count: number;
                 sentiment?: string | null;
-                competitors_found?: Array<string>;
+                competitors_found: Array<string>;
+                competitor_candidates_found: Array<string>;
                 checkedAt: string;
             }>;
         };
@@ -1561,6 +2965,14 @@ export type GetV1TrackersErrors = {
         success: false;
         message: string;
     };
+    /**
+     * Request rate exceeded. Plan headers are available for organization limits.
+     */
+    429: {
+        success: boolean;
+        message: string;
+        statusCode?: number;
+    };
 };
 
 export type GetV1TrackersError = GetV1TrackersErrors[keyof GetV1TrackersErrors];
@@ -1578,6 +2990,9 @@ export type GetV1TrackersResponses = {
                 brandId: string;
                 name: string | null;
                 intervalMinutes: number;
+                scheduleType: 'interval' | 'cron';
+                cronExpression: string | null;
+                timezone: string;
                 enabled: boolean;
                 prompts?: Array<string>;
                 engines?: Array<string>;
@@ -1586,6 +3001,7 @@ export type GetV1TrackersResponses = {
                     claude?: string;
                     gemini?: string;
                     perplexity?: string;
+                    grok?: string;
                 };
                 captureSentiment?: boolean;
                 lastRunAt: string | null;
@@ -1606,24 +3022,40 @@ export type PostV1TrackersData = {
     body: {
         brandId: string;
         name?: string;
-        intervalMinutes: number;
+        /**
+         * Recurring interval in minutes. Omit when using cronExpression. Defaults to daily (1440).
+         */
+        intervalMinutes?: number;
+        /**
+         * Cron schedule, for example "0 9 * * 1-5" for weekdays at 09:00. Minimum cadence is hourly.
+         */
+        cronExpression?: string;
+        /**
+         * IANA timezone used by cronExpression, for example "America/New_York".
+         */
+        timezone?: string;
+        /**
+         * Also enqueue the first scan immediately after creation.
+         */
+        runNow?: boolean;
         enabled?: boolean;
         /**
-         * Override the brand's prompts for this tracker (empty = use the brand's).
+         * Override the brand's prompts for this tracker (empty = use the brand's). Grok accepts up to 500 characters per prompt.
          */
         prompts?: Array<string>;
         /**
          * Override the brand's engines for this tracker (empty = use the brand's).
          */
-        engines?: Array<'chatgpt' | 'claude' | 'gemini' | 'perplexity'>;
+        engines?: Array<'chatgpt' | 'claude' | 'gemini' | 'perplexity' | 'grok'>;
         /**
-         * Optional per-engine model override, e.g. { "chatgpt": "gpt-4o" }. See GET /v1/models for supported models. Defaults are used for engines you omit.
+         * Optional per-engine model override, e.g. { "chatgpt": "gpt-6.2-sol" }. See GET /v1/models for supported models. Defaults are used for engines you omit.
          */
         models?: {
             chatgpt?: string;
             claude?: string;
             gemini?: string;
             perplexity?: string;
+            grok?: string;
         };
         /**
          * Classify sentiment on each run. Adds 1 credit per engine per prompt.
@@ -1664,6 +3096,14 @@ export type PostV1TrackersErrors = {
         success: false;
         message: string;
     };
+    /**
+     * Request rate exceeded. Plan headers are available for organization limits.
+     */
+    429: {
+        success: boolean;
+        message: string;
+        statusCode?: number;
+    };
 };
 
 export type PostV1TrackersError = PostV1TrackersErrors[keyof PostV1TrackersErrors];
@@ -1680,6 +3120,9 @@ export type PostV1TrackersResponses = {
             brandId: string;
             name: string | null;
             intervalMinutes: number;
+            scheduleType: 'interval' | 'cron';
+            cronExpression: string | null;
+            timezone: string;
             enabled: boolean;
             prompts?: Array<string>;
             engines?: Array<string>;
@@ -1688,6 +3131,7 @@ export type PostV1TrackersResponses = {
                 claude?: string;
                 gemini?: string;
                 perplexity?: string;
+                grok?: string;
             };
             captureSentiment?: boolean;
             lastRunAt: string | null;
@@ -1698,6 +3142,7 @@ export type PostV1TrackersResponses = {
             createdAt: string;
             updatedAt: string;
         };
+        runQueued?: boolean;
     };
 };
 
@@ -1733,6 +3178,14 @@ export type DeleteV1TrackersByIdErrors = {
     404: {
         success: false;
         message: string;
+    };
+    /**
+     * Request rate exceeded. Plan headers are available for organization limits.
+     */
+    429: {
+        success: boolean;
+        message: string;
+        statusCode?: number;
     };
 };
 
@@ -1784,6 +3237,14 @@ export type GetV1TrackersByIdErrors = {
         success: false;
         message: string;
     };
+    /**
+     * Request rate exceeded. Plan headers are available for organization limits.
+     */
+    429: {
+        success: boolean;
+        message: string;
+        statusCode?: number;
+    };
 };
 
 export type GetV1TrackersByIdError = GetV1TrackersByIdErrors[keyof GetV1TrackersByIdErrors];
@@ -1800,6 +3261,9 @@ export type GetV1TrackersByIdResponses = {
             brandId: string;
             name: string | null;
             intervalMinutes: number;
+            scheduleType: 'interval' | 'cron';
+            cronExpression: string | null;
+            timezone: string;
             enabled: boolean;
             prompts?: Array<string>;
             engines?: Array<string>;
@@ -1808,6 +3272,7 @@ export type GetV1TrackersByIdResponses = {
                 claude?: string;
                 gemini?: string;
                 perplexity?: string;
+                grok?: string;
             };
             captureSentiment?: boolean;
             lastRunAt: string | null;
@@ -1818,6 +3283,7 @@ export type GetV1TrackersByIdResponses = {
             createdAt: string;
             updatedAt: string;
         };
+        runQueued?: boolean;
     };
 };
 
@@ -1825,19 +3291,28 @@ export type GetV1TrackersByIdResponse = GetV1TrackersByIdResponses[keyof GetV1Tr
 
 export type PatchV1TrackersByIdData = {
     body: {
-        name?: string;
+        name?: string | null;
         intervalMinutes?: number;
-        enabled?: boolean;
-        prompts?: Array<string>;
-        engines?: Array<'chatgpt' | 'claude' | 'gemini' | 'perplexity'>;
         /**
-         * Optional per-engine model override, e.g. { "chatgpt": "gpt-4o" }. See GET /v1/models for supported models. Defaults are used for engines you omit.
+         * Set a cron expression to switch to cron scheduling, or null to switch back to interval scheduling.
+         */
+        cronExpression?: string | null;
+        timezone?: string;
+        enabled?: boolean;
+        /**
+         * Grok accepts up to 500 characters per prompt.
+         */
+        prompts?: Array<string>;
+        engines?: Array<'chatgpt' | 'claude' | 'gemini' | 'perplexity' | 'grok'>;
+        /**
+         * Optional per-engine model override, e.g. { "chatgpt": "gpt-6.2-sol" }. See GET /v1/models for supported models. Defaults are used for engines you omit.
          */
         models?: {
             chatgpt?: string;
             claude?: string;
             gemini?: string;
             perplexity?: string;
+            grok?: string;
         };
         captureSentiment?: boolean;
     };
@@ -1877,6 +3352,14 @@ export type PatchV1TrackersByIdErrors = {
         success: false;
         message: string;
     };
+    /**
+     * Request rate exceeded. Plan headers are available for organization limits.
+     */
+    429: {
+        success: boolean;
+        message: string;
+        statusCode?: number;
+    };
 };
 
 export type PatchV1TrackersByIdError = PatchV1TrackersByIdErrors[keyof PatchV1TrackersByIdErrors];
@@ -1893,6 +3376,9 @@ export type PatchV1TrackersByIdResponses = {
             brandId: string;
             name: string | null;
             intervalMinutes: number;
+            scheduleType: 'interval' | 'cron';
+            cronExpression: string | null;
+            timezone: string;
             enabled: boolean;
             prompts?: Array<string>;
             engines?: Array<string>;
@@ -1901,6 +3387,7 @@ export type PatchV1TrackersByIdResponses = {
                 claude?: string;
                 gemini?: string;
                 perplexity?: string;
+                grok?: string;
             };
             captureSentiment?: boolean;
             lastRunAt: string | null;
@@ -1911,6 +3398,7 @@ export type PatchV1TrackersByIdResponses = {
             createdAt: string;
             updatedAt: string;
         };
+        runQueued?: boolean;
     };
 };
 
@@ -1946,6 +3434,14 @@ export type PostV1TrackersByIdRunErrors = {
     404: {
         success: false;
         message: string;
+    };
+    /**
+     * Request rate exceeded. Plan headers are available for organization limits.
+     */
+    429: {
+        success: boolean;
+        message: string;
+        statusCode?: number;
     };
 };
 
@@ -1990,6 +3486,14 @@ export type GetV1ScansErrors = {
     403: {
         success: false;
         message: string;
+    };
+    /**
+     * Request rate exceeded. Plan headers are available for organization limits.
+     */
+    429: {
+        success: boolean;
+        message: string;
+        statusCode?: number;
     };
 };
 
@@ -2049,7 +3553,7 @@ export type PostV1ScansData = {
         domain?: string;
         prompts: Array<string>;
         /**
-         * Async-capable engines only (chatgpt, claude, gemini). Perplexity has no async mode — use /v1/visibility for it.
+         * Async-capable engines only (chatgpt, claude, gemini). Use /v1/visibility for Perplexity or Grok.
          */
         engines?: Array<'chatgpt' | 'claude' | 'gemini'>;
         competitors?: Array<string>;
@@ -2060,7 +3564,7 @@ export type PostV1ScansData = {
          */
         brandId?: string;
         /**
-         * Optional per-engine model override, e.g. { "chatgpt": "gpt-4o" }. See GET /v1/models for supported models. Defaults are used for engines you omit.
+         * Optional per-engine model override, e.g. { "chatgpt": "gpt-6.2-sol" }. See GET /v1/models for supported models. Defaults are used for engines you omit.
          */
         models?: {
             chatgpt?: string;
@@ -2101,6 +3605,21 @@ export type PostV1ScansErrors = {
     403: {
         success: false;
         message: string;
+    };
+    /**
+     * Default Response
+     */
+    404: {
+        success: false;
+        message: string;
+    };
+    /**
+     * Request rate exceeded. Plan headers are available for organization limits.
+     */
+    429: {
+        success: boolean;
+        message: string;
+        statusCode?: number;
     };
 };
 
@@ -2185,6 +3704,14 @@ export type GetV1ScansByIdErrors = {
     404: {
         success: false;
         message: string;
+    };
+    /**
+     * Request rate exceeded. Plan headers are available for organization limits.
+     */
+    429: {
+        success: boolean;
+        message: string;
+        statusCode?: number;
     };
 };
 
@@ -2271,6 +3798,14 @@ export type GetV1AlertsErrors = {
         success: false;
         message: string;
     };
+    /**
+     * Request rate exceeded. Plan headers are available for organization limits.
+     */
+    429: {
+        success: boolean;
+        message: string;
+        statusCode?: number;
+    };
 };
 
 export type GetV1AlertsError = GetV1AlertsErrors[keyof GetV1AlertsErrors];
@@ -2342,6 +3877,14 @@ export type PostV1RecommendationsErrors = {
         success: false;
         message: string;
     };
+    /**
+     * Request rate exceeded. Plan headers are available for organization limits.
+     */
+    429: {
+        success: boolean;
+        message: string;
+        statusCode?: number;
+    };
 };
 
 export type PostV1RecommendationsError = PostV1RecommendationsErrors[keyof PostV1RecommendationsErrors];
@@ -2392,6 +3935,14 @@ export type GetV1NotificationsErrors = {
     403: {
         success: false;
         message: string;
+    };
+    /**
+     * Request rate exceeded. Plan headers are available for organization limits.
+     */
+    429: {
+        success: boolean;
+        message: string;
+        statusCode?: number;
     };
 };
 
@@ -2472,6 +4023,14 @@ export type PostV1NotificationsErrors = {
         success: false;
         message: string;
     };
+    /**
+     * Request rate exceeded. Plan headers are available for organization limits.
+     */
+    429: {
+        success: boolean;
+        message: string;
+        statusCode?: number;
+    };
 };
 
 export type PostV1NotificationsError = PostV1NotificationsErrors[keyof PostV1NotificationsErrors];
@@ -2532,6 +4091,14 @@ export type DeleteV1NotificationsByIdErrors = {
         success: false;
         message: string;
     };
+    /**
+     * Request rate exceeded. Plan headers are available for organization limits.
+     */
+    429: {
+        success: boolean;
+        message: string;
+        statusCode?: number;
+    };
 };
 
 export type DeleteV1NotificationsByIdError = DeleteV1NotificationsByIdErrors[keyof DeleteV1NotificationsByIdErrors];
@@ -2581,6 +4148,14 @@ export type GetV1NotificationsByIdErrors = {
     404: {
         success: false;
         message: string;
+    };
+    /**
+     * Request rate exceeded. Plan headers are available for organization limits.
+     */
+    429: {
+        success: boolean;
+        message: string;
+        statusCode?: number;
     };
 };
 
@@ -2661,6 +4236,14 @@ export type PatchV1NotificationsByIdErrors = {
         success: false;
         message: string;
     };
+    /**
+     * Request rate exceeded. Plan headers are available for organization limits.
+     */
+    429: {
+        success: boolean;
+        message: string;
+        statusCode?: number;
+    };
 };
 
 export type PatchV1NotificationsByIdError = PatchV1NotificationsByIdErrors[keyof PatchV1NotificationsByIdErrors];
@@ -2720,6 +4303,14 @@ export type PostV1NotificationsByIdRotateSecretErrors = {
     404: {
         success: false;
         message: string;
+    };
+    /**
+     * Request rate exceeded. Plan headers are available for organization limits.
+     */
+    429: {
+        success: boolean;
+        message: string;
+        statusCode?: number;
     };
 };
 
@@ -2781,6 +4372,14 @@ export type PostV1NotificationsByIdTestErrors = {
         success: false;
         message: string;
     };
+    /**
+     * Request rate exceeded. Plan headers are available for organization limits.
+     */
+    429: {
+        success: boolean;
+        message: string;
+        statusCode?: number;
+    };
 };
 
 export type PostV1NotificationsByIdTestError = PostV1NotificationsByIdTestErrors[keyof PostV1NotificationsByIdTestErrors];
@@ -2840,6 +4439,14 @@ export type PostV1BacklinksErrors = {
     403: {
         success: false;
         message: string;
+    };
+    /**
+     * Request rate exceeded. Plan headers are available for organization limits.
+     */
+    429: {
+        success: boolean;
+        message: string;
+        statusCode?: number;
     };
 };
 
@@ -2927,6 +4534,14 @@ export type PostV1DomainOverviewErrors = {
     404: {
         success: false;
         message: string;
+    };
+    /**
+     * Request rate exceeded. Plan headers are available for organization limits.
+     */
+    429: {
+        success: boolean;
+        message: string;
+        statusCode?: number;
     };
 };
 
@@ -3018,6 +4633,14 @@ export type PostV1RankedKeywordsErrors = {
         success: false;
         message: string;
     };
+    /**
+     * Request rate exceeded. Plan headers are available for organization limits.
+     */
+    429: {
+        success: boolean;
+        message: string;
+        statusCode?: number;
+    };
 };
 
 export type PostV1RankedKeywordsError = PostV1RankedKeywordsErrors[keyof PostV1RankedKeywordsErrors];
@@ -3092,6 +4715,14 @@ export type PostV1AuditErrors = {
         success: false;
         message: string;
     };
+    /**
+     * Request rate exceeded. Plan headers are available for organization limits.
+     */
+    429: {
+        success: boolean;
+        message: string;
+        statusCode?: number;
+    };
 };
 
 export type PostV1AuditError = PostV1AuditErrors[keyof PostV1AuditErrors];
@@ -3131,10 +4762,16 @@ export type PostV1MentionsData = {
          */
         domain?: string;
         /**
-         * Which AI surface to search. `google` = Google AI Overviews (all locales). `chat_gpt` = ChatGPT (US + English only).
+         * `google` = Google AI Overviews. `chat_gpt` = ChatGPT. If you provide both location and language, the pair must be supported. Omit both for US English.
          */
         platform?: 'google' | 'chat_gpt';
+        /**
+         * Country name. If only language is given, the first supported country is used.
+         */
         location?: string;
+        /**
+         * Search language. Defaults to the first supported language for the country. Answers may be in another language.
+         */
         language?: string;
         /**
          * Where in the AI response to look for the brand.
@@ -3175,6 +4812,14 @@ export type PostV1MentionsErrors = {
     403: {
         success: false;
         message: string;
+    };
+    /**
+     * Request rate exceeded. Plan headers are available for organization limits.
+     */
+    429: {
+        success: boolean;
+        message: string;
+        statusCode?: number;
     };
 };
 
@@ -3229,8 +4874,17 @@ export type PostV1MentionsHistoryData = {
          * The brand's domain (e.g. 'polar.sh'). Strongly recommended — scopes results to answers that actually cite your site, which disambiguates common-word brand names. Without it, matching falls back to the brand name in the answer text.
          */
         domain?: string;
+        /**
+         * `google` = Google AI Overviews. `chat_gpt` = ChatGPT. If you provide both location and language, the pair must be supported. Omit both for US English.
+         */
         platform?: 'google' | 'chat_gpt';
+        /**
+         * Country name. If only language is given, the first supported country is used.
+         */
         location?: string;
+        /**
+         * Search language. Defaults to the first supported language for the country. Answers may be in another language.
+         */
         language?: string;
         scope?: Array<'any' | 'question' | 'answer' | 'brand_entities' | 'fan_out_queries'>;
     };
@@ -3267,6 +4921,14 @@ export type PostV1MentionsHistoryErrors = {
     403: {
         success: false;
         message: string;
+    };
+    /**
+     * Request rate exceeded. Plan headers are available for organization limits.
+     */
+    429: {
+        success: boolean;
+        message: string;
+        statusCode?: number;
     };
 };
 
@@ -3309,10 +4971,16 @@ export type PostV1CitationsData = {
          */
         group_by?: 'pages' | 'domains';
         /**
-         * `google` = Google AI Overviews (all locales). `chat_gpt` = ChatGPT (US + English only).
+         * `google` = Google AI Overviews. `chat_gpt` = ChatGPT. If you provide both location and language, the pair must be supported. Omit both for US English.
          */
         platform?: 'google' | 'chat_gpt';
+        /**
+         * Country name. If only language is given, the first supported country is used.
+         */
         location?: string;
+        /**
+         * Search language. Defaults to the first supported language for the country. Answers may be in another language.
+         */
         language?: string;
         scope?: Array<'any' | 'question' | 'answer' | 'brand_entities' | 'fan_out_queries'>;
         limit?: number;
@@ -3350,6 +5018,14 @@ export type PostV1CitationsErrors = {
     403: {
         success: false;
         message: string;
+    };
+    /**
+     * Request rate exceeded. Plan headers are available for organization limits.
+     */
+    429: {
+        success: boolean;
+        message: string;
+        statusCode?: number;
     };
 };
 
@@ -3422,6 +5098,14 @@ export type PostV1CompetitorsErrors = {
     403: {
         success: false;
         message: string;
+    };
+    /**
+     * Request rate exceeded. Plan headers are available for organization limits.
+     */
+    429: {
+        success: boolean;
+        message: string;
+        statusCode?: number;
     };
 };
 
