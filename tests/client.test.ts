@@ -67,6 +67,35 @@ describe('client and API contract', () => {
     await makeClient(fetch).prompts.run({ body });
     expect(await (fetch.mock.calls[0]![0] as Request).json()).toEqual(body);
   });
+  it('configures a manual report and reads evidence without starting a run', async () => {
+    const fetch = vi.fn<typeof globalThis.fetch>().mockImplementation(async () => json({ success: true }));
+    const client = makeClient(fetch);
+    const query = { brandId: 'acme' };
+    const path = { id: 'r1' };
+    const body = {
+      promptTexts: ['Best CRM?'],
+      models: { chatgpt: 'gpt-6-luna' },
+      webEngines: [],
+      schedule: null,
+      time: '09:00',
+      weekday: 1,
+    };
+    await client.reports.create({ query, body });
+    await client.reports.addPrompt({ query, path, body: { revision: 1, text: 'Best CRM for teams?' } });
+    await client.reports.overview({ query: { ...query, reportId: path.id } });
+    await client.reports.runs.get({ query, path: { ...path, runId: 'run' } });
+    await client.answers.list({ query: { ...query, historyId: 'question' } });
+    const requests = fetch.mock.calls.map(([req]) => req as Request);
+    expect(await requests[0]!.json()).toEqual(body);
+    expect(requests.map((req) => [req.method, new URL(req.url).pathname])).toEqual([
+      ['POST', '/v1/reports'],
+      ['POST', '/v1/reports/r1/prompts'],
+      ['GET', '/v1/reports/overview'],
+      ['GET', '/v1/reports/r1/runs/run'],
+      ['GET', '/v1/answers'],
+    ]);
+    expect(requests.every((req) => new URL(req.url).searchParams.get('brandId') === 'acme')).toBe(true);
+  });
   it('requires a non-empty API key', () => {
     expect(() => new Trackee()).toThrow(TrackeeError);
     expect(() => new Trackee({ apiKey: '  ' })).toThrow(TrackeeError);
@@ -124,12 +153,13 @@ describe('client and API contract', () => {
     const client = makeClient(fetch);
     await client.brands.create({ body: { name: 'Acme', domain: 'acme.com' } });
     const result = await client.brands.get({ path: { id: 'a/b ?' } });
-    await client.scans.list({ query: { limit: 5, offset: 10 } });
+    await client.prompts.history({ query: { brandId: 'acme', limit: 5, includeUnanswered: true } });
     expect(await (fetch.mock.calls[0]![0] as Request).json()).toEqual({ name: 'Acme', domain: 'acme.com' });
     expect((fetch.mock.calls[1]![0] as Request).url).toContain('/v1/brands/a%2Fb%20%3F');
     const query = new URL((fetch.mock.calls[2]![0] as Request).url).searchParams;
     expect(query.get('limit')).toBe('5');
-    expect(query.get('offset')).toBe('10');
+    expect(query.get('includeUnanswered')).toBe('true');
+    expect(query.get('brandId')).toBe('acme');
     expect(result.response.headers.get('x-request-id')).toBe('123');
     expect(result.data.success).toBe(true);
     expect(result.request).toBeInstanceOf(Request);
@@ -237,7 +267,11 @@ describe('retries and cancellation', () => {
       return json({}, 503);
     });
     await expect(
-      makeClient(fetch, { maxRetries: 2 }).scans.create({ body: { brand: 'Acme', prompts: ['Best CRM?'] } }),
+      makeClient(fetch, { maxRetries: 2 }).reports.run({
+        query: { brandId: 'acme' },
+        path: { id: 'report-id' },
+        body: { requestKey: 'b53c90b9-88f1-4b6f-8031-30c42236416a', revision: 1 },
+      }),
     ).rejects.toBeInstanceOf(TrackeeError);
     expect(fetch).toHaveBeenCalledOnce();
   });
@@ -248,8 +282,12 @@ describe('retries and cancellation', () => {
       bodies.push(await (request as Request).json());
       return json({}, bodies.length === 1 ? 503 : 200);
     });
-    const body = { brand: 'Acme', prompts: ['Best CRM?'] };
-    const promise = makeClient(fetch, { maxRetries: 1, retryUnsafeRequests: true }).scans.create({ body });
+    const body = { requestKey: 'b53c90b9-88f1-4b6f-8031-30c42236416a', revision: 1 };
+    const promise = makeClient(fetch, { maxRetries: 1, retryUnsafeRequests: true }).reports.run({
+      query: { brandId: 'acme' },
+      path: { id: 'report-id' },
+      body,
+    });
     await vi.runAllTimersAsync();
     await promise;
     expect(bodies).toEqual([body, body]);

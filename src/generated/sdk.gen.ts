@@ -2,7 +2,7 @@
 
 import type { Client, ClientMeta, Options as Options2, RequestResult, TDataShape } from './client';
 import { client } from './client.gen';
-import type { DeleteV1BrandsByIdData, DeleteV1BrandsByIdErrors, DeleteV1BrandsByIdResponses, DeleteV1NotificationsByIdData, DeleteV1NotificationsByIdErrors, DeleteV1NotificationsByIdResponses, DeleteV1TrackersByIdData, DeleteV1TrackersByIdErrors, DeleteV1TrackersByIdResponses, GetV1AlertsData, GetV1AlertsErrors, GetV1AlertsResponses, GetV1BrandsByIdCompetitorsData, GetV1BrandsByIdCompetitorsErrors, GetV1BrandsByIdCompetitorsResponses, GetV1BrandsByIdData, GetV1BrandsByIdErrors, GetV1BrandsByIdKeywordsData, GetV1BrandsByIdKeywordsErrors, GetV1BrandsByIdKeywordsResponses, GetV1BrandsByIdOverviewData, GetV1BrandsByIdOverviewErrors, GetV1BrandsByIdOverviewResponses, GetV1BrandsByIdPromptsData, GetV1BrandsByIdPromptsErrors, GetV1BrandsByIdPromptsResponses, GetV1BrandsByIdResponses, GetV1BrandsByIdTimelineData, GetV1BrandsByIdTimelineErrors, GetV1BrandsByIdTimelineResponses, GetV1BrandsData, GetV1BrandsErrors, GetV1BrandsResponses, GetV1HealthAuthData, GetV1HealthAuthResponses, GetV1HealthData, GetV1HealthResponses, GetV1ModelsData, GetV1ModelsErrors, GetV1ModelsResponses, GetV1NotificationsByIdData, GetV1NotificationsByIdErrors, GetV1NotificationsByIdResponses, GetV1NotificationsData, GetV1NotificationsErrors, GetV1NotificationsResponses, GetV1ScansByIdData, GetV1ScansByIdErrors, GetV1ScansByIdResponses, GetV1ScansData, GetV1ScansErrors, GetV1ScansResponses, GetV1SnapshotsData, GetV1SnapshotsErrors, GetV1SnapshotsResponses, GetV1TrackersByIdData, GetV1TrackersByIdErrors, GetV1TrackersByIdResponses, GetV1TrackersData, GetV1TrackersErrors, GetV1TrackersResponses, GetV1UsageData, GetV1UsageErrors, GetV1UsageResponses, PatchV1BrandsByIdData, PatchV1BrandsByIdErrors, PatchV1BrandsByIdResponses, PatchV1NotificationsByIdData, PatchV1NotificationsByIdErrors, PatchV1NotificationsByIdResponses, PatchV1TrackersByIdData, PatchV1TrackersByIdErrors, PatchV1TrackersByIdResponses, PostV1AiKeywordVolumeData, PostV1AiKeywordVolumeErrors, PostV1AiKeywordVolumeResponses, PostV1AuditData, PostV1AuditErrors, PostV1AuditResponses, PostV1BacklinksData, PostV1BacklinksErrors, PostV1BacklinksResponses, PostV1BrandsData, PostV1BrandsErrors, PostV1BrandsResponses, PostV1CitationsData, PostV1CitationsErrors, PostV1CitationsResponses, PostV1CompetitorsData, PostV1CompetitorsErrors, PostV1CompetitorsResponses, PostV1DomainOverviewData, PostV1DomainOverviewErrors, PostV1DomainOverviewResponses, PostV1KeywordIdeasData, PostV1KeywordIdeasErrors, PostV1KeywordIdeasResponses, PostV1KeywordsData, PostV1KeywordsErrors, PostV1KeywordsResponses, PostV1MentionsData, PostV1MentionsErrors, PostV1MentionsHistoryData, PostV1MentionsHistoryErrors, PostV1MentionsHistoryResponses, PostV1MentionsResponses, PostV1NotificationsByIdRotateSecretData, PostV1NotificationsByIdRotateSecretErrors, PostV1NotificationsByIdRotateSecretResponses, PostV1NotificationsByIdTestData, PostV1NotificationsByIdTestErrors, PostV1NotificationsByIdTestResponses, PostV1NotificationsData, PostV1NotificationsErrors, PostV1NotificationsResponses, PostV1PromptsRunData, PostV1PromptsRunErrors, PostV1PromptsRunResponses, PostV1RankData, PostV1RankedKeywordsData, PostV1RankedKeywordsErrors, PostV1RankedKeywordsResponses, PostV1RankErrors, PostV1RankResponses, PostV1RecommendationsData, PostV1RecommendationsErrors, PostV1RecommendationsResponses, PostV1ScansData, PostV1ScansErrors, PostV1ScansResponses, PostV1TrackersByIdRunData, PostV1TrackersByIdRunErrors, PostV1TrackersByIdRunResponses, PostV1TrackersData, PostV1TrackersErrors, PostV1TrackersResponses, PostV1VisibilityData, PostV1VisibilityErrors, PostV1VisibilityResponses, PutV1BrandsByIdCompetitorsData, PutV1BrandsByIdCompetitorsErrors, PutV1BrandsByIdCompetitorsResponses, PutV1BrandsByIdKeywordsData, PutV1BrandsByIdKeywordsErrors, PutV1BrandsByIdKeywordsResponses, PutV1BrandsByIdPromptsData, PutV1BrandsByIdPromptsErrors, PutV1BrandsByIdPromptsResponses } from './types.gen';
+import type { DeleteV1BrandsByIdData, DeleteV1BrandsByIdErrors, DeleteV1BrandsByIdResponses, DeleteV1ContentArticlesByIdData, DeleteV1ContentArticlesByIdErrors, DeleteV1ContentArticlesByIdResponses, DeleteV1ContentArticlesByIdScheduleData, DeleteV1ContentArticlesByIdScheduleErrors, DeleteV1ContentArticlesByIdScheduleResponses, DeleteV1ContentKnowledgeFactsByFactIdData, DeleteV1ContentKnowledgeFactsByFactIdErrors, DeleteV1ContentKnowledgeFactsByFactIdResponses, DeleteV1ContentPagesByIdData, DeleteV1ContentPagesByIdErrors, DeleteV1ContentPagesByIdResponses, DeleteV1IntegrationsByIdData, DeleteV1IntegrationsByIdErrors, DeleteV1IntegrationsByIdResponses, DeleteV1PromptsByIdData, DeleteV1PromptsByIdErrors, DeleteV1PromptsByIdResponses, DeleteV1ReportsByIdData, DeleteV1ReportsByIdErrors, DeleteV1ReportsByIdResponses, GetV1AnswersByIdData, GetV1AnswersByIdErrors, GetV1AnswersByIdResponses, GetV1AnswersData, GetV1AnswersErrors, GetV1AnswersResponses, GetV1BrandDiscoveriesByIdData, GetV1BrandDiscoveriesByIdErrors, GetV1BrandDiscoveriesByIdResponses, GetV1BrandDiscoveriesLatestData, GetV1BrandDiscoveriesLatestErrors, GetV1BrandDiscoveriesLatestResponses, GetV1BrandsByIdCompetitorsData, GetV1BrandsByIdCompetitorsErrors, GetV1BrandsByIdCompetitorsResponses, GetV1BrandsByIdData, GetV1BrandsByIdErrors, GetV1BrandsByIdKeywordsData, GetV1BrandsByIdKeywordsErrors, GetV1BrandsByIdKeywordsResponses, GetV1BrandsByIdPromptsData, GetV1BrandsByIdPromptsErrors, GetV1BrandsByIdPromptsResponses, GetV1BrandsByIdResponses, GetV1BrandsData, GetV1BrandsErrors, GetV1BrandsResponses, GetV1ContentAccessData, GetV1ContentAccessErrors, GetV1ContentAccessResponses, GetV1ContentArticlesByIdData, GetV1ContentArticlesByIdErrors, GetV1ContentArticlesByIdExportData, GetV1ContentArticlesByIdExportErrors, GetV1ContentArticlesByIdExportResponses, GetV1ContentArticlesByIdResponses, GetV1ContentArticlesData, GetV1ContentArticlesErrors, GetV1ContentArticlesResponses, GetV1ContentBudgetData, GetV1ContentBudgetErrors, GetV1ContentBudgetResponses, GetV1ContentCalendarFillData, GetV1ContentCalendarFillErrors, GetV1ContentCalendarFillResponses, GetV1ContentKnowledgeData, GetV1ContentKnowledgeErrors, GetV1ContentKnowledgeResponses, GetV1ContentOpportunitiesData, GetV1ContentOpportunitiesErrors, GetV1ContentOpportunitiesResponses, GetV1ContentPagesByIdData, GetV1ContentPagesByIdErrors, GetV1ContentPagesByIdResponses, GetV1ContentPagesData, GetV1ContentPagesErrors, GetV1ContentPagesResponses, GetV1ContentPlansByIdData, GetV1ContentPlansByIdErrors, GetV1ContentPlansByIdResponses, GetV1ContentPlansData, GetV1ContentPlansErrors, GetV1ContentPlansResponses, GetV1ContentQuestionsData, GetV1ContentQuestionsErrors, GetV1ContentQuestionsResponses, GetV1ContentSettingsData, GetV1ContentSettingsErrors, GetV1ContentSettingsResponses, GetV1ContentTargetsData, GetV1ContentTargetsErrors, GetV1ContentTargetsResponses, GetV1HealthAuthData, GetV1HealthAuthResponses, GetV1HealthData, GetV1HealthResponses, GetV1IntegrationsByIdData, GetV1IntegrationsByIdErrors, GetV1IntegrationsByIdGa4PropertiesData, GetV1IntegrationsByIdGa4PropertiesErrors, GetV1IntegrationsByIdGa4PropertiesResponses, GetV1IntegrationsByIdGa4TrafficData, GetV1IntegrationsByIdGa4TrafficErrors, GetV1IntegrationsByIdGa4TrafficResponses, GetV1IntegrationsByIdGscQueriesData, GetV1IntegrationsByIdGscQueriesErrors, GetV1IntegrationsByIdGscQueriesResponses, GetV1IntegrationsByIdGscSitemapsData, GetV1IntegrationsByIdGscSitemapsErrors, GetV1IntegrationsByIdGscSitemapsResponses, GetV1IntegrationsByIdGscSitesData, GetV1IntegrationsByIdGscSitesErrors, GetV1IntegrationsByIdGscSitesResponses, GetV1IntegrationsByIdResponses, GetV1IntegrationsData, GetV1IntegrationsErrors, GetV1IntegrationsResponses, GetV1ModelsData, GetV1ModelsErrors, GetV1ModelsResponses, GetV1PromptsByIdData, GetV1PromptsByIdErrors, GetV1PromptsByIdResponses, GetV1PromptsData, GetV1PromptsErrors, GetV1PromptsHistoryData, GetV1PromptsHistoryErrors, GetV1PromptsHistoryResponses, GetV1PromptsResponses, GetV1ReportsByIdData, GetV1ReportsByIdErrors, GetV1ReportsByIdResponses, GetV1ReportsByIdRunsByRunIdData, GetV1ReportsByIdRunsByRunIdErrors, GetV1ReportsByIdRunsByRunIdResponses, GetV1ReportsByIdRunsData, GetV1ReportsByIdRunsErrors, GetV1ReportsByIdRunsResponses, GetV1ReportsData, GetV1ReportsErrors, GetV1ReportsOverviewData, GetV1ReportsOverviewErrors, GetV1ReportsOverviewResponses, GetV1ReportsResponses, GetV1UsageData, GetV1UsageErrors, GetV1UsageResponses, PatchV1BrandsByIdData, PatchV1BrandsByIdErrors, PatchV1BrandsByIdResponses, PatchV1ContentArticlesByIdData, PatchV1ContentArticlesByIdErrors, PatchV1ContentArticlesByIdResponses, PatchV1ContentKnowledgeFactsByFactIdData, PatchV1ContentKnowledgeFactsByFactIdErrors, PatchV1ContentKnowledgeFactsByFactIdResponses, PatchV1ContentOpportunitiesByIdData, PatchV1ContentOpportunitiesByIdErrors, PatchV1ContentOpportunitiesByIdResponses, PatchV1ContentPagesByIdData, PatchV1ContentPagesByIdErrors, PatchV1ContentPagesByIdResponses, PatchV1ContentPlansByIdIdeasByIdeaIdData, PatchV1ContentPlansByIdIdeasByIdeaIdErrors, PatchV1ContentPlansByIdIdeasByIdeaIdResponses, PatchV1IntegrationsByIdData, PatchV1IntegrationsByIdErrors, PatchV1IntegrationsByIdResponses, PatchV1PromptsByIdData, PatchV1PromptsByIdErrors, PatchV1PromptsByIdResponses, PatchV1ReportsByIdData, PatchV1ReportsByIdErrors, PatchV1ReportsByIdResponses, PostV1AiKeywordVolumeData, PostV1AiKeywordVolumeErrors, PostV1AiKeywordVolumeResponses, PostV1AuditData, PostV1AuditErrors, PostV1AuditResponses, PostV1BacklinksData, PostV1BacklinksErrors, PostV1BacklinksResponses, PostV1BrandDiscoveriesByIdApplyData, PostV1BrandDiscoveriesByIdApplyErrors, PostV1BrandDiscoveriesByIdApplyResponses, PostV1BrandDiscoveriesData, PostV1BrandDiscoveriesErrors, PostV1BrandDiscoveriesResponses, PostV1BrandsData, PostV1BrandsErrors, PostV1BrandsResponses, PostV1CitationsData, PostV1CitationsErrors, PostV1CitationsResponses, PostV1CompetitorsData, PostV1CompetitorsErrors, PostV1CompetitorsResponses, PostV1ContentArticlesByIdBriefData, PostV1ContentArticlesByIdBriefErrors, PostV1ContentArticlesByIdBriefResponses, PostV1ContentArticlesByIdCoverData, PostV1ContentArticlesByIdCoverErrors, PostV1ContentArticlesByIdCoverResponses, PostV1ContentArticlesByIdEditData, PostV1ContentArticlesByIdEditErrors, PostV1ContentArticlesByIdEditResponses, PostV1ContentArticlesByIdImagesData, PostV1ContentArticlesByIdImagesErrors, PostV1ContentArticlesByIdImagesResponses, PostV1ContentArticlesByIdImagesUploadData, PostV1ContentArticlesByIdImagesUploadErrors, PostV1ContentArticlesByIdImagesUploadResponses, PostV1ContentArticlesByIdLiveData, PostV1ContentArticlesByIdLiveErrors, PostV1ContentArticlesByIdLiveResponses, PostV1ContentArticlesByIdProposalData, PostV1ContentArticlesByIdProposalErrors, PostV1ContentArticlesByIdProposalResponses, PostV1ContentArticlesByIdPublishData, PostV1ContentArticlesByIdPublishErrors, PostV1ContentArticlesByIdPublishResponses, PostV1ContentArticlesByIdRestoreData, PostV1ContentArticlesByIdRestoreErrors, PostV1ContentArticlesByIdRestoreResponses, PostV1ContentArticlesByIdScheduleData, PostV1ContentArticlesByIdScheduleErrors, PostV1ContentArticlesByIdScheduleResponses, PostV1ContentArticlesByIdSelectData, PostV1ContentArticlesByIdSelectErrors, PostV1ContentArticlesByIdSelectResponses, PostV1ContentArticlesByIdWriteData, PostV1ContentArticlesByIdWriteErrors, PostV1ContentArticlesByIdWriteResponses, PostV1ContentArticlesData, PostV1ContentArticlesErrors, PostV1ContentArticlesResponses, PostV1ContentCalendarFillData, PostV1ContentCalendarFillErrors, PostV1ContentCalendarFillResponses, PostV1ContentChangesByIdUndoData, PostV1ContentChangesByIdUndoErrors, PostV1ContentChangesByIdUndoResponses, PostV1ContentKnowledgeReadData, PostV1ContentKnowledgeReadErrors, PostV1ContentKnowledgeReadResponses, PostV1ContentPagesByIdCheckData, PostV1ContentPagesByIdCheckErrors, PostV1ContentPagesByIdCheckResponses, PostV1ContentPagesData, PostV1ContentPagesErrors, PostV1ContentPagesResponses, PostV1ContentPlansData, PostV1ContentPlansErrors, PostV1ContentPlansResponses, PostV1DomainOverviewData, PostV1DomainOverviewErrors, PostV1DomainOverviewResponses, PostV1IntegrationsByIdGscTrackAsKeywordData, PostV1IntegrationsByIdGscTrackAsKeywordErrors, PostV1IntegrationsByIdGscTrackAsKeywordResponses, PostV1IntegrationsByIdGscTrackAsPromptData, PostV1IntegrationsByIdGscTrackAsPromptErrors, PostV1IntegrationsByIdGscTrackAsPromptResponses, PostV1IntegrationsConnectLinkData, PostV1IntegrationsConnectLinkErrors, PostV1IntegrationsConnectLinkResponses, PostV1KeywordIdeasData, PostV1KeywordIdeasErrors, PostV1KeywordIdeasResponses, PostV1KeywordsData, PostV1KeywordsErrors, PostV1KeywordsResponses, PostV1MentionsData, PostV1MentionsErrors, PostV1MentionsHistoryData, PostV1MentionsHistoryErrors, PostV1MentionsHistoryResponses, PostV1MentionsResponses, PostV1PromptsData, PostV1PromptsErrors, PostV1PromptsResponses, PostV1PromptsRunData, PostV1PromptsRunErrors, PostV1PromptsRunResponses, PostV1RankData, PostV1RankedKeywordsData, PostV1RankedKeywordsErrors, PostV1RankedKeywordsResponses, PostV1RankErrors, PostV1RankResponses, PostV1ReportsByIdPromptsData, PostV1ReportsByIdPromptsErrors, PostV1ReportsByIdPromptsResponses, PostV1ReportsByIdRunData, PostV1ReportsByIdRunErrors, PostV1ReportsByIdRunResponses, PostV1ReportsByIdRunsByRunIdRetrySettlementData, PostV1ReportsByIdRunsByRunIdRetrySettlementErrors, PostV1ReportsByIdRunsByRunIdRetrySettlementResponses, PostV1ReportsData, PostV1ReportsErrors, PostV1ReportsResponses, PostV1VisibilityData, PostV1VisibilityErrors, PostV1VisibilityResponses, PutV1BrandsByIdCompetitorsData, PutV1BrandsByIdCompetitorsErrors, PutV1BrandsByIdCompetitorsResponses, PutV1BrandsByIdKeywordsData, PutV1BrandsByIdKeywordsErrors, PutV1BrandsByIdKeywordsResponses, PutV1BrandsByIdPromptsData, PutV1BrandsByIdPromptsErrors, PutV1BrandsByIdPromptsResponses, PutV1ContentSettingsData, PutV1ContentSettingsErrors, PutV1ContentSettingsResponses } from './types.gen';
 
 export type Options<TData extends TDataShape = TDataShape, ThrowOnError extends boolean = boolean, TResponse = unknown> = Options2<TData, ThrowOnError, TResponse> & {
     /**
@@ -66,6 +66,369 @@ export class Health extends HeyApiClient {
     }
 }
 
+export class BrandDiscoveries extends HeyApiClient {
+    /**
+     * Save reviewed brand suggestions
+     *
+     * Free. Saves reviewed prompts and replaces competitors. Set prepareReport to true with at least one prompt to create the first report if none exists. Does not run or schedule it.
+     */
+    public apply<ThrowOnError extends boolean = true>(options: Options<PostV1BrandDiscoveriesByIdApplyData, ThrowOnError>): RequestResult<PostV1BrandDiscoveriesByIdApplyResponses, PostV1BrandDiscoveriesByIdApplyErrors, ThrowOnError> {
+        return (options.client ?? this.client).post<PostV1BrandDiscoveriesByIdApplyResponses, PostV1BrandDiscoveriesByIdApplyErrors, ThrowOnError>({
+            security: [{ name: 'x-access-key', type: 'apiKey' }],
+            url: '/v1/brand-discoveries/{id}/apply',
+            ...options,
+            headers: {
+                'Content-Type': 'application/json',
+                ...options.headers
+            }
+        });
+    }
+    
+    /**
+     * Get the latest brand discovery
+     *
+     * Free. Returns null when no discovery exists.
+     */
+    public latest<ThrowOnError extends boolean = true>(options: Options<GetV1BrandDiscoveriesLatestData, ThrowOnError>): RequestResult<GetV1BrandDiscoveriesLatestResponses, GetV1BrandDiscoveriesLatestErrors, ThrowOnError> {
+        return (options.client ?? this.client).get<GetV1BrandDiscoveriesLatestResponses, GetV1BrandDiscoveriesLatestErrors, ThrowOnError>({
+            security: [{ name: 'x-access-key', type: 'apiKey' }],
+            url: '/v1/brand-discoveries/latest',
+            ...options
+        });
+    }
+    
+    /**
+     * Discover starter prompts for a saved brand
+     *
+     * Finds suggested prompts and competitors from the saved brand's domain. Poll the returned discovery URL, then review and apply the selections. Discovery costs 1 credit for a useful result and 0 for a failed job. Running a report requires a separate request. A 503 with queued=false means this request did not start a job. If the outcome is unknown, check the latest discovery before retrying.
+     */
+    public create<ThrowOnError extends boolean = true>(options: Options<PostV1BrandDiscoveriesData, ThrowOnError>): RequestResult<PostV1BrandDiscoveriesResponses, PostV1BrandDiscoveriesErrors, ThrowOnError> {
+        return (options.client ?? this.client).post<PostV1BrandDiscoveriesResponses, PostV1BrandDiscoveriesErrors, ThrowOnError>({
+            security: [{ name: 'x-access-key', type: 'apiKey' }],
+            url: '/v1/brand-discoveries/',
+            ...options,
+            headers: {
+                'Content-Type': 'application/json',
+                ...options.headers
+            }
+        });
+    }
+    
+    /**
+     * Get brand discovery status and suggestions
+     *
+     * Returns job status, starter prompts, the SEO competitor watchlist used for later answer detection, warnings, and charged credits. Free to poll.
+     */
+    public get<ThrowOnError extends boolean = true>(options: Options<GetV1BrandDiscoveriesByIdData, ThrowOnError>): RequestResult<GetV1BrandDiscoveriesByIdResponses, GetV1BrandDiscoveriesByIdErrors, ThrowOnError> {
+        return (options.client ?? this.client).get<GetV1BrandDiscoveriesByIdResponses, GetV1BrandDiscoveriesByIdErrors, ThrowOnError>({
+            security: [{ name: 'x-access-key', type: 'apiKey' }],
+            url: '/v1/brand-discoveries/{id}',
+            ...options
+        });
+    }
+}
+
+export class Prompts extends HeyApiClient {
+    /**
+     * List saved prompts and visibility totals
+     *
+     * Free. Start at page 0. The default limit is 50 and the maximum is 100. Keep limit fixed and increment page while more is true.
+     */
+    public list<ThrowOnError extends boolean = true>(options: Options<GetV1PromptsData, ThrowOnError>): RequestResult<GetV1PromptsResponses, GetV1PromptsErrors, ThrowOnError> {
+        return (options.client ?? this.client).get<GetV1PromptsResponses, GetV1PromptsErrors, ThrowOnError>({
+            security: [{ name: 'x-access-key', type: 'apiKey' }],
+            url: '/v1/prompts',
+            ...options
+        });
+    }
+    
+    /**
+     * Save a prompt
+     *
+     * Free. No credits charged.
+     */
+    public create<ThrowOnError extends boolean = true>(options: Options<PostV1PromptsData, ThrowOnError>): RequestResult<PostV1PromptsResponses, PostV1PromptsErrors, ThrowOnError> {
+        return (options.client ?? this.client).post<PostV1PromptsResponses, PostV1PromptsErrors, ThrowOnError>({
+            security: [{ name: 'x-access-key', type: 'apiKey' }],
+            url: '/v1/prompts',
+            ...options,
+            headers: {
+                'Content-Type': 'application/json',
+                ...options.headers
+            }
+        });
+    }
+    
+    /**
+     * Archive a prompt
+     *
+     * Free. No credits charged.
+     */
+    public delete<ThrowOnError extends boolean = true>(options: Options<DeleteV1PromptsByIdData, ThrowOnError>): RequestResult<DeleteV1PromptsByIdResponses, DeleteV1PromptsByIdErrors, ThrowOnError> {
+        return (options.client ?? this.client).delete<DeleteV1PromptsByIdResponses, DeleteV1PromptsByIdErrors, ThrowOnError>({
+            security: [{ name: 'x-access-key', type: 'apiKey' }],
+            url: '/v1/prompts/{id}',
+            ...options
+        });
+    }
+    
+    /**
+     * Get a saved prompt
+     *
+     * Free. No credits charged.
+     */
+    public get<ThrowOnError extends boolean = true>(options: Options<GetV1PromptsByIdData, ThrowOnError>): RequestResult<GetV1PromptsByIdResponses, GetV1PromptsByIdErrors, ThrowOnError> {
+        return (options.client ?? this.client).get<GetV1PromptsByIdResponses, GetV1PromptsByIdErrors, ThrowOnError>({
+            security: [{ name: 'x-access-key', type: 'apiKey' }],
+            url: '/v1/prompts/{id}',
+            ...options
+        });
+    }
+    
+    /**
+     * Edit a saved prompt
+     *
+     * Free. Edit standalone prompts only. Change a report's prompts using updateReport instead.
+     */
+    public update<ThrowOnError extends boolean = true>(options: Options<PatchV1PromptsByIdData, ThrowOnError>): RequestResult<PatchV1PromptsByIdResponses, PatchV1PromptsByIdErrors, ThrowOnError> {
+        return (options.client ?? this.client).patch<PatchV1PromptsByIdResponses, PatchV1PromptsByIdErrors, ThrowOnError>({
+            security: [{ name: 'x-access-key', type: 'apiKey' }],
+            url: '/v1/prompts/{id}',
+            ...options,
+            headers: {
+                'Content-Type': 'application/json',
+                ...options.headers
+            }
+        });
+    }
+    
+    /**
+     * List prompt usage across reports and API calls
+     *
+     * Free. Start at page 0. The default limit is 50 and the maximum is 100. Keep limit fixed and increment page while more is true. Groups published answers by question, newest first. Each successful model answer counts once. Set includeUnanswered=true to include active report links and brand-linked API or MCP questions from submission. Last used includes these submissions. Never-used questions have null lastUsed. Pass a non-null historyId to GET /v1/answers to inspect published answers.
+     */
+    public history<ThrowOnError extends boolean = true>(options: Options<GetV1PromptsHistoryData, ThrowOnError>): RequestResult<GetV1PromptsHistoryResponses, GetV1PromptsHistoryErrors, ThrowOnError> {
+        return (options.client ?? this.client).get<GetV1PromptsHistoryResponses, GetV1PromptsHistoryErrors, ThrowOnError>({
+            security: [{ name: 'x-access-key', type: 'apiKey' }],
+            url: '/v1/prompts/history',
+            ...options
+        });
+    }
+    
+    /**
+     * Run a prompt across AI models and get their answers
+     *
+     * Sends one prompt to the selected AI engines (ChatGPT, Claude, Gemini, Perplexity, Grok) and returns each model's full answer plus the sources it cited. Optionally pick the model per engine with `models`. Each prompt costs 1 credit per group of up to 3 engines. Web search adds 2 per group. Add 1 each for Sol, Sonnet, Hydrogen and Grok, or 2 each for Opus and Carbon. Only successful engines count.
+     */
+    public run<ThrowOnError extends boolean = true>(options: Options<PostV1PromptsRunData, ThrowOnError>): RequestResult<PostV1PromptsRunResponses, PostV1PromptsRunErrors, ThrowOnError> {
+        return (options.client ?? this.client).post<PostV1PromptsRunResponses, PostV1PromptsRunErrors, ThrowOnError>({
+            security: [{ name: 'x-access-key', type: 'apiKey' }],
+            url: '/v1/prompts/run',
+            ...options,
+            headers: {
+                'Content-Type': 'application/json',
+                ...options.headers
+            }
+        });
+    }
+}
+
+export class Answers extends HeyApiClient {
+    /**
+     * Read published answers
+     *
+     * Free. Filter by historyId from GET /v1/prompts/history for the same question across reports and API calls, or by promptId for one saved prompt. Pass answerIds or promptIds as comma-separated lists of up to 100 UUIDs. Start at page 0. The default limit is 10 and the maximum is 100. Keep limit fixed and increment page while more is true. The until date is exclusive.
+     */
+    public list<ThrowOnError extends boolean = true>(options: Options<GetV1AnswersData, ThrowOnError>): RequestResult<GetV1AnswersResponses, GetV1AnswersErrors, ThrowOnError> {
+        return (options.client ?? this.client).get<GetV1AnswersResponses, GetV1AnswersErrors, ThrowOnError>({
+            security: [{ name: 'x-access-key', type: 'apiKey' }],
+            url: '/v1/answers',
+            ...options
+        });
+    }
+    
+    /**
+     * Get a published answer
+     *
+     * Free. No credits charged.
+     */
+    public get<ThrowOnError extends boolean = true>(options: Options<GetV1AnswersByIdData, ThrowOnError>): RequestResult<GetV1AnswersByIdResponses, GetV1AnswersByIdErrors, ThrowOnError> {
+        return (options.client ?? this.client).get<GetV1AnswersByIdResponses, GetV1AnswersByIdErrors, ThrowOnError>({
+            security: [{ name: 'x-access-key', type: 'apiKey' }],
+            url: '/v1/answers/{id}',
+            ...options
+        });
+    }
+}
+
+export class Runs extends HeyApiClient {
+    /**
+     * List report runs
+     *
+     * Free. Start at page 0. The default limit is 50 and the maximum is 100. Keep limit fixed and increment page while more is true.
+     */
+    public list<ThrowOnError extends boolean = true>(options: Options<GetV1ReportsByIdRunsData, ThrowOnError>): RequestResult<GetV1ReportsByIdRunsResponses, GetV1ReportsByIdRunsErrors, ThrowOnError> {
+        return (options.client ?? this.client).get<GetV1ReportsByIdRunsResponses, GetV1ReportsByIdRunsErrors, ThrowOnError>({
+            security: [{ name: 'x-access-key', type: 'apiKey' }],
+            url: '/v1/reports/{id}/runs',
+            ...options
+        });
+    }
+    
+    /**
+     * Get run progress and published results
+     *
+     * Free. No credits charged.
+     */
+    public get<ThrowOnError extends boolean = true>(options: Options<GetV1ReportsByIdRunsByRunIdData, ThrowOnError>): RequestResult<GetV1ReportsByIdRunsByRunIdResponses, GetV1ReportsByIdRunsByRunIdErrors, ThrowOnError> {
+        return (options.client ?? this.client).get<GetV1ReportsByIdRunsByRunIdResponses, GetV1ReportsByIdRunsByRunIdErrors, ThrowOnError>({
+            security: [{ name: 'x-access-key', type: 'apiKey' }],
+            url: '/v1/reports/{id}/runs/{runId}',
+            ...options
+        });
+    }
+}
+
+export class Reports extends HeyApiClient {
+    /**
+     * List reports and latest results
+     *
+     * Free. Start at page 0. The default limit is 50 and the maximum is 100. Keep limit fixed and increment page while more is true.
+     */
+    public list<ThrowOnError extends boolean = true>(options: Options<GetV1ReportsData, ThrowOnError>): RequestResult<GetV1ReportsResponses, GetV1ReportsErrors, ThrowOnError> {
+        return (options.client ?? this.client).get<GetV1ReportsResponses, GetV1ReportsErrors, ThrowOnError>({
+            security: [{ name: 'x-access-key', type: 'apiKey' }],
+            url: '/v1/reports',
+            ...options
+        });
+    }
+    
+    /**
+     * Create a report
+     *
+     * Configuration is free. Send either promptTexts (unique questions) or promptIds (saved prompt IDs). This replaces the prompt list for this report only. Past answers are preserved. Reports support ChatGPT, Claude, Gemini and Perplexity. Include Perplexity in webEngines whenever selected. Supply the full configuration, one model per selected engine, time (HH:mm) and weekday (Sunday is 0). Optional IANA timeZone defaults to UTC. Scheduled runs spend credits. Use null schedule for manual runs.
+     */
+    public create<ThrowOnError extends boolean = true>(options: Options<PostV1ReportsData, ThrowOnError>): RequestResult<PostV1ReportsResponses, PostV1ReportsErrors, ThrowOnError> {
+        return (options.client ?? this.client).post<PostV1ReportsResponses, PostV1ReportsErrors, ThrowOnError>({
+            security: [{ name: 'x-access-key', type: 'apiKey' }],
+            url: '/v1/reports',
+            ...options,
+            headers: {
+                'Content-Type': 'application/json',
+                ...options.headers
+            }
+        });
+    }
+    
+    /**
+     * Compare report visibility and review recommendations
+     *
+     * Free. Lists active reports with published answers. Returns up to 30 runs oldest first, latest positions and recommendations in alerts for reportId or the most recently published report. Includes overall and per-engine results. Use answerIds to inspect the evidence. No reports returns selected: null.
+     */
+    public overview<ThrowOnError extends boolean = true>(options: Options<GetV1ReportsOverviewData, ThrowOnError>): RequestResult<GetV1ReportsOverviewResponses, GetV1ReportsOverviewErrors, ThrowOnError> {
+        return (options.client ?? this.client).get<GetV1ReportsOverviewResponses, GetV1ReportsOverviewErrors, ThrowOnError>({
+            security: [{ name: 'x-access-key', type: 'apiKey' }],
+            url: '/v1/reports/overview',
+            ...options
+        });
+    }
+    
+    /**
+     * Archive a report
+     *
+     * Free. No credits charged.
+     */
+    public delete<ThrowOnError extends boolean = true>(options: Options<DeleteV1ReportsByIdData, ThrowOnError>): RequestResult<DeleteV1ReportsByIdResponses, DeleteV1ReportsByIdErrors, ThrowOnError> {
+        return (options.client ?? this.client).delete<DeleteV1ReportsByIdResponses, DeleteV1ReportsByIdErrors, ThrowOnError>({
+            security: [{ name: 'x-access-key', type: 'apiKey' }],
+            url: '/v1/reports/{id}',
+            ...options
+        });
+    }
+    
+    /**
+     * Get report settings and prompts
+     *
+     * Free. No credits charged.
+     */
+    public get<ThrowOnError extends boolean = true>(options: Options<GetV1ReportsByIdData, ThrowOnError>): RequestResult<GetV1ReportsByIdResponses, GetV1ReportsByIdErrors, ThrowOnError> {
+        return (options.client ?? this.client).get<GetV1ReportsByIdResponses, GetV1ReportsByIdErrors, ThrowOnError>({
+            security: [{ name: 'x-access-key', type: 'apiKey' }],
+            url: '/v1/reports/{id}',
+            ...options
+        });
+    }
+    
+    /**
+     * Update report settings
+     *
+     * Configuration is free. Send either promptTexts (unique questions) or promptIds (saved prompt IDs). This replaces the prompt list for this report only. Past answers are preserved. Reports support ChatGPT, Claude, Gemini and Perplexity. Include Perplexity in webEngines whenever selected. Supply the full configuration, one model per selected engine, time (HH:mm) and weekday (Sunday is 0). Optional IANA timeZone defaults to UTC. Scheduled runs spend credits. Use null schedule for manual runs.
+     */
+    public update<ThrowOnError extends boolean = true>(options: Options<PatchV1ReportsByIdData, ThrowOnError>): RequestResult<PatchV1ReportsByIdResponses, PatchV1ReportsByIdErrors, ThrowOnError> {
+        return (options.client ?? this.client).patch<PatchV1ReportsByIdResponses, PatchV1ReportsByIdErrors, ThrowOnError>({
+            security: [{ name: 'x-access-key', type: 'apiKey' }],
+            url: '/v1/reports/{id}',
+            ...options,
+            headers: {
+                'Content-Type': 'application/json',
+                ...options.headers
+            }
+        });
+    }
+    
+    /**
+     * Add a prompt to a report
+     *
+     * Free. Append one unique question to the current report revision. Keeps the existing schedule and models. Future runs include the new prompt and may cost more. Does not start a run.
+     */
+    public addPrompt<ThrowOnError extends boolean = true>(options: Options<PostV1ReportsByIdPromptsData, ThrowOnError>): RequestResult<PostV1ReportsByIdPromptsResponses, PostV1ReportsByIdPromptsErrors, ThrowOnError> {
+        return (options.client ?? this.client).post<PostV1ReportsByIdPromptsResponses, PostV1ReportsByIdPromptsErrors, ThrowOnError>({
+            security: [{ name: 'x-access-key', type: 'apiKey' }],
+            url: '/v1/reports/{id}/prompts',
+            ...options,
+            headers: {
+                'Content-Type': 'application/json',
+                ...options.headers
+            }
+        });
+    }
+    
+    /**
+     * Queue a paid report
+     *
+     * Paid asynchronous execution. Check estimatedCredits before starting. Each prompt costs 1 credit per group of up to 3 successful engines, plus 2 per group of up to 3 successful web engines and the modelSurcharges from GET /v1/models. Reuse the same UUID requestKey and expected revision when retrying. Poll the run by runId.
+     */
+    public run<ThrowOnError extends boolean = true>(options: Options<PostV1ReportsByIdRunData, ThrowOnError>): RequestResult<PostV1ReportsByIdRunResponses, PostV1ReportsByIdRunErrors, ThrowOnError> {
+        return (options.client ?? this.client).post<PostV1ReportsByIdRunResponses, PostV1ReportsByIdRunErrors, ThrowOnError>({
+            security: [{ name: 'x-access-key', type: 'apiKey' }],
+            url: '/v1/reports/{id}/run',
+            ...options,
+            headers: {
+                'Content-Type': 'application/json',
+                ...options.headers
+            }
+        });
+    }
+    
+    /**
+     * Retry a blocked payment
+     *
+     * Paid. Retry today's blocked settlement without rerunning any engines.
+     */
+    public retrySettlement<ThrowOnError extends boolean = true>(options: Options<PostV1ReportsByIdRunsByRunIdRetrySettlementData, ThrowOnError>): RequestResult<PostV1ReportsByIdRunsByRunIdRetrySettlementResponses, PostV1ReportsByIdRunsByRunIdRetrySettlementErrors, ThrowOnError> {
+        return (options.client ?? this.client).post<PostV1ReportsByIdRunsByRunIdRetrySettlementResponses, PostV1ReportsByIdRunsByRunIdRetrySettlementErrors, ThrowOnError>({
+            security: [{ name: 'x-access-key', type: 'apiKey' }],
+            url: '/v1/reports/{id}/runs/{runId}/retry-settlement',
+            ...options
+        });
+    }
+    
+    private _runs?: Runs;
+    get runs(): Runs {
+        return this._runs ??= new Runs({ client: this.client });
+    }
+}
+
 export class Usage extends HeyApiClient {
     /**
      * Get credit usage
@@ -81,7 +444,7 @@ export class Usage extends HeyApiClient {
     }
 }
 
-export class Prompts extends HeyApiClient {
+export class Prompts2 extends HeyApiClient {
     /**
      * List a brand's tracked prompts
      */
@@ -184,7 +547,7 @@ export class Brands extends HeyApiClient {
     /**
      * Create a brand to track
      *
-     * Creates a brand: the entity you track across Google and AI models. Stores its aliases, tracked engines, prompts, competitors, and keywords. Free, no credits.
+     * Creates a brand: the entity you track across Google and AI models. Stores its aliases, tracked engines, prompts, competitors, and keywords. Free, no credits. The number of saved brands is limited by plan: 1 on Starter and the free trial, 15 on Standard, 150 on Pro. Returns 403 once the limit is reached.
      */
     public create<ThrowOnError extends boolean = true>(options: Options<PostV1BrandsData, ThrowOnError>): RequestResult<PostV1BrandsResponses, PostV1BrandsErrors, ThrowOnError> {
         return (options.client ?? this.client).post<PostV1BrandsResponses, PostV1BrandsErrors, ThrowOnError>({
@@ -235,35 +598,9 @@ export class Brands extends HeyApiClient {
         });
     }
     
-    /**
-     * Visibility timeline for a brand
-     *
-     * Aggregates a brand's stored snapshots into a daily timeline per engine: checks run, times mentioned, mention rate, average position, share of voice, and sentiment breakdown. Free.
-     */
-    public timeline<ThrowOnError extends boolean = true>(options: Options<GetV1BrandsByIdTimelineData, ThrowOnError>): RequestResult<GetV1BrandsByIdTimelineResponses, GetV1BrandsByIdTimelineErrors, ThrowOnError> {
-        return (options.client ?? this.client).get<GetV1BrandsByIdTimelineResponses, GetV1BrandsByIdTimelineErrors, ThrowOnError>({
-            security: [{ name: 'x-access-key', type: 'apiKey' }],
-            url: '/v1/brands/{id}/timeline',
-            ...options
-        });
-    }
-    
-    /**
-     * Visibility overview rollup for a brand
-     *
-     * A single rollup of a brand's stored snapshots for a dashboard overview: coverage, average position, share of voice, sentiment split, a per-engine breakdown, and the most-mentioned competitors. Free.
-     */
-    public overview<ThrowOnError extends boolean = true>(options: Options<GetV1BrandsByIdOverviewData, ThrowOnError>): RequestResult<GetV1BrandsByIdOverviewResponses, GetV1BrandsByIdOverviewErrors, ThrowOnError> {
-        return (options.client ?? this.client).get<GetV1BrandsByIdOverviewResponses, GetV1BrandsByIdOverviewErrors, ThrowOnError>({
-            security: [{ name: 'x-access-key', type: 'apiKey' }],
-            url: '/v1/brands/{id}/overview',
-            ...options
-        });
-    }
-    
-    private _prompts?: Prompts;
-    get prompts(): Prompts {
-        return this._prompts ??= new Prompts({ client: this.client });
+    private _prompts?: Prompts2;
+    get prompts(): Prompts2 {
+        return this._prompts ??= new Prompts2({ client: this.client });
     }
     
     private _competitors?: Competitors;
@@ -277,11 +614,191 @@ export class Brands extends HeyApiClient {
     }
 }
 
+export class Ga4 extends HeyApiClient {
+    /**
+     * List GA4 properties the connected account can access
+     */
+    public listProperties<ThrowOnError extends boolean = true>(options: Options<GetV1IntegrationsByIdGa4PropertiesData, ThrowOnError>): RequestResult<GetV1IntegrationsByIdGa4PropertiesResponses, GetV1IntegrationsByIdGa4PropertiesErrors, ThrowOnError> {
+        return (options.client ?? this.client).get<GetV1IntegrationsByIdGa4PropertiesResponses, GetV1IntegrationsByIdGa4PropertiesErrors, ThrowOnError>({
+            security: [{ name: 'x-access-key', type: 'apiKey' }],
+            url: '/v1/integrations/{id}/ga4/properties',
+            ...options
+        });
+    }
+    
+    /**
+     * AI-assistant traffic from GA4
+     *
+     * Sessions from AI assistants (ChatGPT, Gemini, Claude, Perplexity, and more) and the pages they land on, from the connected GA4 property. Free.
+     */
+    public traffic<ThrowOnError extends boolean = true>(options: Options<GetV1IntegrationsByIdGa4TrafficData, ThrowOnError>): RequestResult<GetV1IntegrationsByIdGa4TrafficResponses, GetV1IntegrationsByIdGa4TrafficErrors, ThrowOnError> {
+        return (options.client ?? this.client).get<GetV1IntegrationsByIdGa4TrafficResponses, GetV1IntegrationsByIdGa4TrafficErrors, ThrowOnError>({
+            security: [{ name: 'x-access-key', type: 'apiKey' }],
+            url: '/v1/integrations/{id}/ga4/traffic',
+            ...options
+        });
+    }
+}
+
+export class Gsc extends HeyApiClient {
+    /**
+     * List Search Console sites the connected account can access
+     */
+    public listSites<ThrowOnError extends boolean = true>(options: Options<GetV1IntegrationsByIdGscSitesData, ThrowOnError>): RequestResult<GetV1IntegrationsByIdGscSitesResponses, GetV1IntegrationsByIdGscSitesErrors, ThrowOnError> {
+        return (options.client ?? this.client).get<GetV1IntegrationsByIdGscSitesResponses, GetV1IntegrationsByIdGscSitesErrors, ThrowOnError>({
+            security: [{ name: 'x-access-key', type: 'apiKey' }],
+            url: '/v1/integrations/{id}/gsc/sites',
+            ...options
+        });
+    }
+    
+    /**
+     * Search Console queries next to your brand
+     *
+     * Clicks, impressions, CTR and position by query and page from the connected Search Console site. Optional segment: pageTwo (near-wins), impressionsNoClick, or climbing (improved vs the prior period). Free.
+     */
+    public queries<ThrowOnError extends boolean = true>(options: Options<GetV1IntegrationsByIdGscQueriesData, ThrowOnError>): RequestResult<GetV1IntegrationsByIdGscQueriesResponses, GetV1IntegrationsByIdGscQueriesErrors, ThrowOnError> {
+        return (options.client ?? this.client).get<GetV1IntegrationsByIdGscQueriesResponses, GetV1IntegrationsByIdGscQueriesErrors, ThrowOnError>({
+            security: [{ name: 'x-access-key', type: 'apiKey' }],
+            url: '/v1/integrations/{id}/gsc/queries',
+            ...options
+        });
+    }
+    
+    /**
+     * Track a Search Console query as a brand prompt
+     *
+     * Adds a Search Console query to the integration's brand as a tracked prompt (de-duplicated). Free.
+     */
+    public trackAsPrompt<ThrowOnError extends boolean = true>(options: Options<PostV1IntegrationsByIdGscTrackAsPromptData, ThrowOnError>): RequestResult<PostV1IntegrationsByIdGscTrackAsPromptResponses, PostV1IntegrationsByIdGscTrackAsPromptErrors, ThrowOnError> {
+        return (options.client ?? this.client).post<PostV1IntegrationsByIdGscTrackAsPromptResponses, PostV1IntegrationsByIdGscTrackAsPromptErrors, ThrowOnError>({
+            security: [{ name: 'x-access-key', type: 'apiKey' }],
+            url: '/v1/integrations/{id}/gsc/track-as-prompt',
+            ...options,
+            headers: {
+                'Content-Type': 'application/json',
+                ...options.headers
+            }
+        });
+    }
+    
+    /**
+     * Track a Search Console query as a brand keyword
+     *
+     * Adds a Search Console query to the integration's brand as a tracked keyword (de-duplicated). Free.
+     */
+    public trackAsKeyword<ThrowOnError extends boolean = true>(options: Options<PostV1IntegrationsByIdGscTrackAsKeywordData, ThrowOnError>): RequestResult<PostV1IntegrationsByIdGscTrackAsKeywordResponses, PostV1IntegrationsByIdGscTrackAsKeywordErrors, ThrowOnError> {
+        return (options.client ?? this.client).post<PostV1IntegrationsByIdGscTrackAsKeywordResponses, PostV1IntegrationsByIdGscTrackAsKeywordErrors, ThrowOnError>({
+            security: [{ name: 'x-access-key', type: 'apiKey' }],
+            url: '/v1/integrations/{id}/gsc/track-as-keyword',
+            ...options,
+            headers: {
+                'Content-Type': 'application/json',
+                ...options.headers
+            }
+        });
+    }
+    
+    /**
+     * List Search Console sitemaps + indexing status for the brand
+     *
+     * Returns the submitted sitemaps for the connected Search Console site with their last-downloaded date and error/warning counts, to surface indexing problems. Sitemap-level only. Free.
+     */
+    public listSitemaps<ThrowOnError extends boolean = true>(options: Options<GetV1IntegrationsByIdGscSitemapsData, ThrowOnError>): RequestResult<GetV1IntegrationsByIdGscSitemapsResponses, GetV1IntegrationsByIdGscSitemapsErrors, ThrowOnError> {
+        return (options.client ?? this.client).get<GetV1IntegrationsByIdGscSitemapsResponses, GetV1IntegrationsByIdGscSitemapsErrors, ThrowOnError>({
+            security: [{ name: 'x-access-key', type: 'apiKey' }],
+            url: '/v1/integrations/{id}/gsc/sitemaps',
+            ...options
+        });
+    }
+}
+
+export class Integrations extends HeyApiClient {
+    /**
+     * Create a hosted Google connect link for a brand
+     *
+     * Returns a short-lived hosted URL your own end-users can open to connect their Google Analytics and/or Search Console to one of your brands, without a Trackee login. Each service is connected separately on the page. Free, no credits.
+     */
+    public createConnectLink<ThrowOnError extends boolean = true>(options: Options<PostV1IntegrationsConnectLinkData, ThrowOnError>): RequestResult<PostV1IntegrationsConnectLinkResponses, PostV1IntegrationsConnectLinkErrors, ThrowOnError> {
+        return (options.client ?? this.client).post<PostV1IntegrationsConnectLinkResponses, PostV1IntegrationsConnectLinkErrors, ThrowOnError>({
+            security: [{ name: 'x-access-key', type: 'apiKey' }],
+            url: '/v1/integrations/connect-link',
+            ...options,
+            headers: {
+                'Content-Type': 'application/json',
+                ...options.headers
+            }
+        });
+    }
+    
+    /**
+     * List connected integrations
+     *
+     * Lists the organization's Google (GA4 + GSC) connections, optionally filtered by brand. Free, no credits.
+     */
+    public list<ThrowOnError extends boolean = true>(options?: Options<GetV1IntegrationsData, ThrowOnError>): RequestResult<GetV1IntegrationsResponses, GetV1IntegrationsErrors, ThrowOnError> {
+        return (options?.client ?? this.client).get<GetV1IntegrationsResponses, GetV1IntegrationsErrors, ThrowOnError>({
+            security: [{ name: 'x-access-key', type: 'apiKey' }],
+            url: '/v1/integrations/',
+            ...options
+        });
+    }
+    
+    /**
+     * Disconnect an integration
+     *
+     * Removes the connection and revokes the token with Google. Free.
+     */
+    public delete<ThrowOnError extends boolean = true>(options: Options<DeleteV1IntegrationsByIdData, ThrowOnError>): RequestResult<DeleteV1IntegrationsByIdResponses, DeleteV1IntegrationsByIdErrors, ThrowOnError> {
+        return (options.client ?? this.client).delete<DeleteV1IntegrationsByIdResponses, DeleteV1IntegrationsByIdErrors, ThrowOnError>({
+            security: [{ name: 'x-access-key', type: 'apiKey' }],
+            url: '/v1/integrations/{id}',
+            ...options
+        });
+    }
+    
+    /**
+     * Get an integration
+     */
+    public get<ThrowOnError extends boolean = true>(options: Options<GetV1IntegrationsByIdData, ThrowOnError>): RequestResult<GetV1IntegrationsByIdResponses, GetV1IntegrationsByIdErrors, ThrowOnError> {
+        return (options.client ?? this.client).get<GetV1IntegrationsByIdResponses, GetV1IntegrationsByIdErrors, ThrowOnError>({
+            security: [{ name: 'x-access-key', type: 'apiKey' }],
+            url: '/v1/integrations/{id}',
+            ...options
+        });
+    }
+    
+    /**
+     * Select the GA4 property and/or GSC site to use
+     */
+    public update<ThrowOnError extends boolean = true>(options: Options<PatchV1IntegrationsByIdData, ThrowOnError>): RequestResult<PatchV1IntegrationsByIdResponses, PatchV1IntegrationsByIdErrors, ThrowOnError> {
+        return (options.client ?? this.client).patch<PatchV1IntegrationsByIdResponses, PatchV1IntegrationsByIdErrors, ThrowOnError>({
+            security: [{ name: 'x-access-key', type: 'apiKey' }],
+            url: '/v1/integrations/{id}',
+            ...options,
+            headers: {
+                'Content-Type': 'application/json',
+                ...options.headers
+            }
+        });
+    }
+    
+    private _ga4?: Ga4;
+    get ga4(): Ga4 {
+        return this._ga4 ??= new Ga4({ client: this.client });
+    }
+    
+    private _gsc?: Gsc;
+    get gsc(): Gsc {
+        return this._gsc ??= new Gsc({ client: this.client });
+    }
+}
+
 export class Rank extends HeyApiClient {
     /**
-     * Google rank and AI Overview presence for a keyword
+     * Google rank and AI Overview presence for keywords
      *
-     * Returns where a domain ranks in Google organic results for a keyword, and whether it appears in the Google AI Overview. Pass a domain, or a brandId to use the brand's domain. Costs 1 credit per call.
+     * Returns where a domain ranks in Google organic results for up to 3 keywords, and whether it appears in the Google AI Overview. Pass a domain, or a brandId to use the brand's domain. Costs 1 credit per call, for up to 3 keywords.
      */
     public get<ThrowOnError extends boolean = true>(options: Options<PostV1RankData, ThrowOnError>): RequestResult<PostV1RankResponses, PostV1RankErrors, ThrowOnError> {
         return (options.client ?? this.client).post<PostV1RankResponses, PostV1RankErrors, ThrowOnError>({
@@ -372,322 +889,16 @@ export class Visibility extends HeyApiClient {
     }
 }
 
-export class Prompts2 extends HeyApiClient {
-    /**
-     * Run a prompt across AI models and get their answers
-     *
-     * Sends one prompt to the selected AI engines (ChatGPT, Claude, Gemini, Perplexity, Grok) and returns each model's full answer plus the sources it cited. Optionally pick the model per engine with `models`. Each prompt costs 1 credit per group of up to 3 engines. Web search adds 2 per group. Add 1 each for Sol, Sonnet, Hydrogen and Grok, or 2 each for Opus and Carbon. Only successful engines count.
-     */
-    public run<ThrowOnError extends boolean = true>(options: Options<PostV1PromptsRunData, ThrowOnError>): RequestResult<PostV1PromptsRunResponses, PostV1PromptsRunErrors, ThrowOnError> {
-        return (options.client ?? this.client).post<PostV1PromptsRunResponses, PostV1PromptsRunErrors, ThrowOnError>({
-            security: [{ name: 'x-access-key', type: 'apiKey' }],
-            url: '/v1/prompts/run',
-            ...options,
-            headers: {
-                'Content-Type': 'application/json',
-                ...options.headers
-            }
-        });
-    }
-}
-
 export class Models extends HeyApiClient {
     /**
      * List the AI models available per engine
      *
-     * Returns the models you can choose per engine on the visibility, prompt, and scan endpoints, plus each engine's default and modelSurcharges in credits per prompt. Grok and Perplexity are unavailable in bulk scans. Pass a chosen model through the `models` field on those endpoints. Free, no credits.
+     * Returns the models you can choose per engine on the visibility and prompt endpoints, plus each engine's default and modelSurcharges in credits per prompt. Pass a chosen model through the `models` field on those endpoints. Free, no credits.
      */
     public list<ThrowOnError extends boolean = true>(options?: Options<GetV1ModelsData, ThrowOnError>): RequestResult<GetV1ModelsResponses, GetV1ModelsErrors, ThrowOnError> {
         return (options?.client ?? this.client).get<GetV1ModelsResponses, GetV1ModelsErrors, ThrowOnError>({
             security: [{ name: 'x-access-key', type: 'apiKey' }],
             url: '/v1/models/',
-            ...options
-        });
-    }
-}
-
-export class Snapshots extends HeyApiClient {
-    /**
-     * Query stored visibility snapshots
-     *
-     * Returns stored visibility snapshots for the organization, filterable by brand, engine, prompt, mention, and date range. Free. Snapshots are created when a visibility check is run with a brandId.
-     */
-    public query<ThrowOnError extends boolean = true>(options?: Options<GetV1SnapshotsData, ThrowOnError>): RequestResult<GetV1SnapshotsResponses, GetV1SnapshotsErrors, ThrowOnError> {
-        return (options?.client ?? this.client).get<GetV1SnapshotsResponses, GetV1SnapshotsErrors, ThrowOnError>({
-            security: [{ name: 'x-access-key', type: 'apiKey' }],
-            url: '/v1/snapshots/',
-            ...options
-        });
-    }
-}
-
-export class Trackers extends HeyApiClient {
-    /**
-     * List scheduled trackers
-     *
-     * Legacy tracker endpoint. Use /v1/reports for recurring visibility checks. Configuration is free. Runs use per-prompt visibility pricing.
-     *
-     * @deprecated
-     */
-    public list<ThrowOnError extends boolean = true>(options?: Options<GetV1TrackersData, ThrowOnError>): RequestResult<GetV1TrackersResponses, GetV1TrackersErrors, ThrowOnError> {
-        return (options?.client ?? this.client).get<GetV1TrackersResponses, GetV1TrackersErrors, ThrowOnError>({
-            security: [{ name: 'x-access-key', type: 'apiKey' }],
-            url: '/v1/trackers/',
-            ...options
-        });
-    }
-    
-    /**
-     * Schedule a recurring visibility scan for a brand
-     *
-     * Legacy tracker endpoint. Use /v1/reports for recurring visibility checks. Configuration is free. Runs use per-prompt visibility pricing.
-     *
-     * @deprecated
-     */
-    public create<ThrowOnError extends boolean = true>(options: Options<PostV1TrackersData, ThrowOnError>): RequestResult<PostV1TrackersResponses, PostV1TrackersErrors, ThrowOnError> {
-        return (options.client ?? this.client).post<PostV1TrackersResponses, PostV1TrackersErrors, ThrowOnError>({
-            security: [{ name: 'x-access-key', type: 'apiKey' }],
-            url: '/v1/trackers/',
-            ...options,
-            headers: {
-                'Content-Type': 'application/json',
-                ...options.headers
-            }
-        });
-    }
-    
-    /**
-     * Delete a tracker
-     *
-     * Legacy tracker endpoint. Use /v1/reports for recurring visibility checks. Configuration is free. Runs use per-prompt visibility pricing.
-     *
-     * @deprecated
-     */
-    public delete<ThrowOnError extends boolean = true>(options: Options<DeleteV1TrackersByIdData, ThrowOnError>): RequestResult<DeleteV1TrackersByIdResponses, DeleteV1TrackersByIdErrors, ThrowOnError> {
-        return (options.client ?? this.client).delete<DeleteV1TrackersByIdResponses, DeleteV1TrackersByIdErrors, ThrowOnError>({
-            security: [{ name: 'x-access-key', type: 'apiKey' }],
-            url: '/v1/trackers/{id}',
-            ...options
-        });
-    }
-    
-    /**
-     * Get a tracker
-     *
-     * Legacy tracker endpoint. Use /v1/reports for recurring visibility checks. Configuration is free. Runs use per-prompt visibility pricing.
-     *
-     * @deprecated
-     */
-    public get<ThrowOnError extends boolean = true>(options: Options<GetV1TrackersByIdData, ThrowOnError>): RequestResult<GetV1TrackersByIdResponses, GetV1TrackersByIdErrors, ThrowOnError> {
-        return (options.client ?? this.client).get<GetV1TrackersByIdResponses, GetV1TrackersByIdErrors, ThrowOnError>({
-            security: [{ name: 'x-access-key', type: 'apiKey' }],
-            url: '/v1/trackers/{id}',
-            ...options
-        });
-    }
-    
-    /**
-     * Update a tracker (cadence, enable/disable, rename)
-     *
-     * Legacy tracker endpoint. Use /v1/reports for recurring visibility checks. Configuration is free. Runs use per-prompt visibility pricing.
-     *
-     * @deprecated
-     */
-    public update<ThrowOnError extends boolean = true>(options: Options<PatchV1TrackersByIdData, ThrowOnError>): RequestResult<PatchV1TrackersByIdResponses, PatchV1TrackersByIdErrors, ThrowOnError> {
-        return (options.client ?? this.client).patch<PatchV1TrackersByIdResponses, PatchV1TrackersByIdErrors, ThrowOnError>({
-            security: [{ name: 'x-access-key', type: 'apiKey' }],
-            url: '/v1/trackers/{id}',
-            ...options,
-            headers: {
-                'Content-Type': 'application/json',
-                ...options.headers
-            }
-        });
-    }
-    
-    /**
-     * Run a tracker now
-     *
-     * Legacy tracker endpoint. Use /v1/reports for recurring visibility checks. Configuration is free. Runs use per-prompt visibility pricing.
-     *
-     * @deprecated
-     */
-    public run<ThrowOnError extends boolean = true>(options: Options<PostV1TrackersByIdRunData, ThrowOnError>): RequestResult<PostV1TrackersByIdRunResponses, PostV1TrackersByIdRunErrors, ThrowOnError> {
-        return (options.client ?? this.client).post<PostV1TrackersByIdRunResponses, PostV1TrackersByIdRunErrors, ThrowOnError>({
-            security: [{ name: 'x-access-key', type: 'apiKey' }],
-            url: '/v1/trackers/{id}/run',
-            ...options
-        });
-    }
-}
-
-export class Scans extends HeyApiClient {
-    /**
-     * List recent scans
-     *
-     * Returns the organization's recent scans, newest first. Free.
-     */
-    public list<ThrowOnError extends boolean = true>(options?: Options<GetV1ScansData, ThrowOnError>): RequestResult<GetV1ScansResponses, GetV1ScansErrors, ThrowOnError> {
-        return (options?.client ?? this.client).get<GetV1ScansResponses, GetV1ScansErrors, ThrowOnError>({
-            security: [{ name: 'x-access-key', type: 'apiKey' }],
-            url: '/v1/scans/',
-            ...options
-        });
-    }
-    
-    /**
-     * Start a bulk AI visibility scan
-     *
-     * Runs a grid of prompts × engines as a background job. Returns a scan id immediately (status 'pending'); poll GET /v1/scans/:id until 'completed'. Charged upfront per prompt for up to 3 engines. The base price is 1 credit, plus 2 for web search. Add 1 each for Sol, Sonnet and Hydrogen, or 2 each for Opus and Carbon. Sentiment is included.
-     */
-    public create<ThrowOnError extends boolean = true>(options: Options<PostV1ScansData, ThrowOnError>): RequestResult<PostV1ScansResponses, PostV1ScansErrors, ThrowOnError> {
-        return (options.client ?? this.client).post<PostV1ScansResponses, PostV1ScansErrors, ThrowOnError>({
-            security: [{ name: 'x-access-key', type: 'apiKey' }],
-            url: '/v1/scans/',
-            ...options,
-            headers: {
-                'Content-Type': 'application/json',
-                ...options.headers
-            }
-        });
-    }
-    
-    /**
-     * Get a scan's status and results
-     *
-     * Returns a scan's status, progress, and per-check results. Polling this advances the scan — it fetches any newly-ready checks from DataForSEO. Poll until `done` is true. Free.
-     */
-    public get<ThrowOnError extends boolean = true>(options: Options<GetV1ScansByIdData, ThrowOnError>): RequestResult<GetV1ScansByIdResponses, GetV1ScansByIdErrors, ThrowOnError> {
-        return (options.client ?? this.client).get<GetV1ScansByIdResponses, GetV1ScansByIdErrors, ThrowOnError>({
-            security: [{ name: 'x-access-key', type: 'apiKey' }],
-            url: '/v1/scans/{id}',
-            ...options
-        });
-    }
-}
-
-export class Alerts extends HeyApiClient {
-    /**
-     * Recorded visibility changes
-     *
-     * Returns recorded changes between runs — when your brand is dropped from or added to a prompt, its position moves, a competitor newly appears, or sentiment shifts. Free.
-     */
-    public get<ThrowOnError extends boolean = true>(options?: Options<GetV1AlertsData, ThrowOnError>): RequestResult<GetV1AlertsResponses, GetV1AlertsErrors, ThrowOnError> {
-        return (options?.client ?? this.client).get<GetV1AlertsResponses, GetV1AlertsErrors, ThrowOnError>({
-            security: [{ name: 'x-access-key', type: 'apiKey' }],
-            url: '/v1/alerts/',
-            ...options
-        });
-    }
-}
-
-export class Recommendations extends HeyApiClient {
-    /**
-     * Actionable recommendations to improve AI visibility
-     *
-     * Analyzes a saved brand's stored visibility snapshots and returns prioritized, actionable recommendations — the prompts you're missing where competitors appear, negative-sentiment topics, weak engines, and your biggest competitive threat. Free (reads data you already collected). Run visibility checks first to build up snapshots.
-     */
-    public get<ThrowOnError extends boolean = true>(options: Options<PostV1RecommendationsData, ThrowOnError>): RequestResult<PostV1RecommendationsResponses, PostV1RecommendationsErrors, ThrowOnError> {
-        return (options.client ?? this.client).post<PostV1RecommendationsResponses, PostV1RecommendationsErrors, ThrowOnError>({
-            security: [{ name: 'x-access-key', type: 'apiKey' }],
-            url: '/v1/recommendations/',
-            ...options,
-            headers: {
-                'Content-Type': 'application/json',
-                ...options.headers
-            }
-        });
-    }
-}
-
-export class Notifications extends HeyApiClient {
-    /**
-     * List notification subscriptions
-     *
-     * Lists the email and webhook notifications configured for visibility alerts. Free.
-     */
-    public list<ThrowOnError extends boolean = true>(options?: Options<GetV1NotificationsData, ThrowOnError>): RequestResult<GetV1NotificationsResponses, GetV1NotificationsErrors, ThrowOnError> {
-        return (options?.client ?? this.client).get<GetV1NotificationsResponses, GetV1NotificationsErrors, ThrowOnError>({
-            security: [{ name: 'x-access-key', type: 'apiKey' }],
-            url: '/v1/notifications/',
-            ...options
-        });
-    }
-    
-    /**
-     * Create a notification subscription
-     *
-     * Create an email or webhook notification for visibility alerts. Scheduled reports do not trigger notifications. Email notifications take one or more recipients; webhook notifications get a signing secret. Free.
-     */
-    public create<ThrowOnError extends boolean = true>(options: Options<PostV1NotificationsData, ThrowOnError>): RequestResult<PostV1NotificationsResponses, PostV1NotificationsErrors, ThrowOnError> {
-        return (options.client ?? this.client).post<PostV1NotificationsResponses, PostV1NotificationsErrors, ThrowOnError>({
-            security: [{ name: 'x-access-key', type: 'apiKey' }],
-            url: '/v1/notifications/',
-            ...options,
-            headers: {
-                'Content-Type': 'application/json',
-                ...options.headers
-            }
-        });
-    }
-    
-    /**
-     * Delete a notification subscription
-     */
-    public delete<ThrowOnError extends boolean = true>(options: Options<DeleteV1NotificationsByIdData, ThrowOnError>): RequestResult<DeleteV1NotificationsByIdResponses, DeleteV1NotificationsByIdErrors, ThrowOnError> {
-        return (options.client ?? this.client).delete<DeleteV1NotificationsByIdResponses, DeleteV1NotificationsByIdErrors, ThrowOnError>({
-            security: [{ name: 'x-access-key', type: 'apiKey' }],
-            url: '/v1/notifications/{id}',
-            ...options
-        });
-    }
-    
-    /**
-     * Get a notification subscription
-     */
-    public get<ThrowOnError extends boolean = true>(options: Options<GetV1NotificationsByIdData, ThrowOnError>): RequestResult<GetV1NotificationsByIdResponses, GetV1NotificationsByIdErrors, ThrowOnError> {
-        return (options.client ?? this.client).get<GetV1NotificationsByIdResponses, GetV1NotificationsByIdErrors, ThrowOnError>({
-            security: [{ name: 'x-access-key', type: 'apiKey' }],
-            url: '/v1/notifications/{id}',
-            ...options
-        });
-    }
-    
-    /**
-     * Update a notification subscription
-     */
-    public update<ThrowOnError extends boolean = true>(options: Options<PatchV1NotificationsByIdData, ThrowOnError>): RequestResult<PatchV1NotificationsByIdResponses, PatchV1NotificationsByIdErrors, ThrowOnError> {
-        return (options.client ?? this.client).patch<PatchV1NotificationsByIdResponses, PatchV1NotificationsByIdErrors, ThrowOnError>({
-            security: [{ name: 'x-access-key', type: 'apiKey' }],
-            url: '/v1/notifications/{id}',
-            ...options,
-            headers: {
-                'Content-Type': 'application/json',
-                ...options.headers
-            }
-        });
-    }
-    
-    /**
-     * Rotate a webhook's signing secret
-     */
-    public rotateSecret<ThrowOnError extends boolean = true>(options: Options<PostV1NotificationsByIdRotateSecretData, ThrowOnError>): RequestResult<PostV1NotificationsByIdRotateSecretResponses, PostV1NotificationsByIdRotateSecretErrors, ThrowOnError> {
-        return (options.client ?? this.client).post<PostV1NotificationsByIdRotateSecretResponses, PostV1NotificationsByIdRotateSecretErrors, ThrowOnError>({
-            security: [{ name: 'x-access-key', type: 'apiKey' }],
-            url: '/v1/notifications/{id}/rotate-secret',
-            ...options
-        });
-    }
-    
-    /**
-     * Send a test alert to a subscription
-     *
-     * Delivers a sample alert to this subscription's channel so you can verify the setup. Free.
-     */
-    public test<ThrowOnError extends boolean = true>(options: Options<PostV1NotificationsByIdTestData, ThrowOnError>): RequestResult<PostV1NotificationsByIdTestResponses, PostV1NotificationsByIdTestErrors, ThrowOnError> {
-        return (options.client ?? this.client).post<PostV1NotificationsByIdTestResponses, PostV1NotificationsByIdTestErrors, ThrowOnError>({
-            security: [{ name: 'x-access-key', type: 'apiKey' }],
-            url: '/v1/notifications/{id}/test',
             ...options
         });
     }
@@ -843,6 +1054,685 @@ export class Competitors2 extends HeyApiClient {
     }
 }
 
+export class Plans extends HeyApiClient {
+    /**
+     * List topic searches
+     *
+     * Topic searches of a brand with the ideas they found. Free.
+     */
+    public list<ThrowOnError extends boolean = true>(options: Options<GetV1ContentPlansData, ThrowOnError>): RequestResult<GetV1ContentPlansResponses, GetV1ContentPlansErrors, ThrowOnError> {
+        return (options.client ?? this.client).get<GetV1ContentPlansResponses, GetV1ContentPlansErrors, ThrowOnError>({
+            security: [{ name: 'x-access-key', type: 'apiKey' }],
+            url: '/v1/content/plans',
+            ...options
+        });
+    }
+    
+    /**
+     * Find new topics
+     *
+     * Finds up to 8 topics worth writing or updating. Say what to look for with focus, or pick a ready-made search: alternatives, versus, best, pricing, integrations or use_cases. Costs 8 credits. Runs in the background and answers 202 at once. Credits are charged only when the work succeeds.
+     */
+    public create<ThrowOnError extends boolean = true>(options: Options<PostV1ContentPlansData, ThrowOnError>): RequestResult<PostV1ContentPlansResponses, PostV1ContentPlansErrors, ThrowOnError> {
+        return (options.client ?? this.client).post<PostV1ContentPlansResponses, PostV1ContentPlansErrors, ThrowOnError>({
+            security: [{ name: 'x-access-key', type: 'apiKey' }],
+            url: '/v1/content/plans',
+            ...options,
+            headers: {
+                'Content-Type': 'application/json',
+                ...options.headers
+            }
+        });
+    }
+    
+    /**
+     * Get a topic search
+     *
+     * One topic search with its ideas and running work. Free.
+     */
+    public get<ThrowOnError extends boolean = true>(options: Options<GetV1ContentPlansByIdData, ThrowOnError>): RequestResult<GetV1ContentPlansByIdResponses, GetV1ContentPlansByIdErrors, ThrowOnError> {
+        return (options.client ?? this.client).get<GetV1ContentPlansByIdResponses, GetV1ContentPlansByIdErrors, ThrowOnError>({
+            security: [{ name: 'x-access-key', type: 'apiKey' }],
+            url: '/v1/content/plans/{id}',
+            ...options
+        });
+    }
+    
+    /**
+     * Dismiss or restore an idea
+     *
+     * The next search learns from the reason. Free.
+     */
+    public updateIdea<ThrowOnError extends boolean = true>(options: Options<PatchV1ContentPlansByIdIdeasByIdeaIdData, ThrowOnError>): RequestResult<PatchV1ContentPlansByIdIdeasByIdeaIdResponses, PatchV1ContentPlansByIdIdeasByIdeaIdErrors, ThrowOnError> {
+        return (options.client ?? this.client).patch<PatchV1ContentPlansByIdIdeasByIdeaIdResponses, PatchV1ContentPlansByIdIdeasByIdeaIdErrors, ThrowOnError>({
+            security: [{ name: 'x-access-key', type: 'apiKey' }],
+            url: '/v1/content/plans/{id}/ideas/{ideaId}',
+            ...options,
+            headers: {
+                'Content-Type': 'application/json',
+                ...options.headers
+            }
+        });
+    }
+}
+
+export class Articles extends HeyApiClient {
+    /**
+     * List articles
+     *
+     * Articles of a brand with their status and dates. Free.
+     */
+    public list<ThrowOnError extends boolean = true>(options: Options<GetV1ContentArticlesData, ThrowOnError>): RequestResult<GetV1ContentArticlesResponses, GetV1ContentArticlesErrors, ThrowOnError> {
+        return (options.client ?? this.client).get<GetV1ContentArticlesResponses, GetV1ContentArticlesErrors, ThrowOnError>({
+            security: [{ name: 'x-access-key', type: 'apiKey' }],
+            url: '/v1/content/articles',
+            ...options
+        });
+    }
+    
+    /**
+     * Start an article
+     *
+     * Researches a topic, an idea or an opportunity. Research is free, but needs the price of the article, 10 credits, in your balance. Send your own markdown to skip it. With plannedFor nothing runs yet: the article is researched and written two days before that day. Runs in the background and answers 202 at once. Credits are charged only when the work succeeds. Read the article until its job is completed or failed.
+     */
+    public create<ThrowOnError extends boolean = true>(options: Options<PostV1ContentArticlesData, ThrowOnError>): RequestResult<PostV1ContentArticlesResponses, PostV1ContentArticlesErrors, ThrowOnError> {
+        return (options.client ?? this.client).post<PostV1ContentArticlesResponses, PostV1ContentArticlesErrors, ThrowOnError>({
+            security: [{ name: 'x-access-key', type: 'apiKey' }],
+            url: '/v1/content/articles',
+            ...options,
+            headers: {
+                'Content-Type': 'application/json',
+                ...options.headers
+            }
+        });
+    }
+    
+    /**
+     * List open questions
+     *
+     * What only the author can answer, across all unpublished articles. Free.
+     */
+    public questions<ThrowOnError extends boolean = true>(options: Options<GetV1ContentQuestionsData, ThrowOnError>): RequestResult<GetV1ContentQuestionsResponses, GetV1ContentQuestionsErrors, ThrowOnError> {
+        return (options.client ?? this.client).get<GetV1ContentQuestionsResponses, GetV1ContentQuestionsErrors, ThrowOnError>({
+            security: [{ name: 'x-access-key', type: 'apiKey' }],
+            url: '/v1/content/questions',
+            ...options
+        });
+    }
+    
+    /**
+     * Delete an article
+     *
+     * A page that is already live stays live. Cannot be undone. Free.
+     */
+    public delete<ThrowOnError extends boolean = true>(options: Options<DeleteV1ContentArticlesByIdData, ThrowOnError>): RequestResult<DeleteV1ContentArticlesByIdResponses, DeleteV1ContentArticlesByIdErrors, ThrowOnError> {
+        return (options.client ?? this.client).delete<DeleteV1ContentArticlesByIdResponses, DeleteV1ContentArticlesByIdErrors, ThrowOnError>({
+            security: [{ name: 'x-access-key', type: 'apiKey' }],
+            url: '/v1/content/articles/{id}',
+            ...options
+        });
+    }
+    
+    /**
+     * Get an article
+     *
+     * Brief, text, checks, versions, images, suggested changes and running work. Free.
+     */
+    public get<ThrowOnError extends boolean = true>(options: Options<GetV1ContentArticlesByIdData, ThrowOnError>): RequestResult<GetV1ContentArticlesByIdResponses, GetV1ContentArticlesByIdErrors, ThrowOnError> {
+        return (options.client ?? this.client).get<GetV1ContentArticlesByIdResponses, GetV1ContentArticlesByIdErrors, ThrowOnError>({
+            security: [{ name: 'x-access-key', type: 'apiKey' }],
+            url: '/v1/content/articles/{id}',
+            ...options
+        });
+    }
+    
+    /**
+     * Update an article
+     *
+     * Answer questions, change the outline, plan a date or replace the text. A new text needs a new approval. Free.
+     */
+    public update<ThrowOnError extends boolean = true>(options: Options<PatchV1ContentArticlesByIdData, ThrowOnError>): RequestResult<PatchV1ContentArticlesByIdResponses, PatchV1ContentArticlesByIdErrors, ThrowOnError> {
+        return (options.client ?? this.client).patch<PatchV1ContentArticlesByIdResponses, PatchV1ContentArticlesByIdErrors, ThrowOnError>({
+            security: [{ name: 'x-access-key', type: 'apiKey' }],
+            url: '/v1/content/articles/{id}',
+            ...options,
+            headers: {
+                'Content-Type': 'application/json',
+                ...options.headers
+            }
+        });
+    }
+    
+    /**
+     * Research again
+     *
+     * Free. Runs in the background and answers 202 at once. Credits are charged only when the work succeeds. Read the article until its job is completed or failed.
+     */
+    public research<ThrowOnError extends boolean = true>(options: Options<PostV1ContentArticlesByIdBriefData, ThrowOnError>): RequestResult<PostV1ContentArticlesByIdBriefResponses, PostV1ContentArticlesByIdBriefErrors, ThrowOnError> {
+        return (options.client ?? this.client).post<PostV1ContentArticlesByIdBriefResponses, PostV1ContentArticlesByIdBriefErrors, ThrowOnError>({
+            security: [{ name: 'x-access-key', type: 'apiKey' }],
+            url: '/v1/content/articles/{id}/brief',
+            ...options
+        });
+    }
+    
+    /**
+     * Write the article
+     *
+     * Costs 10 credits for a new article or an update of a page. Research, the first cover and the first 3 changes are included. Runs in the background and answers 202 at once. Credits are charged only when the work succeeds. Read the article until its job is completed or failed.
+     */
+    public write<ThrowOnError extends boolean = true>(options: Options<PostV1ContentArticlesByIdWriteData, ThrowOnError>): RequestResult<PostV1ContentArticlesByIdWriteResponses, PostV1ContentArticlesByIdWriteErrors, ThrowOnError> {
+        return (options.client ?? this.client).post<PostV1ContentArticlesByIdWriteResponses, PostV1ContentArticlesByIdWriteErrors, ThrowOnError>({
+            security: [{ name: 'x-access-key', type: 'apiKey' }],
+            url: '/v1/content/articles/{id}/write',
+            ...options
+        });
+    }
+    
+    /**
+     * Ask for a change
+     *
+     * Changes the whole text, one section or a selected part. With review, the changes wait as a proposal and the answer is added to chat. A new request then builds on the open proposal, and a question without a change counts as a change too. The first 3 changes of an article are free, then 2 credits each. Runs in the background and answers 202 at once. Credits are charged only when the work succeeds. Read the article until its job is completed or failed.
+     */
+    public edit<ThrowOnError extends boolean = true>(options: Options<PostV1ContentArticlesByIdEditData, ThrowOnError>): RequestResult<PostV1ContentArticlesByIdEditResponses, PostV1ContentArticlesByIdEditErrors, ThrowOnError> {
+        return (options.client ?? this.client).post<PostV1ContentArticlesByIdEditResponses, PostV1ContentArticlesByIdEditErrors, ThrowOnError>({
+            security: [{ name: 'x-access-key', type: 'apiKey' }],
+            url: '/v1/content/articles/{id}/edit',
+            ...options,
+            headers: {
+                'Content-Type': 'application/json',
+                ...options.headers
+            }
+        });
+    }
+    
+    /**
+     * Accept or reject suggested changes
+     *
+     * Send the numbers of the changes to use. An empty list rejects them all. Free.
+     */
+    public reviewChanges<ThrowOnError extends boolean = true>(options: Options<PostV1ContentArticlesByIdProposalData, ThrowOnError>): RequestResult<PostV1ContentArticlesByIdProposalResponses, PostV1ContentArticlesByIdProposalErrors, ThrowOnError> {
+        return (options.client ?? this.client).post<PostV1ContentArticlesByIdProposalResponses, PostV1ContentArticlesByIdProposalErrors, ThrowOnError>({
+            security: [{ name: 'x-access-key', type: 'apiKey' }],
+            url: '/v1/content/articles/{id}/proposal',
+            ...options,
+            headers: {
+                'Content-Type': 'application/json',
+                ...options.headers
+            }
+        });
+    }
+    
+    /**
+     * Make or change an image
+     *
+     * Makes an image for inside the text. With from, it changes one of the article's images. The new image is added to images: put it in the text yourself. The first 2 images of an article are free, then 1 credit each. A change counts as an image. Runs in the background and answers 202 at once. Credits are charged only when the work succeeds. Read the article until its job is completed or failed.
+     */
+    public createImage<ThrowOnError extends boolean = true>(options: Options<PostV1ContentArticlesByIdImagesData, ThrowOnError>): RequestResult<PostV1ContentArticlesByIdImagesResponses, PostV1ContentArticlesByIdImagesErrors, ThrowOnError> {
+        return (options.client ?? this.client).post<PostV1ContentArticlesByIdImagesResponses, PostV1ContentArticlesByIdImagesErrors, ThrowOnError>({
+            security: [{ name: 'x-access-key', type: 'apiKey' }],
+            url: '/v1/content/articles/{id}/images',
+            ...options,
+            headers: {
+                'Content-Type': 'application/json',
+                ...options.headers
+            }
+        });
+    }
+    
+    /**
+     * Upload an image
+     *
+     * A PNG, JPG, WebP or GIF of up to 5 MB as base64. Free.
+     */
+    public uploadImage<ThrowOnError extends boolean = true>(options: Options<PostV1ContentArticlesByIdImagesUploadData, ThrowOnError>): RequestResult<PostV1ContentArticlesByIdImagesUploadResponses, PostV1ContentArticlesByIdImagesUploadErrors, ThrowOnError> {
+        return (options.client ?? this.client).post<PostV1ContentArticlesByIdImagesUploadResponses, PostV1ContentArticlesByIdImagesUploadErrors, ThrowOnError>({
+            security: [{ name: 'x-access-key', type: 'apiKey' }],
+            url: '/v1/content/articles/{id}/images/upload',
+            ...options,
+            headers: {
+                'Content-Type': 'application/json',
+                ...options.headers
+            }
+        });
+    }
+    
+    /**
+     * Make or change the cover
+     *
+     * With change, it changes the current cover instead of making a new one. The first cover of an article is free, then 1 credit each. Runs in the background and answers 202 at once. Credits are charged only when the work succeeds. Read the article until its job is completed or failed.
+     */
+    public createCover<ThrowOnError extends boolean = true>(options: Options<PostV1ContentArticlesByIdCoverData, ThrowOnError>): RequestResult<PostV1ContentArticlesByIdCoverResponses, PostV1ContentArticlesByIdCoverErrors, ThrowOnError> {
+        return (options.client ?? this.client).post<PostV1ContentArticlesByIdCoverResponses, PostV1ContentArticlesByIdCoverErrors, ThrowOnError>({
+            security: [{ name: 'x-access-key', type: 'apiKey' }],
+            url: '/v1/content/articles/{id}/cover',
+            ...options,
+            headers: {
+                'Content-Type': 'application/json',
+                ...options.headers
+            }
+        });
+    }
+    
+    /**
+     * Use another draft
+     *
+     * Free.
+     */
+    public selectDraft<ThrowOnError extends boolean = true>(options: Options<PostV1ContentArticlesByIdSelectData, ThrowOnError>): RequestResult<PostV1ContentArticlesByIdSelectResponses, PostV1ContentArticlesByIdSelectErrors, ThrowOnError> {
+        return (options.client ?? this.client).post<PostV1ContentArticlesByIdSelectResponses, PostV1ContentArticlesByIdSelectErrors, ThrowOnError>({
+            security: [{ name: 'x-access-key', type: 'apiKey' }],
+            url: '/v1/content/articles/{id}/select',
+            ...options,
+            headers: {
+                'Content-Type': 'application/json',
+                ...options.headers
+            }
+        });
+    }
+    
+    /**
+     * Restore a version
+     *
+     * The current text stays in the versions. Free.
+     */
+    public restoreVersion<ThrowOnError extends boolean = true>(options: Options<PostV1ContentArticlesByIdRestoreData, ThrowOnError>): RequestResult<PostV1ContentArticlesByIdRestoreResponses, PostV1ContentArticlesByIdRestoreErrors, ThrowOnError> {
+        return (options.client ?? this.client).post<PostV1ContentArticlesByIdRestoreResponses, PostV1ContentArticlesByIdRestoreErrors, ThrowOnError>({
+            security: [{ name: 'x-access-key', type: 'apiKey' }],
+            url: '/v1/content/articles/{id}/restore',
+            ...options,
+            headers: {
+                'Content-Type': 'application/json',
+                ...options.headers
+            }
+        });
+    }
+    
+    /**
+     * Publish an article
+     *
+     * Sends an approved article to a connected site, as a draft unless live is true. Articles are approved in the dashboard. Free.
+     */
+    public publish<ThrowOnError extends boolean = true>(options: Options<PostV1ContentArticlesByIdPublishData, ThrowOnError>): RequestResult<PostV1ContentArticlesByIdPublishResponses, PostV1ContentArticlesByIdPublishErrors, ThrowOnError> {
+        return (options.client ?? this.client).post<PostV1ContentArticlesByIdPublishResponses, PostV1ContentArticlesByIdPublishErrors, ThrowOnError>({
+            security: [{ name: 'x-access-key', type: 'apiKey' }],
+            url: '/v1/content/articles/{id}/publish',
+            ...options,
+            headers: {
+                'Content-Type': 'application/json',
+                ...options.headers
+            }
+        });
+    }
+    
+    /**
+     * Cancel a schedule
+     *
+     * The article stays approved. Free.
+     */
+    public cancelSchedule<ThrowOnError extends boolean = true>(options: Options<DeleteV1ContentArticlesByIdScheduleData, ThrowOnError>): RequestResult<DeleteV1ContentArticlesByIdScheduleResponses, DeleteV1ContentArticlesByIdScheduleErrors, ThrowOnError> {
+        return (options.client ?? this.client).delete<DeleteV1ContentArticlesByIdScheduleResponses, DeleteV1ContentArticlesByIdScheduleErrors, ThrowOnError>({
+            security: [{ name: 'x-access-key', type: 'apiKey' }],
+            url: '/v1/content/articles/{id}/schedule',
+            ...options
+        });
+    }
+    
+    /**
+     * Schedule an article
+     *
+     * Sends an approved article at a time you pick. Free.
+     */
+    public schedule<ThrowOnError extends boolean = true>(options: Options<PostV1ContentArticlesByIdScheduleData, ThrowOnError>): RequestResult<PostV1ContentArticlesByIdScheduleResponses, PostV1ContentArticlesByIdScheduleErrors, ThrowOnError> {
+        return (options.client ?? this.client).post<PostV1ContentArticlesByIdScheduleResponses, PostV1ContentArticlesByIdScheduleErrors, ThrowOnError>({
+            security: [{ name: 'x-access-key', type: 'apiKey' }],
+            url: '/v1/content/articles/{id}/schedule',
+            ...options,
+            headers: {
+                'Content-Type': 'application/json',
+                ...options.headers
+            }
+        });
+    }
+    
+    /**
+     * Say where an article is live
+     *
+     * For text you published yourself. Trackee watches the page from then on. Free.
+     */
+    public markLive<ThrowOnError extends boolean = true>(options: Options<PostV1ContentArticlesByIdLiveData, ThrowOnError>): RequestResult<PostV1ContentArticlesByIdLiveResponses, PostV1ContentArticlesByIdLiveErrors, ThrowOnError> {
+        return (options.client ?? this.client).post<PostV1ContentArticlesByIdLiveResponses, PostV1ContentArticlesByIdLiveErrors, ThrowOnError>({
+            security: [{ name: 'x-access-key', type: 'apiKey' }],
+            url: '/v1/content/articles/{id}/live',
+            ...options,
+            headers: {
+                'Content-Type': 'application/json',
+                ...options.headers
+            }
+        });
+    }
+    
+    /**
+     * Download an article
+     *
+     * As Markdown, MDX or HTML. Free.
+     */
+    public export<ThrowOnError extends boolean = true>(options: Options<GetV1ContentArticlesByIdExportData, ThrowOnError>): RequestResult<GetV1ContentArticlesByIdExportResponses, GetV1ContentArticlesByIdExportErrors, ThrowOnError> {
+        return (options.client ?? this.client).get<GetV1ContentArticlesByIdExportResponses, GetV1ContentArticlesByIdExportErrors, ThrowOnError>({
+            security: [{ name: 'x-access-key', type: 'apiKey' }],
+            url: '/v1/content/articles/{id}/export',
+            ...options
+        });
+    }
+}
+
+export class Pages extends HeyApiClient {
+    /**
+     * List watched pages
+     *
+     * Google clicks and impressions, AI citations, and the result of every change. Free.
+     */
+    public list<ThrowOnError extends boolean = true>(options: Options<GetV1ContentPagesData, ThrowOnError>): RequestResult<GetV1ContentPagesResponses, GetV1ContentPagesErrors, ThrowOnError> {
+        return (options.client ?? this.client).get<GetV1ContentPagesResponses, GetV1ContentPagesErrors, ThrowOnError>({
+            security: [{ name: 'x-access-key', type: 'apiKey' }],
+            url: '/v1/content/pages',
+            ...options
+        });
+    }
+    
+    /**
+     * Watch a page
+     *
+     * Free. Scheduled AI checks cost 7 credits per question each time.
+     */
+    public watch<ThrowOnError extends boolean = true>(options: Options<PostV1ContentPagesData, ThrowOnError>): RequestResult<PostV1ContentPagesResponses, PostV1ContentPagesErrors, ThrowOnError> {
+        return (options.client ?? this.client).post<PostV1ContentPagesResponses, PostV1ContentPagesErrors, ThrowOnError>({
+            security: [{ name: 'x-access-key', type: 'apiKey' }],
+            url: '/v1/content/pages',
+            ...options,
+            headers: {
+                'Content-Type': 'application/json',
+                ...options.headers
+            }
+        });
+    }
+    
+    /**
+     * Stop watching a page
+     *
+     * Deletes its saved numbers. The page itself stays live. Free.
+     */
+    public stopWatching<ThrowOnError extends boolean = true>(options: Options<DeleteV1ContentPagesByIdData, ThrowOnError>): RequestResult<DeleteV1ContentPagesByIdResponses, DeleteV1ContentPagesByIdErrors, ThrowOnError> {
+        return (options.client ?? this.client).delete<DeleteV1ContentPagesByIdResponses, DeleteV1ContentPagesByIdErrors, ThrowOnError>({
+            security: [{ name: 'x-access-key', type: 'apiKey' }],
+            url: '/v1/content/pages/{id}',
+            ...options
+        });
+    }
+    
+    /**
+     * Get a watched page
+     *
+     * Free.
+     */
+    public get<ThrowOnError extends boolean = true>(options: Options<GetV1ContentPagesByIdData, ThrowOnError>): RequestResult<GetV1ContentPagesByIdResponses, GetV1ContentPagesByIdErrors, ThrowOnError> {
+        return (options.client ?? this.client).get<GetV1ContentPagesByIdResponses, GetV1ContentPagesByIdErrors, ThrowOnError>({
+            security: [{ name: 'x-access-key', type: 'apiKey' }],
+            url: '/v1/content/pages/{id}',
+            ...options
+        });
+    }
+    
+    /**
+     * Update a watched page
+     *
+     * Change its questions or how often they are asked. Free.
+     */
+    public update<ThrowOnError extends boolean = true>(options: Options<PatchV1ContentPagesByIdData, ThrowOnError>): RequestResult<PatchV1ContentPagesByIdResponses, PatchV1ContentPagesByIdErrors, ThrowOnError> {
+        return (options.client ?? this.client).patch<PatchV1ContentPagesByIdResponses, PatchV1ContentPagesByIdErrors, ThrowOnError>({
+            security: [{ name: 'x-access-key', type: 'apiKey' }],
+            url: '/v1/content/pages/{id}',
+            ...options,
+            headers: {
+                'Content-Type': 'application/json',
+                ...options.headers
+            }
+        });
+    }
+    
+    /**
+     * Check AI citations
+     *
+     * Asks AI assistants the questions of the page and sees if they link to it. Costs 7 credits per question. Runs in the background and answers 202 at once. Credits are charged only when the work succeeds.
+     */
+    public checkCitations<ThrowOnError extends boolean = true>(options: Options<PostV1ContentPagesByIdCheckData, ThrowOnError>): RequestResult<PostV1ContentPagesByIdCheckResponses, PostV1ContentPagesByIdCheckErrors, ThrowOnError> {
+        return (options.client ?? this.client).post<PostV1ContentPagesByIdCheckResponses, PostV1ContentPagesByIdCheckErrors, ThrowOnError>({
+            security: [{ name: 'x-access-key', type: 'apiKey' }],
+            url: '/v1/content/pages/{id}/check',
+            ...options
+        });
+    }
+    
+    /**
+     * Undo a change
+     *
+     * Puts back the text a live page had before its last update. Free.
+     */
+    public undoChange<ThrowOnError extends boolean = true>(options: Options<PostV1ContentChangesByIdUndoData, ThrowOnError>): RequestResult<PostV1ContentChangesByIdUndoResponses, PostV1ContentChangesByIdUndoErrors, ThrowOnError> {
+        return (options.client ?? this.client).post<PostV1ContentChangesByIdUndoResponses, PostV1ContentChangesByIdUndoErrors, ThrowOnError>({
+            security: [{ name: 'x-access-key', type: 'apiKey' }],
+            url: '/v1/content/changes/{id}/undo',
+            ...options
+        });
+    }
+}
+
+export class Content extends HeyApiClient {
+    /**
+     * Get content options and prices
+     *
+     * Page kinds, credit prices, and whether writing and images work right now. Free.
+     */
+    public options<ThrowOnError extends boolean = true>(options?: Options<GetV1ContentAccessData, ThrowOnError>): RequestResult<GetV1ContentAccessResponses, GetV1ContentAccessErrors, ThrowOnError> {
+        return (options?.client ?? this.client).get<GetV1ContentAccessResponses, GetV1ContentAccessErrors, ThrowOnError>({
+            security: [{ name: 'x-access-key', type: 'apiKey' }],
+            url: '/v1/content/access',
+            ...options
+        });
+    }
+    
+    /**
+     * Get content settings
+     *
+     * Voice, facts, words to avoid, what every article has, own notes, autopilot, auto-publish and emails of a brand. Free.
+     */
+    public settings<ThrowOnError extends boolean = true>(options: Options<GetV1ContentSettingsData, ThrowOnError>): RequestResult<GetV1ContentSettingsResponses, GetV1ContentSettingsErrors, ThrowOnError> {
+        return (options.client ?? this.client).get<GetV1ContentSettingsResponses, GetV1ContentSettingsErrors, ThrowOnError>({
+            security: [{ name: 'x-access-key', type: 'apiKey' }],
+            url: '/v1/content/settings',
+            ...options
+        });
+    }
+    
+    /**
+     * Update content settings
+     *
+     * Only the fields you send change. A list replaces the saved one. Autopilot and auto-publish can only be turned on in the dashboard. Free.
+     */
+    public updateSettings<ThrowOnError extends boolean = true>(options: Options<PutV1ContentSettingsData, ThrowOnError>): RequestResult<PutV1ContentSettingsResponses, PutV1ContentSettingsErrors, ThrowOnError> {
+        return (options.client ?? this.client).put<PutV1ContentSettingsResponses, PutV1ContentSettingsErrors, ThrowOnError>({
+            security: [{ name: 'x-access-key', type: 'apiKey' }],
+            url: '/v1/content/settings',
+            ...options,
+            headers: {
+                'Content-Type': 'application/json',
+                ...options.headers
+            }
+        });
+    }
+    
+    /**
+     * Get the content budget
+     *
+     * Credits left for content, what autopilots and scheduled checks use in a month, and how many articles that leaves for this brand. Free.
+     */
+    public budget<ThrowOnError extends boolean = true>(options: Options<GetV1ContentBudgetData, ThrowOnError>): RequestResult<GetV1ContentBudgetResponses, GetV1ContentBudgetErrors, ThrowOnError> {
+        return (options.client ?? this.client).get<GetV1ContentBudgetResponses, GetV1ContentBudgetErrors, ThrowOnError>({
+            security: [{ name: 'x-access-key', type: 'apiKey' }],
+            url: '/v1/content/budget',
+            ...options
+        });
+    }
+    
+    /**
+     * Get what Trackee knows from the website
+     *
+     * Facts read from the brand's own website, each with its page and the exact words. The writer uses the ones that are on. Free.
+     */
+    public knowledge<ThrowOnError extends boolean = true>(options: Options<GetV1ContentKnowledgeData, ThrowOnError>): RequestResult<GetV1ContentKnowledgeResponses, GetV1ContentKnowledgeErrors, ThrowOnError> {
+        return (options.client ?? this.client).get<GetV1ContentKnowledgeResponses, GetV1ContentKnowledgeErrors, ThrowOnError>({
+            security: [{ name: 'x-access-key', type: 'apiKey' }],
+            url: '/v1/content/knowledge',
+            ...options
+        });
+    }
+    
+    /**
+     * Read the website again
+     *
+     * Reads up to 25 pages and updates the facts. Facts that are no longer on the site go away. Your own changes stay. Also happens by itself every month, and works once a day. Free. Answers 202 at once: ask for the knowledge again until its job is completed or failed.
+     */
+    public readWebsite<ThrowOnError extends boolean = true>(options: Options<PostV1ContentKnowledgeReadData, ThrowOnError>): RequestResult<PostV1ContentKnowledgeReadResponses, PostV1ContentKnowledgeReadErrors, ThrowOnError> {
+        return (options.client ?? this.client).post<PostV1ContentKnowledgeReadResponses, PostV1ContentKnowledgeReadErrors, ThrowOnError>({
+            security: [{ name: 'x-access-key', type: 'apiKey' }],
+            url: '/v1/content/knowledge/read',
+            ...options,
+            headers: {
+                'Content-Type': 'application/json',
+                ...options.headers
+            }
+        });
+    }
+    
+    /**
+     * Remove a fact
+     *
+     * It does not come back when the website is read again. Free.
+     */
+    public deleteFact<ThrowOnError extends boolean = true>(options: Options<DeleteV1ContentKnowledgeFactsByFactIdData, ThrowOnError>): RequestResult<DeleteV1ContentKnowledgeFactsByFactIdResponses, DeleteV1ContentKnowledgeFactsByFactIdErrors, ThrowOnError> {
+        return (options.client ?? this.client).delete<DeleteV1ContentKnowledgeFactsByFactIdResponses, DeleteV1ContentKnowledgeFactsByFactIdErrors, ThrowOnError>({
+            security: [{ name: 'x-access-key', type: 'apiKey' }],
+            url: '/v1/content/knowledge/facts/{factId}',
+            ...options
+        });
+    }
+    
+    /**
+     * Change a fact or switch it off
+     *
+     * A fact you reword stays, also when the website changes. Free.
+     */
+    public updateFact<ThrowOnError extends boolean = true>(options: Options<PatchV1ContentKnowledgeFactsByFactIdData, ThrowOnError>): RequestResult<PatchV1ContentKnowledgeFactsByFactIdResponses, PatchV1ContentKnowledgeFactsByFactIdErrors, ThrowOnError> {
+        return (options.client ?? this.client).patch<PatchV1ContentKnowledgeFactsByFactIdResponses, PatchV1ContentKnowledgeFactsByFactIdErrors, ThrowOnError>({
+            security: [{ name: 'x-access-key', type: 'apiKey' }],
+            url: '/v1/content/knowledge/facts/{factId}',
+            ...options,
+            headers: {
+                'Content-Type': 'application/json',
+                ...options.headers
+            }
+        });
+    }
+    
+    /**
+     * See what would fill a month
+     *
+     * The best open topics and a day for each, up to the articles per month in the settings. Nothing is saved. Without a month it is this one, or the next one in its last week. Free.
+     */
+    public previewMonth<ThrowOnError extends boolean = true>(options: Options<GetV1ContentCalendarFillData, ThrowOnError>): RequestResult<GetV1ContentCalendarFillResponses, GetV1ContentCalendarFillErrors, ThrowOnError> {
+        return (options.client ?? this.client).get<GetV1ContentCalendarFillResponses, GetV1ContentCalendarFillErrors, ThrowOnError>({
+            security: [{ name: 'x-access-key', type: 'apiKey' }],
+            url: '/v1/content/calendar/fill',
+            ...options
+        });
+    }
+    
+    /**
+     * Fill a month with topics
+     *
+     * Puts the topics of the preview on the calendar, which is free. Each article is researched and written two days before its day, for 10 credits. With search, a topic search for 8 credits fills the places that have no topic.
+     */
+    public fillMonth<ThrowOnError extends boolean = true>(options: Options<PostV1ContentCalendarFillData, ThrowOnError>): RequestResult<PostV1ContentCalendarFillResponses, PostV1ContentCalendarFillErrors, ThrowOnError> {
+        return (options.client ?? this.client).post<PostV1ContentCalendarFillResponses, PostV1ContentCalendarFillErrors, ThrowOnError>({
+            security: [{ name: 'x-access-key', type: 'apiKey' }],
+            url: '/v1/content/calendar/fill',
+            ...options,
+            headers: {
+                'Content-Type': 'application/json',
+                ...options.headers
+            }
+        });
+    }
+    
+    /**
+     * List opportunities
+     *
+     * What to do next, biggest win first: pages to fix, answers that skip the brand, missing links and new topics. Clicks are estimates of extra Google clicks a month. Checked once a day: ask again while checking is true. Free.
+     */
+    public listOpportunities<ThrowOnError extends boolean = true>(options: Options<GetV1ContentOpportunitiesData, ThrowOnError>): RequestResult<GetV1ContentOpportunitiesResponses, GetV1ContentOpportunitiesErrors, ThrowOnError> {
+        return (options.client ?? this.client).get<GetV1ContentOpportunitiesResponses, GetV1ContentOpportunitiesErrors, ThrowOnError>({
+            security: [{ name: 'x-access-key', type: 'apiKey' }],
+            url: '/v1/content/opportunities',
+            ...options
+        });
+    }
+    
+    /**
+     * Remove or restore an opportunity
+     *
+     * For one with a planId, update the idea of that plan instead. Free.
+     */
+    public updateOpportunity<ThrowOnError extends boolean = true>(options: Options<PatchV1ContentOpportunitiesByIdData, ThrowOnError>): RequestResult<PatchV1ContentOpportunitiesByIdResponses, PatchV1ContentOpportunitiesByIdErrors, ThrowOnError> {
+        return (options.client ?? this.client).patch<PatchV1ContentOpportunitiesByIdResponses, PatchV1ContentOpportunitiesByIdErrors, ThrowOnError>({
+            security: [{ name: 'x-access-key', type: 'apiKey' }],
+            url: '/v1/content/opportunities/{id}',
+            ...options,
+            headers: {
+                'Content-Type': 'application/json',
+                ...options.headers
+            }
+        });
+    }
+    
+    /**
+     * List connected sites
+     *
+     * Connect a site in the dashboard. Free.
+     */
+    public listPublishingConnections<ThrowOnError extends boolean = true>(options: Options<GetV1ContentTargetsData, ThrowOnError>): RequestResult<GetV1ContentTargetsResponses, GetV1ContentTargetsErrors, ThrowOnError> {
+        return (options.client ?? this.client).get<GetV1ContentTargetsResponses, GetV1ContentTargetsErrors, ThrowOnError>({
+            security: [{ name: 'x-access-key', type: 'apiKey' }],
+            url: '/v1/content/targets',
+            ...options
+        });
+    }
+    
+    private _plans?: Plans;
+    get plans(): Plans {
+        return this._plans ??= new Plans({ client: this.client });
+    }
+    
+    private _articles?: Articles;
+    get articles(): Articles {
+        return this._articles ??= new Articles({ client: this.client });
+    }
+    
+    private _pages?: Pages;
+    get pages(): Pages {
+        return this._pages ??= new Pages({ client: this.client });
+    }
+}
+
 export class Trackee extends HeyApiClient {
     public static readonly __registry: HeyApiRegistry<Trackee> = new HeyApiRegistry<Trackee>();
     
@@ -859,6 +1749,26 @@ export class Trackee extends HeyApiClient {
         return this._health ??= new Health({ client: this.client });
     }
     
+    private _brandDiscoveries?: BrandDiscoveries;
+    get brandDiscoveries(): BrandDiscoveries {
+        return this._brandDiscoveries ??= new BrandDiscoveries({ client: this.client });
+    }
+    
+    private _prompts?: Prompts;
+    get prompts(): Prompts {
+        return this._prompts ??= new Prompts({ client: this.client });
+    }
+    
+    private _answers?: Answers;
+    get answers(): Answers {
+        return this._answers ??= new Answers({ client: this.client });
+    }
+    
+    private _reports?: Reports;
+    get reports(): Reports {
+        return this._reports ??= new Reports({ client: this.client });
+    }
+    
     private _usage?: Usage;
     get usage(): Usage {
         return this._usage ??= new Usage({ client: this.client });
@@ -867,6 +1777,11 @@ export class Trackee extends HeyApiClient {
     private _brands?: Brands;
     get brands(): Brands {
         return this._brands ??= new Brands({ client: this.client });
+    }
+    
+    private _integrations?: Integrations;
+    get integrations(): Integrations {
+        return this._integrations ??= new Integrations({ client: this.client });
     }
     
     private _rank?: Rank;
@@ -894,44 +1809,9 @@ export class Trackee extends HeyApiClient {
         return this._visibility ??= new Visibility({ client: this.client });
     }
     
-    private _prompts?: Prompts2;
-    get prompts(): Prompts2 {
-        return this._prompts ??= new Prompts2({ client: this.client });
-    }
-    
     private _models?: Models;
     get models(): Models {
         return this._models ??= new Models({ client: this.client });
-    }
-    
-    private _snapshots?: Snapshots;
-    get snapshots(): Snapshots {
-        return this._snapshots ??= new Snapshots({ client: this.client });
-    }
-    
-    private _trackers?: Trackers;
-    get trackers(): Trackers {
-        return this._trackers ??= new Trackers({ client: this.client });
-    }
-    
-    private _scans?: Scans;
-    get scans(): Scans {
-        return this._scans ??= new Scans({ client: this.client });
-    }
-    
-    private _alerts?: Alerts;
-    get alerts(): Alerts {
-        return this._alerts ??= new Alerts({ client: this.client });
-    }
-    
-    private _recommendations?: Recommendations;
-    get recommendations(): Recommendations {
-        return this._recommendations ??= new Recommendations({ client: this.client });
-    }
-    
-    private _notifications?: Notifications;
-    get notifications(): Notifications {
-        return this._notifications ??= new Notifications({ client: this.client });
     }
     
     private _backlinks?: Backlinks;
@@ -967,5 +1847,10 @@ export class Trackee extends HeyApiClient {
     private _competitors?: Competitors2;
     get competitors(): Competitors2 {
         return this._competitors ??= new Competitors2({ client: this.client });
+    }
+    
+    private _content?: Content;
+    get content(): Content {
+        return this._content ??= new Content({ client: this.client });
     }
 }

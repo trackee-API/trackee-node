@@ -8,6 +8,13 @@ export function normalizeSpec<T>(specification: T): T {
       return;
     }
     const schema = value as Record<string, unknown>;
+    // Fastify also represents nullable fields as a union with a null schema.
+    const variants = schema['anyOf'];
+    if (Array.isArray(variants) && variants.length === 2 && variants[1]?.type === 'null') {
+      delete schema['anyOf'];
+      Object.assign(schema, variants[0], { nullable: true });
+      if (variants[0].enum) variants[0].enum.push(null);
+    }
     if (Array.isArray(schema['type'])) {
       const types = schema['type'] as unknown[];
       const nonNull = types.filter((type) => type !== 'null');

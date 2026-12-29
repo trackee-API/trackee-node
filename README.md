@@ -45,32 +45,43 @@ Count each prompt separately for visibility checks, raw prompt runs and reports.
 
 For live checks with default models, ChatGPT, Claude, Gemini and Perplexity cost 3 credits per prompt. Adding Grok brings that to 4 (2 groups + Sonnet + Grok), or 8 with search on all five. A single Opus check costs 3 before search.
 
-Budget for all selected engines. Only successful engines count toward the final live or report charge. Bulk scans charge up front and support ChatGPT, Claude and Gemini only. Two prompts across those three defaults cost 4 credits, or 8 with search.
+Budget for all selected engines. Only successful engines count toward the final live or report charge.
 
-For recurring checks, use the reports API at `/v1/reports` and check `estimatedCredits` before running. Reports support ChatGPT, Claude, Gemini and Perplexity. Perplexity requires web search in reports. The SDK's legacy `trackers` methods target retired endpoints.
+## Reports
 
-## Create a scan
-
-Scans consume credits and run asynchronously. Creation returns an ID; subsequent requests retrieve progress and results.
+Use an existing brand ID. Check for an existing report before creating one. Saving a manual report is free. Supply either unique questions or saved prompt IDs. Reports support ChatGPT, Claude, Gemini and Perplexity. Include Perplexity in the web engines whenever selected.
 
 ```ts
-const { data: scan } = await client.scans.create({
+const query = { brandId: 'brand-id' };
+const { data: saved } = await client.reports.create({
+  query,
   body: {
-    brand: 'Acme',
-    domain: 'acme.com',
-    prompts: ['What are the best project management tools?'],
-    engines: ['chatgpt'],
+    name: 'CRM comparison',
+    promptTexts: ['Best CRM for small businesses?'],
+    models: { chatgpt: 'gpt-6-luna' },
+    webEngines: [],
+    schedule: null,
+    time: '09:00',
+    weekday: 1,
   },
 });
-
-console.log(scan.data.id, scan.credits.charged);
-
-// Call later to check progress; repeat as needed until data.done is true.
-const { data: progress } = await client.scans.get({
-  path: { id: scan.data.id },
-});
-console.log(progress.data.done, progress.data.results);
+const { id, revision, estimatedCredits } = saved.data;
+console.log(id, estimatedCredits);
 ```
+
+After cost approval, queue one paid run. Keep the UUID and revision for any retry of that request.
+
+```ts
+const requestKey = crypto.randomUUID();
+const { data: queued } = await client.reports.run({ query, path: { id }, body: { revision, requestKey } });
+const { runId } = queued.data;
+const { data: run } = await client.reports.runs.get({ query, path: { id, runId } });
+console.log(run.data.status);
+```
+
+Poll the run until publication. Use `client.reports.overview({ query: { ...query, reportId: id } })` for history and recommendations in `data.data.selected?.alerts`. Use `client.answers.list({ query: { ...query, runId } })` for evidence. To track a question from `client.prompts.history`, send its text and the report's current revision to `client.reports.addPrompt`.
+
+Only complete or partial runs publish results. If settlement is blocked, check the balance before retrying the charge on the same UTC day. For recurring checks, confirm the price and frequency first. Update the full configuration with its current revision, `daily` or `weekly`, local time and weekday (Sunday is 0). The optional IANA time zone defaults to UTC. Refresh after a 409.
 
 ## Configuration
 
@@ -107,26 +118,27 @@ await request; // Rejects with APIUserAbortError
 
 ## Resources
 
-All 50 operations in the current API contract are available:
+All 108 operations in the current API contract are available:
 
-| Resource                                                                             | Methods                                                             |
-| ------------------------------------------------------------------------------------ | ------------------------------------------------------------------- |
-| `health`                                                                             | `check`, `verifyAccessKey`                                          |
-| `usage`                                                                              | `get`                                                               |
-| `brands`                                                                             | `create`, `list`, `get`, `update`, `delete`, `timeline`, `overview` |
-| `brands.prompts`                                                                     | `get`, `set`                                                        |
-| `brands.competitors`                                                                 | `get`, `set`                                                        |
-| `brands.keywords`                                                                    | `get`, `set`                                                        |
-| `trackers`                                                                           | `create`, `list`, `get`, `update`, `delete`, `run`                  |
-| `scans`                                                                              | `create`, `list`, `get`                                             |
-| `notifications`                                                                      | `create`, `list`, `get`, `update`, `delete`, `rotateSecret`, `test` |
-| `prompts`                                                                            | `run`                                                               |
-| `models`                                                                             | `list`                                                              |
-| `snapshots`                                                                          | `query`                                                             |
-| `mentions`                                                                           | `get`, `history`                                                    |
-| `rank`, `keywords`, `keywordIdeas`, `aiKeywordVolume`                                | `get`                                                               |
-| `visibility`, `alerts`, `recommendations`                                            | `get`                                                               |
-| `backlinks`, `domainOverview`, `rankedKeywords`, `audit`, `citations`, `competitors` | `get`                                                               |
+| Resource                                                                             | Methods                                                                                        |
+| ------------------------------------------------------------------------------------ | ---------------------------------------------------------------------------------------------- |
+| `health`                                                                             | `check`, `verifyAccessKey`                                                                     |
+| `usage`                                                                              | `get`                                                                                          |
+| `brands`                                                                             | `create`, `list`, `get`, `update`, `delete`                                                    |
+| `brands.prompts`                                                                     | `get`, `set`                                                                                   |
+| `brands.competitors`                                                                 | `get`, `set`                                                                                   |
+| `brands.keywords`                                                                    | `get`, `set`                                                                                   |
+| `reports`                                                                            | `list`, `get`, `create`, `update`, `delete`, `addPrompt`, `run`, `overview`, `retrySettlement` |
+| `reports.runs`, `answers`                                                            | `list`, `get`                                                                                  |
+| `prompts`                                                                            | `run`, `history`, `list`, `create`, `get`, `update`, `delete`                                  |
+| `brandDiscoveries`                                                                   | `create`, `latest`, `get`, `apply`                                                             |
+| `integrations`                                                                       | Connections, `ga4`, `gsc`                                                                      |
+| `content`                                                                            | Settings, budget, knowledge, opportunities, `plans`, `articles`, `pages`                       |
+| `models`                                                                             | `list`                                                                                         |
+| `mentions`                                                                           | `get`, `history`                                                                               |
+| `rank`, `keywords`, `keywordIdeas`, `aiKeywordVolume`                                | `get`                                                                                          |
+| `visibility`                                                                         | `get`                                                                                          |
+| `backlinks`, `domainOverview`, `rankedKeywords`, `audit`, `citations`, `competitors` | `get`                                                                                          |
 
 Parameters are grouped under `body`, `path`, `query`, and `headers`:
 
@@ -136,17 +148,24 @@ await client.brands.prompts.set({
   path: { id: 'brand-id' },
   body: { prompts: ['Best CRM for small businesses?'] },
 });
-await client.scans.list({ query: { limit: 10, offset: 0 } });
+await client.prompts.history({ query: { brandId: 'brand-id', includeUnanswered: true } });
 await client.rank.get({ body: { keyword: 'project management', domain: 'acme.com' } });
 ```
 
 Responses expose `{ data, request, response }`. `data` is the complete API response, including its own `data` and credit metadata where present. Use the native `response.headers` for rate-limit and request metadata. The underlying client is available as `client.rawClient` for advanced configuration and interceptors. Per-call `fetch` or `client` overrides bypass the configured transport wrapper.
 
-Generated request and response types are exported from the package root, for example `PostV1ScansData` and `PostV1ScansResponse`:
+Generated request and response types are exported from the package root, for example `PostV1ReportsData` and `PostV1ReportsResponse`:
 
 ```ts
-import type { PostV1ScansData } from '@trackee/node';
-const body: PostV1ScansData['body'] = { brand: 'Acme', prompts: ['Best CRM?'] };
+import type { PostV1ReportsData } from '@trackee/node';
+const body: PostV1ReportsData['body'] = {
+  promptTexts: ['Best CRM?'],
+  models: { chatgpt: 'gpt-6-luna' },
+  webEngines: [],
+  schedule: null,
+  time: '09:00',
+  weekday: 1,
+};
 ```
 
 ## Errors
@@ -155,7 +174,7 @@ const body: PostV1ScansData['body'] = { brand: 'Acme', prompts: ['Best CRM?'] };
 import { APIError, PaymentRequiredError, RateLimitError } from '@trackee/node';
 
 try {
-  await client.scans.create({ body: { brand: 'Acme', prompts: ['Best CRM?'] } });
+  await client.reports.list({ query: { brandId: 'brand-id' } });
 } catch (error) {
   if (error instanceof PaymentRequiredError) {
     console.error('Insufficient credits:', error.message);

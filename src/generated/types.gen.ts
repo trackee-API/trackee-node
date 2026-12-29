@@ -4,6 +4,579 @@ export type ClientOptions = {
     baseUrl: 'https://api.trackee.dev' | (string & {});
 };
 
+export type ContentArticle = {
+    id: string;
+    brandId: string;
+    planId: string | null;
+    type: 'guide' | 'list' | 'comparison' | 'landing';
+    action: 'new' | 'update';
+    url: string | null;
+    topic: string;
+    keyword: string;
+    status: 'planned' | 'briefing' | 'brief_ready' | 'writing' | 'review' | 'approved' | 'scheduled' | 'published' | 'failed';
+    /**
+     * Started by autopilot
+     */
+    auto: boolean;
+    approval: {
+        userId: string;
+        /**
+         * ISO 8601 date and time
+         */
+        at: string;
+        auto?: boolean;
+    } | null;
+    schedule: {
+        /**
+         * ISO 8601 date and time
+         */
+        at: string;
+        targetId: string;
+        live: boolean;
+    } | null;
+    /**
+     * The day on the calendar
+     */
+    plannedFor: string | null;
+    /**
+     * When a planned article is written
+     */
+    writeAt: string | null;
+    publications: Array<{
+        id: string;
+        targetId: string;
+        kind: 'webhook' | 'wordpress' | 'github';
+        live: boolean;
+        url: string | null;
+        externalId: string | null;
+        /**
+         * ISO 8601 date and time
+         */
+        at: string;
+    }>;
+    error: string | null;
+    /**
+     * ISO 8601 date and time
+     */
+    createdAt: string;
+    /**
+     * ISO 8601 date and time
+     */
+    updatedAt: string;
+    ideaId: string | null;
+    questions: Array<string>;
+    notes: string;
+    source: 'API' | 'MCP';
+    brief: {
+        angle: string;
+        gap: string;
+        audience: string;
+        wordTarget: number;
+        outline: Array<{
+            heading: string;
+            points: Array<string>;
+        }>;
+        /**
+         * Answer these for a better article
+         */
+        questions: Array<{
+            id: string;
+            question: string;
+            answer: string;
+        }>;
+        sources: Array<{
+            url: string;
+            title: string;
+            facts: Array<string>;
+            official?: string;
+        }>;
+        internalLinks: Array<{
+            url: string;
+            title: string;
+        }>;
+        linkFrom: Array<string>;
+        serp: Array<{
+            position: number;
+            url: string;
+            title: string;
+        }>;
+        answers: Array<{
+            question: string;
+            engine: string;
+            /**
+             * The answer names your brand
+             */
+            mentioned: boolean;
+            answer: string;
+            sources: Array<string>;
+        }>;
+        warnings: Array<string>;
+        products?: Array<{
+            name: string;
+            domain: string;
+        }>;
+    } | null;
+    original: {
+        title: string;
+        metaDescription: string;
+        slug: string;
+        markdown: string;
+    } | null;
+    /**
+     * ISO 8601 date and time
+     */
+    originalAt: string | null;
+    content: {
+        title: string;
+        metaDescription: string;
+        slug: string;
+        markdown: string;
+    } | null;
+    checks: Array<{
+        level: 'blocker' | 'warning';
+        code: string;
+        message: string;
+    }>;
+    /**
+     * Sentences without a source. Check them before you publish.
+     */
+    unsupported: Array<{
+        text: string;
+        reason: string;
+        personal?: boolean;
+    }>;
+    drafts: Array<{
+        id: string;
+        title: string;
+        metaDescription: string;
+        slug: string;
+        markdown: string;
+        words: number;
+        checks: Array<{
+            level: 'blocker' | 'warning';
+            code: string;
+            message: string;
+        }>;
+        unsupported: Array<{
+            text: string;
+            reason: string;
+            personal?: boolean;
+        }>;
+        scores: {
+            total: number;
+            usefulness: number;
+            accuracy: number;
+            originality: number;
+            clarity: number;
+            voice?: number;
+        } | null;
+        judgeNotes: Array<string>;
+        /**
+         * ISO 8601 date and time
+         */
+        createdAt: string;
+    }>;
+    selectedDraftId: string | null;
+    versions: Array<{
+        id: string;
+        title: string;
+        metaDescription: string;
+        slug: string;
+        markdown: string;
+        /**
+         * ISO 8601 date and time
+         */
+        at: string;
+        note: string;
+        unsupported?: Array<{
+            text: string;
+            reason: string;
+            personal?: boolean;
+        }>;
+    }>;
+    cover: {
+        token: string;
+        alt: string;
+        url: string;
+    } | null;
+    coverCount: number;
+    images: Array<{
+        token: string;
+        alt: string;
+        url: string;
+        /**
+         * ISO 8601 date and time
+         */
+        at: string;
+        page?: string;
+    }>;
+    editCount: number;
+    chat: Array<{
+        id: string;
+        from: 'you' | 'ai';
+        text: string;
+        about?: string;
+        proposalId?: string;
+        result?: {
+            used: number;
+            of: number;
+        };
+        failed?: boolean;
+        /**
+         * ISO 8601 date and time
+         */
+        at: string;
+    }>;
+    /**
+     * Suggested changes that wait for you
+     */
+    proposal: {
+        id: string;
+        instruction: string;
+        /**
+         * ISO 8601 date and time
+         */
+        at: string;
+        parts: Array<{
+            change: null;
+            html: string;
+        } | {
+            change: number;
+            before: string;
+            after: string;
+        }>;
+    } | null;
+    /**
+     * ISO 8601 date and time
+     */
+    publishing: string | null;
+    revision: string;
+    words: number;
+    html: string;
+    sections: Array<string>;
+    /**
+     * The newest work on this article
+     */
+    job: ContentJob | null;
+    /**
+     * Credits for the next one of each. 0 is free.
+     */
+    prices: {
+        write: number;
+        edit: number;
+        cover: number;
+        image: number;
+    };
+};
+
+/**
+ * Work that runs in the background
+ */
+export type ContentJob = {
+    id: string;
+    brandId: string;
+    userId: string | null;
+    source: 'Dashboard' | 'API' | 'MCP' | 'Schedule';
+    kind: 'plan' | 'brief' | 'write' | 'edit' | 'cover' | 'citations' | 'voice' | 'image' | 'setup' | 'knowledge';
+    targetId: string;
+    status: 'pending' | 'running' | 'completed' | 'failed';
+    progress: string;
+    error: string | null;
+    creditsCharged: number;
+    /**
+     * ISO 8601 date and time
+     */
+    chargeClaimedAt: string | null;
+    result: {
+        [key: string]: unknown;
+    } | null;
+    /**
+     * ISO 8601 date and time
+     */
+    startedAt: string | null;
+    /**
+     * ISO 8601 date and time
+     */
+    completedAt: string | null;
+    /**
+     * ISO 8601 date and time
+     */
+    createdAt: string;
+    /**
+     * ISO 8601 date and time
+     */
+    updatedAt: string;
+};
+
+export type ContentKnowledge = {
+    facts: Array<{
+        id: string;
+        group: 'product' | 'prices' | 'how' | 'customers' | 'proof' | 'company' | 'policies';
+        text: string;
+        /**
+         * The words on the page
+         */
+        quote: string;
+        url: string;
+        /**
+         * The writer uses it
+         */
+        on: boolean;
+        edited?: boolean;
+        /**
+         * ISO 8601 date and time
+         */
+        at: string;
+    }>;
+    pages: Array<{
+        url: string;
+        title: string;
+        facts: number;
+    }>;
+    /**
+     * ISO 8601 date and time
+     */
+    readAt: string | null;
+    /**
+     * ISO 8601 date and time
+     */
+    nextReadAt: string | null;
+    job: ContentJob | null;
+};
+
+export type ContentPlan = {
+    id: string;
+    brandId: string;
+    focus: string;
+    search: 'alternatives' | 'versus' | 'best' | 'pricing' | 'integrations' | 'use_cases';
+    status: 'running' | 'ready' | 'failed';
+    ideas: Array<{
+        id: string;
+        title: string;
+        action: 'new' | 'update';
+        url: string | null;
+        type: 'guide' | 'list' | 'comparison' | 'landing';
+        keyword: string;
+        /**
+         * Google searches a month
+         */
+        volume: number | null;
+        /**
+         * 0 is easy, 100 is hard
+         */
+        difficulty: number | null;
+        questions: Array<string>;
+        why: string;
+        evidence: Array<string>;
+        status: 'suggested' | 'accepted' | 'dismissed';
+        reason?: string;
+        articleId: string | null;
+    }>;
+    rejected: Array<{
+        topic: string;
+        reason: string;
+    }>;
+    research: {
+        answers: Array<{
+            question: string;
+            engine: string;
+            /**
+             * The answer names your brand
+             */
+            mentioned: boolean;
+            answer: string;
+            sources: Array<string>;
+        }>;
+        topDomains: Array<{
+            domain: string;
+            count: number;
+        }>;
+        namedBrands: Array<{
+            name: string;
+            count: number;
+        }>;
+        rankedKeywords: number;
+        sitePages: number;
+        warnings: Array<string>;
+    } | null;
+    /**
+     * ISO 8601 date and time
+     */
+    createdAt: string;
+    /**
+     * ISO 8601 date and time
+     */
+    updatedAt: string;
+    job: ContentJob | null;
+};
+
+export type ContentSettings = {
+    voice: string;
+    language: string;
+    avoid: Array<string>;
+    facts: Array<string>;
+    privateNotes: Array<string>;
+    coverStyle: string;
+    coverReference: string;
+    callToAction: string;
+    blockedSites: Array<string>;
+    searchBrands: Array<string>;
+    knowledge: Array<{
+        id: string;
+        title: string;
+        text: string;
+        style?: boolean;
+    }>;
+    article: {
+        instructions: string;
+        length: 'auto' | 'short' | 'medium' | 'long';
+        links: number;
+        faq: boolean;
+        firstPerson: boolean;
+        competitors: boolean;
+        screenshots: boolean;
+    };
+    autopilot: {
+        enabled: boolean;
+        articlesPerMonth: number;
+        /**
+         * ISO 8601 date and time
+         */
+        nextRunAt: string | null;
+    };
+    autoPublish: {
+        targetId: string;
+        userId: string;
+        /**
+         * ISO 8601 date and time
+         */
+        at: string;
+    } | null;
+    emails: boolean;
+    /**
+     * Who gets the emails. Emails stay off until someone is chosen
+     */
+    emailRecipients: Array<string>;
+    setupHidden: boolean;
+};
+
+export type WatchedPage = {
+    id: string;
+    brandId: string;
+    url: string;
+    articleId: string | null;
+    questions: Array<string>;
+    checkEveryDays: number;
+    /**
+     * ISO 8601 date and time
+     */
+    nextCheckAt: string | null;
+    /**
+     * ISO 8601 date and time
+     */
+    nextSyncAt: string;
+    health: {
+        /**
+         * ISO 8601 date and time
+         */
+        at: string;
+        ok: boolean;
+        status: number;
+        indexable: boolean;
+        title: string;
+        message: string;
+    } | null;
+    googleStatus: 'ok' | 'not_connected' | 'reconnect' | 'error' | 'pending';
+    /**
+     * ISO 8601 date and time
+     */
+    publishedAt: string | null;
+    metrics: Array<{
+        pageId: string;
+        date: string;
+        clicks: number;
+        impressions: number;
+        position: number;
+        aiClicks: number;
+        aiImpressions: number;
+    }>;
+    citations: Array<{
+        id: string;
+        brandId: string;
+        pageId: string;
+        answers: Array<{
+            question: string;
+            engine: string;
+            /**
+             * The answer names your brand
+             */
+            mentioned: boolean;
+            answer: string;
+            sources: Array<string>;
+            cited: boolean;
+            site: boolean;
+        }>;
+        /**
+         * ISO 8601 date and time
+         */
+        createdAt: string;
+        /**
+         * ISO 8601 date and time
+         */
+        updatedAt?: string;
+    }>;
+    changes: Array<{
+        id: string;
+        brandId: string;
+        pageId: string;
+        articleId: string;
+        kind: 'new' | 'update' | 'undo';
+        targetId: string;
+        /**
+         * ISO 8601 date and time
+         */
+        at: string;
+        /**
+         * ISO 8601 date and time
+         */
+        undoneAt: string | null;
+        result: {
+            verdict: 'better' | 'worse' | 'no_change' | 'cant_tell' | 'new';
+            reason: string;
+            numbers: {
+                [key: string]: number;
+            };
+            /**
+             * ISO 8601 date and time
+             */
+            at: string;
+        } | null;
+        title: string;
+        canUndo: boolean;
+        /**
+         * ISO 8601 date and time
+         */
+        createdAt?: string;
+        /**
+         * ISO 8601 date and time
+         */
+        updatedAt?: string;
+    }>;
+    suggestion: {
+        kind: string;
+        message: string;
+    };
+    checking: boolean;
+    /**
+     * ISO 8601 date and time
+     */
+    createdAt: string;
+    /**
+     * ISO 8601 date and time
+     */
+    updatedAt: string;
+};
+
 export type GetV1HealthData = {
     body?: never;
     path?: never;
@@ -39,6 +612,2165 @@ export type GetV1HealthAuthResponses = {
 };
 
 export type GetV1HealthAuthResponse = GetV1HealthAuthResponses[keyof GetV1HealthAuthResponses];
+
+export type PostV1BrandDiscoveriesByIdApplyData = {
+    body: {
+        profile: {
+            category: string;
+            summary: string;
+            audiences: Array<string>;
+            capabilities: Array<string>;
+            problems: Array<string>;
+        };
+        prompts: Array<string>;
+        prepareReport?: boolean;
+        competitors: Array<string>;
+    };
+    path: {
+        id: string;
+    };
+    query: {
+        brandId: string;
+    };
+    url: '/v1/brand-discoveries/{id}/apply';
+};
+
+export type PostV1BrandDiscoveriesByIdApplyErrors = {
+    /**
+     * Default Response
+     */
+    400: {
+        success: false;
+        message: string;
+    };
+    /**
+     * Default Response
+     */
+    401: {
+        success: false;
+        message: string;
+    };
+    /**
+     * Default Response
+     */
+    402: {
+        success: false;
+        message: string;
+    };
+    /**
+     * Default Response
+     */
+    403: {
+        success: false;
+        message: string;
+    };
+    /**
+     * Default Response
+     */
+    404: {
+        success: false;
+        message: string;
+    };
+    /**
+     * Default Response
+     */
+    409: {
+        success: false;
+        message: string;
+    };
+    /**
+     * Default Response
+     */
+    503: {
+        success: false;
+        message: string;
+    };
+};
+
+export type PostV1BrandDiscoveriesByIdApplyError = PostV1BrandDiscoveriesByIdApplyErrors[keyof PostV1BrandDiscoveriesByIdApplyErrors];
+
+export type PostV1BrandDiscoveriesByIdApplyResponses = {
+    /**
+     * Default Response
+     */
+    200: {
+        success: true;
+        data: {
+            saved: boolean;
+        };
+    };
+};
+
+export type PostV1BrandDiscoveriesByIdApplyResponse = PostV1BrandDiscoveriesByIdApplyResponses[keyof PostV1BrandDiscoveriesByIdApplyResponses];
+
+export type GetV1PromptsData = {
+    body?: never;
+    path?: never;
+    query: {
+        page?: number;
+        limit?: number;
+        brandId: string;
+    };
+    url: '/v1/prompts';
+};
+
+export type GetV1PromptsErrors = {
+    /**
+     * Default Response
+     */
+    400: {
+        success: false;
+        message: string;
+    };
+    /**
+     * Default Response
+     */
+    401: {
+        success: false;
+        message: string;
+    };
+    /**
+     * Default Response
+     */
+    402: {
+        success: false;
+        message: string;
+    };
+    /**
+     * Default Response
+     */
+    403: {
+        success: false;
+        message: string;
+    };
+    /**
+     * Default Response
+     */
+    404: {
+        success: false;
+        message: string;
+    };
+    /**
+     * Default Response
+     */
+    409: {
+        success: false;
+        message: string;
+    };
+    /**
+     * Default Response
+     */
+    503: {
+        success: false;
+        message: string;
+    };
+};
+
+export type GetV1PromptsError = GetV1PromptsErrors[keyof GetV1PromptsErrors];
+
+export type GetV1PromptsResponses = {
+    /**
+     * Default Response
+     */
+    200: {
+        success: true;
+        data: {
+            prompts: Array<{
+                id: string;
+                revision: number;
+                createdAt: string;
+                updatedAt: string;
+                text: string;
+                category?: string;
+                historyOnly?: boolean;
+                tags?: Array<string>;
+                intent?: string;
+                type?: string;
+                tracking?: {
+                    scheduled: boolean;
+                    engines: Array<'chatgpt' | 'claude' | 'gemini' | 'perplexity' | 'grok'>;
+                    lastRun?: string;
+                };
+            }>;
+            totals: Array<{
+                id: string;
+                answers: number;
+                mentions: number;
+                averagePosition: number | null;
+                citations: number;
+                engines: Array<'chatgpt' | 'claude' | 'gemini' | 'perplexity' | 'grok'>;
+                mentionedEngines: Array<'chatgpt' | 'claude' | 'gemini' | 'perplexity' | 'grok'>;
+                missedCompetitors: Array<string>;
+            }>;
+            page: number;
+            limit: number;
+            more: boolean;
+        };
+    };
+};
+
+export type GetV1PromptsResponse = GetV1PromptsResponses[keyof GetV1PromptsResponses];
+
+export type PostV1PromptsData = {
+    body: {
+        text: string;
+        category?: string;
+        type?: 'organic' | 'branded' | 'competitor';
+        intent?: 'awareness' | 'consideration' | 'decision' | 'other';
+        tags?: Array<string>;
+    };
+    path?: never;
+    query: {
+        brandId: string;
+    };
+    url: '/v1/prompts';
+};
+
+export type PostV1PromptsErrors = {
+    /**
+     * Default Response
+     */
+    400: {
+        success: false;
+        message: string;
+    };
+    /**
+     * Default Response
+     */
+    401: {
+        success: false;
+        message: string;
+    };
+    /**
+     * Default Response
+     */
+    402: {
+        success: false;
+        message: string;
+    };
+    /**
+     * Default Response
+     */
+    403: {
+        success: false;
+        message: string;
+    };
+    /**
+     * Default Response
+     */
+    404: {
+        success: false;
+        message: string;
+    };
+    /**
+     * Default Response
+     */
+    409: {
+        success: false;
+        message: string;
+    };
+    /**
+     * Default Response
+     */
+    503: {
+        success: false;
+        message: string;
+    };
+};
+
+export type PostV1PromptsError = PostV1PromptsErrors[keyof PostV1PromptsErrors];
+
+export type PostV1PromptsResponses = {
+    /**
+     * Default Response
+     */
+    200: {
+        success: true;
+        data: {
+            id: string;
+            revision: number;
+            createdAt: string;
+            updatedAt: string;
+            text: string;
+            category?: string;
+            historyOnly?: boolean;
+            tags?: Array<string>;
+            intent?: string;
+            type?: string;
+            tracking?: {
+                scheduled: boolean;
+                engines: Array<'chatgpt' | 'claude' | 'gemini' | 'perplexity' | 'grok'>;
+                lastRun?: string;
+            };
+        };
+    };
+};
+
+export type PostV1PromptsResponse = PostV1PromptsResponses[keyof PostV1PromptsResponses];
+
+export type DeleteV1PromptsByIdData = {
+    body?: never;
+    path: {
+        id: string;
+    };
+    query: {
+        revision: number;
+        brandId: string;
+    };
+    url: '/v1/prompts/{id}';
+};
+
+export type DeleteV1PromptsByIdErrors = {
+    /**
+     * Default Response
+     */
+    400: {
+        success: false;
+        message: string;
+    };
+    /**
+     * Default Response
+     */
+    401: {
+        success: false;
+        message: string;
+    };
+    /**
+     * Default Response
+     */
+    402: {
+        success: false;
+        message: string;
+    };
+    /**
+     * Default Response
+     */
+    403: {
+        success: false;
+        message: string;
+    };
+    /**
+     * Default Response
+     */
+    404: {
+        success: false;
+        message: string;
+    };
+    /**
+     * Default Response
+     */
+    409: {
+        success: false;
+        message: string;
+    };
+    /**
+     * Default Response
+     */
+    503: {
+        success: false;
+        message: string;
+    };
+};
+
+export type DeleteV1PromptsByIdError = DeleteV1PromptsByIdErrors[keyof DeleteV1PromptsByIdErrors];
+
+export type DeleteV1PromptsByIdResponses = {
+    /**
+     * Default Response
+     */
+    200: {
+        success: true;
+        data: {
+            deleted: boolean;
+        };
+    };
+};
+
+export type DeleteV1PromptsByIdResponse = DeleteV1PromptsByIdResponses[keyof DeleteV1PromptsByIdResponses];
+
+export type GetV1PromptsByIdData = {
+    body?: never;
+    path: {
+        id: string;
+    };
+    query: {
+        brandId: string;
+    };
+    url: '/v1/prompts/{id}';
+};
+
+export type GetV1PromptsByIdErrors = {
+    /**
+     * Default Response
+     */
+    400: {
+        success: false;
+        message: string;
+    };
+    /**
+     * Default Response
+     */
+    401: {
+        success: false;
+        message: string;
+    };
+    /**
+     * Default Response
+     */
+    402: {
+        success: false;
+        message: string;
+    };
+    /**
+     * Default Response
+     */
+    403: {
+        success: false;
+        message: string;
+    };
+    /**
+     * Default Response
+     */
+    404: {
+        success: false;
+        message: string;
+    };
+    /**
+     * Default Response
+     */
+    409: {
+        success: false;
+        message: string;
+    };
+    /**
+     * Default Response
+     */
+    503: {
+        success: false;
+        message: string;
+    };
+};
+
+export type GetV1PromptsByIdError = GetV1PromptsByIdErrors[keyof GetV1PromptsByIdErrors];
+
+export type GetV1PromptsByIdResponses = {
+    /**
+     * Default Response
+     */
+    200: {
+        success: true;
+        data: {
+            id: string;
+            revision: number;
+            createdAt: string;
+            updatedAt: string;
+            text: string;
+            category?: string;
+            historyOnly?: boolean;
+            tags?: Array<string>;
+            intent?: string;
+            type?: string;
+            tracking?: {
+                scheduled: boolean;
+                engines: Array<'chatgpt' | 'claude' | 'gemini' | 'perplexity' | 'grok'>;
+                lastRun?: string;
+            };
+        };
+    };
+};
+
+export type GetV1PromptsByIdResponse = GetV1PromptsByIdResponses[keyof GetV1PromptsByIdResponses];
+
+export type PatchV1PromptsByIdData = {
+    body: {
+        text: string;
+        category?: string;
+        type?: 'organic' | 'branded' | 'competitor';
+        intent?: 'awareness' | 'consideration' | 'decision' | 'other';
+        tags?: Array<string>;
+        revision: number;
+    };
+    path: {
+        id: string;
+    };
+    query: {
+        brandId: string;
+    };
+    url: '/v1/prompts/{id}';
+};
+
+export type PatchV1PromptsByIdErrors = {
+    /**
+     * Default Response
+     */
+    400: {
+        success: false;
+        message: string;
+    };
+    /**
+     * Default Response
+     */
+    401: {
+        success: false;
+        message: string;
+    };
+    /**
+     * Default Response
+     */
+    402: {
+        success: false;
+        message: string;
+    };
+    /**
+     * Default Response
+     */
+    403: {
+        success: false;
+        message: string;
+    };
+    /**
+     * Default Response
+     */
+    404: {
+        success: false;
+        message: string;
+    };
+    /**
+     * Default Response
+     */
+    409: {
+        success: false;
+        message: string;
+    };
+    /**
+     * Default Response
+     */
+    503: {
+        success: false;
+        message: string;
+    };
+};
+
+export type PatchV1PromptsByIdError = PatchV1PromptsByIdErrors[keyof PatchV1PromptsByIdErrors];
+
+export type PatchV1PromptsByIdResponses = {
+    /**
+     * Default Response
+     */
+    200: {
+        success: true;
+        data: {
+            id: string;
+            revision: number;
+            createdAt: string;
+            updatedAt: string;
+            text: string;
+            category?: string;
+            historyOnly?: boolean;
+            tags?: Array<string>;
+            intent?: string;
+            type?: string;
+            tracking?: {
+                scheduled: boolean;
+                engines: Array<'chatgpt' | 'claude' | 'gemini' | 'perplexity' | 'grok'>;
+                lastRun?: string;
+            };
+        };
+    };
+};
+
+export type PatchV1PromptsByIdResponse = PatchV1PromptsByIdResponses[keyof PatchV1PromptsByIdResponses];
+
+export type GetV1PromptsHistoryData = {
+    body?: never;
+    path?: never;
+    query: {
+        page?: number;
+        limit?: number;
+        sort?: 'lastUsed' | 'answers';
+        order?: 'desc' | 'asc';
+        includeUnanswered?: boolean;
+        brandId: string;
+    };
+    url: '/v1/prompts/history';
+};
+
+export type GetV1PromptsHistoryErrors = {
+    /**
+     * Default Response
+     */
+    400: {
+        success: false;
+        message: string;
+    };
+    /**
+     * Default Response
+     */
+    401: {
+        success: false;
+        message: string;
+    };
+    /**
+     * Default Response
+     */
+    402: {
+        success: false;
+        message: string;
+    };
+    /**
+     * Default Response
+     */
+    403: {
+        success: false;
+        message: string;
+    };
+    /**
+     * Default Response
+     */
+    404: {
+        success: false;
+        message: string;
+    };
+    /**
+     * Default Response
+     */
+    409: {
+        success: false;
+        message: string;
+    };
+    /**
+     * Default Response
+     */
+    503: {
+        success: false;
+        message: string;
+    };
+};
+
+export type GetV1PromptsHistoryError = GetV1PromptsHistoryErrors[keyof GetV1PromptsHistoryErrors];
+
+export type GetV1PromptsHistoryResponses = {
+    /**
+     * Default Response
+     */
+    200: {
+        success: true;
+        data: {
+            page: number;
+            limit: number;
+            more: boolean;
+            items: Array<{
+                historyId: string | null;
+                fromApi: boolean;
+                reports?: Array<{
+                    id: string;
+                    name: string;
+                }>;
+                text: string | null;
+                lastUsed: string | null;
+                answers: number;
+                mentions: number;
+                engines: Array<'chatgpt' | 'claude' | 'gemini' | 'perplexity' | 'grok'>;
+                averagePosition: number | null;
+                citations: number;
+            }>;
+        };
+    };
+};
+
+export type GetV1PromptsHistoryResponse = GetV1PromptsHistoryResponses[keyof GetV1PromptsHistoryResponses];
+
+export type GetV1AnswersData = {
+    body?: never;
+    path?: never;
+    query: {
+        /**
+         * Comma-separated UUIDs (up to 100).
+         */
+        answerIds?: string;
+        /**
+         * Comma-separated UUIDs (up to 100).
+         */
+        promptIds?: string;
+        page?: number;
+        limit?: number;
+        historyId?: string;
+        runId?: string;
+        reportId?: string;
+        engine?: 'chatgpt' | 'claude' | 'gemini' | 'perplexity' | 'grok';
+        revision?: number;
+        category?: string;
+        from?: string;
+        until?: string;
+        promptId?: string;
+        brandId: string;
+    };
+    url: '/v1/answers';
+};
+
+export type GetV1AnswersErrors = {
+    /**
+     * Default Response
+     */
+    400: {
+        success: false;
+        message: string;
+    };
+    /**
+     * Default Response
+     */
+    401: {
+        success: false;
+        message: string;
+    };
+    /**
+     * Default Response
+     */
+    402: {
+        success: false;
+        message: string;
+    };
+    /**
+     * Default Response
+     */
+    403: {
+        success: false;
+        message: string;
+    };
+    /**
+     * Default Response
+     */
+    404: {
+        success: false;
+        message: string;
+    };
+    /**
+     * Default Response
+     */
+    409: {
+        success: false;
+        message: string;
+    };
+    /**
+     * Default Response
+     */
+    503: {
+        success: false;
+        message: string;
+    };
+};
+
+export type GetV1AnswersError = GetV1AnswersErrors[keyof GetV1AnswersErrors];
+
+export type GetV1AnswersResponses = {
+    /**
+     * Default Response
+     */
+    200: {
+        success: true;
+        data: {
+            items: Array<{
+                id: string;
+                promptId: string;
+                promptRevision: number;
+                category?: string | null;
+                prompt?: string;
+                report: string;
+                reportId?: string;
+                runId: string;
+                engine: 'chatgpt' | 'claude' | 'gemini' | 'perplexity' | 'grok';
+                webSearch?: boolean;
+                model: string;
+                date: string;
+                text: string;
+                citations: Array<{
+                    url: string;
+                    domain: string | null;
+                    title?: string | null;
+                    position: number;
+                }>;
+                fanOuts?: Array<{
+                    query: string;
+                }> | null;
+                analysis: {
+                    version: number;
+                    mentioned: boolean;
+                    position: number | null;
+                    mentions: Array<{
+                        name: string;
+                        position: number | null;
+                        isOwnBrand: boolean;
+                        sentiment: string | null;
+                    }>;
+                    candidates: Array<string>;
+                    domains: Array<string>;
+                };
+            }>;
+            page: number;
+            limit: number;
+            more: boolean;
+        };
+    };
+};
+
+export type GetV1AnswersResponse = GetV1AnswersResponses[keyof GetV1AnswersResponses];
+
+export type GetV1AnswersByIdData = {
+    body?: never;
+    path: {
+        id: string;
+    };
+    query: {
+        brandId: string;
+    };
+    url: '/v1/answers/{id}';
+};
+
+export type GetV1AnswersByIdErrors = {
+    /**
+     * Default Response
+     */
+    400: {
+        success: false;
+        message: string;
+    };
+    /**
+     * Default Response
+     */
+    401: {
+        success: false;
+        message: string;
+    };
+    /**
+     * Default Response
+     */
+    402: {
+        success: false;
+        message: string;
+    };
+    /**
+     * Default Response
+     */
+    403: {
+        success: false;
+        message: string;
+    };
+    /**
+     * Default Response
+     */
+    404: {
+        success: false;
+        message: string;
+    };
+    /**
+     * Default Response
+     */
+    409: {
+        success: false;
+        message: string;
+    };
+    /**
+     * Default Response
+     */
+    503: {
+        success: false;
+        message: string;
+    };
+};
+
+export type GetV1AnswersByIdError = GetV1AnswersByIdErrors[keyof GetV1AnswersByIdErrors];
+
+export type GetV1AnswersByIdResponses = {
+    /**
+     * Default Response
+     */
+    200: {
+        success: true;
+        data: {
+            id: string;
+            promptId: string;
+            promptRevision: number;
+            category?: string | null;
+            prompt?: string;
+            report: string;
+            reportId?: string;
+            runId: string;
+            engine: 'chatgpt' | 'claude' | 'gemini' | 'perplexity' | 'grok';
+            webSearch?: boolean;
+            model: string;
+            date: string;
+            text: string;
+            citations: Array<{
+                url: string;
+                domain: string | null;
+                title?: string | null;
+                position: number;
+            }>;
+            fanOuts?: Array<{
+                query: string;
+            }> | null;
+            analysis: {
+                version: number;
+                mentioned: boolean;
+                position: number | null;
+                mentions: Array<{
+                    name: string;
+                    position: number | null;
+                    isOwnBrand: boolean;
+                    sentiment: string | null;
+                }>;
+                candidates: Array<string>;
+                domains: Array<string>;
+            };
+        };
+    };
+};
+
+export type GetV1AnswersByIdResponse = GetV1AnswersByIdResponses[keyof GetV1AnswersByIdResponses];
+
+export type GetV1ReportsData = {
+    body?: never;
+    path?: never;
+    query: {
+        page?: number;
+        limit?: number;
+        brandId: string;
+    };
+    url: '/v1/reports';
+};
+
+export type GetV1ReportsErrors = {
+    /**
+     * Default Response
+     */
+    400: {
+        success: false;
+        message: string;
+    };
+    /**
+     * Default Response
+     */
+    401: {
+        success: false;
+        message: string;
+    };
+    /**
+     * Default Response
+     */
+    402: {
+        success: false;
+        message: string;
+    };
+    /**
+     * Default Response
+     */
+    403: {
+        success: false;
+        message: string;
+    };
+    /**
+     * Default Response
+     */
+    404: {
+        success: false;
+        message: string;
+    };
+    /**
+     * Default Response
+     */
+    409: {
+        success: false;
+        message: string;
+    };
+    /**
+     * Default Response
+     */
+    503: {
+        success: false;
+        message: string;
+    };
+};
+
+export type GetV1ReportsError = GetV1ReportsErrors[keyof GetV1ReportsErrors];
+
+export type GetV1ReportsResponses = {
+    /**
+     * Default Response
+     */
+    200: {
+        success: true;
+        data: {
+            brandName: string;
+            page: number;
+            limit: number;
+            more: boolean;
+            reports: Array<{
+                id: string;
+                revision: number;
+                createdAt: string;
+                updatedAt: string;
+                name: string;
+                promptIds: Array<string>;
+                engines: Array<'chatgpt' | 'claude' | 'gemini' | 'perplexity' | 'grok'>;
+                models?: {
+                    chatgpt?: string;
+                    claude?: string;
+                    gemini?: string;
+                    perplexity?: string;
+                    grok?: string;
+                };
+                webSearch: boolean;
+                webEngines?: Array<'chatgpt' | 'claude' | 'gemini' | 'perplexity' | 'grok'>;
+                country?: string;
+                language?: string;
+                schedule?: 'daily' | 'weekly' | null;
+                time?: string;
+                weekday?: number;
+                timeZone?: string;
+                nextRunAt?: string | null;
+                archivedAt?: string;
+                estimatedCredits: number;
+            }>;
+            runs: Array<{
+                id: string;
+                status: 'pending' | 'running' | 'settling' | 'complete' | 'partial' | 'failed' | 'blocked' | 'review' | 'analyzing';
+                date: string;
+                visibility?: number | null;
+                done: number;
+                total: number;
+                active: boolean;
+            }>;
+        };
+    };
+};
+
+export type GetV1ReportsResponse = GetV1ReportsResponses[keyof GetV1ReportsResponses];
+
+export type PostV1ReportsData = {
+    body: {
+        name?: string;
+        promptIds?: Array<string>;
+        promptTexts?: Array<string>;
+        models: {
+            chatgpt?: string;
+            claude?: string;
+            gemini?: string;
+            perplexity?: string;
+            grok?: string;
+        };
+        webEngines: Array<'chatgpt' | 'claude' | 'gemini' | 'perplexity' | 'grok'>;
+        country?: string;
+        language?: string;
+        schedule: 'daily' | 'weekly' | null;
+        time: string;
+        weekday: number;
+        timeZone?: string;
+    };
+    path?: never;
+    query: {
+        brandId: string;
+    };
+    url: '/v1/reports';
+};
+
+export type PostV1ReportsErrors = {
+    /**
+     * Default Response
+     */
+    400: {
+        success: false;
+        message: string;
+    };
+    /**
+     * Default Response
+     */
+    401: {
+        success: false;
+        message: string;
+    };
+    /**
+     * Default Response
+     */
+    402: {
+        success: false;
+        message: string;
+    };
+    /**
+     * Default Response
+     */
+    403: {
+        success: false;
+        message: string;
+    };
+    /**
+     * Default Response
+     */
+    404: {
+        success: false;
+        message: string;
+    };
+    /**
+     * Default Response
+     */
+    409: {
+        success: false;
+        message: string;
+    };
+    /**
+     * Default Response
+     */
+    503: {
+        success: false;
+        message: string;
+    };
+};
+
+export type PostV1ReportsError = PostV1ReportsErrors[keyof PostV1ReportsErrors];
+
+export type PostV1ReportsResponses = {
+    /**
+     * Default Response
+     */
+    200: {
+        success: true;
+        data: {
+            id: string;
+            revision: number;
+            createdAt: string;
+            updatedAt: string;
+            name: string;
+            promptIds: Array<string>;
+            engines: Array<'chatgpt' | 'claude' | 'gemini' | 'perplexity' | 'grok'>;
+            models?: {
+                chatgpt?: string;
+                claude?: string;
+                gemini?: string;
+                perplexity?: string;
+                grok?: string;
+            };
+            webSearch: boolean;
+            webEngines?: Array<'chatgpt' | 'claude' | 'gemini' | 'perplexity' | 'grok'>;
+            country?: string;
+            language?: string;
+            schedule?: 'daily' | 'weekly' | null;
+            time?: string;
+            weekday?: number;
+            timeZone?: string;
+            nextRunAt?: string | null;
+            archivedAt?: string;
+            estimatedCredits: number;
+        };
+    };
+};
+
+export type PostV1ReportsResponse = PostV1ReportsResponses[keyof PostV1ReportsResponses];
+
+export type GetV1ReportsOverviewData = {
+    body?: never;
+    path?: never;
+    query: {
+        reportId?: string;
+        brandId: string;
+    };
+    url: '/v1/reports/overview';
+};
+
+export type GetV1ReportsOverviewErrors = {
+    /**
+     * Default Response
+     */
+    400: {
+        success: false;
+        message: string;
+    };
+    /**
+     * Default Response
+     */
+    401: {
+        success: false;
+        message: string;
+    };
+    /**
+     * Default Response
+     */
+    402: {
+        success: false;
+        message: string;
+    };
+    /**
+     * Default Response
+     */
+    403: {
+        success: false;
+        message: string;
+    };
+    /**
+     * Default Response
+     */
+    404: {
+        success: false;
+        message: string;
+    };
+    /**
+     * Default Response
+     */
+    409: {
+        success: false;
+        message: string;
+    };
+    /**
+     * Default Response
+     */
+    503: {
+        success: false;
+        message: string;
+    };
+};
+
+export type GetV1ReportsOverviewError = GetV1ReportsOverviewErrors[keyof GetV1ReportsOverviewErrors];
+
+export type GetV1ReportsOverviewResponses = {
+    /**
+     * Default Response
+     */
+    200: {
+        success: true;
+        data: {
+            reports: Array<{
+                id: string;
+                name: string;
+                nextRunAt?: string;
+                timeZone?: string;
+            }>;
+            selected: {
+                reportId: string;
+                newerRun?: {
+                    id: string;
+                    status: 'pending' | 'running' | 'settling' | 'complete' | 'partial' | 'failed' | 'blocked' | 'review' | 'analyzing';
+                };
+                trackedCompetitors: Array<string>;
+                history: Array<{
+                    id: string;
+                    date: string;
+                    partial: boolean;
+                    overall: {
+                        answers: number;
+                        mentions: number;
+                        coveragePct: number | null;
+                        averagePosition: number | null;
+                        ranked: number;
+                        sharePct: number | null;
+                    };
+                    engines: Array<{
+                        answers: number;
+                        mentions: number;
+                        coveragePct: number | null;
+                        averagePosition: number | null;
+                        ranked: number;
+                        sharePct: number | null;
+                        engine: 'chatgpt' | 'claude' | 'gemini' | 'perplexity' | 'grok';
+                        model: string;
+                    }>;
+                }>;
+                positions: Array<{
+                    engine?: 'chatgpt' | 'claude' | 'gemini' | 'perplexity' | 'grok';
+                    brands: Array<{
+                        name: string;
+                        own: boolean;
+                        answerIds: Array<string>;
+                        missedIds: Array<string>;
+                        averagePosition: number | null;
+                    }>;
+                }>;
+                prompts: Array<{
+                    text: string;
+                    answerIds: Array<string>;
+                }>;
+                citations: {
+                    answerIds: Array<string>;
+                    total: number;
+                };
+                alerts: Array<{
+                    type: 'partial' | 'coverage_down' | 'coverage_up' | 'rank_down' | 'rank_up' | 'missed' | 'low_coverage' | 'competitor_top_three' | 'competitor_gap' | 'candidate' | 'citations_lost' | 'source_new';
+                    engine?: 'chatgpt' | 'claude' | 'gemini' | 'perplexity' | 'grok';
+                    subject?: string;
+                    prompt?: string;
+                    before?: number;
+                    after?: number;
+                    compared?: number;
+                    promptCount?: number;
+                    weakModels?: Array<{
+                        engine: 'chatgpt' | 'claude' | 'gemini' | 'perplexity' | 'grok';
+                        mentions: number;
+                        answers: number;
+                    }>;
+                    answerIds: Array<string>;
+                }>;
+            } | null;
+        };
+    };
+};
+
+export type GetV1ReportsOverviewResponse = GetV1ReportsOverviewResponses[keyof GetV1ReportsOverviewResponses];
+
+export type DeleteV1ReportsByIdData = {
+    body?: never;
+    path: {
+        id: string;
+    };
+    query: {
+        revision: number;
+        brandId: string;
+    };
+    url: '/v1/reports/{id}';
+};
+
+export type DeleteV1ReportsByIdErrors = {
+    /**
+     * Default Response
+     */
+    400: {
+        success: false;
+        message: string;
+    };
+    /**
+     * Default Response
+     */
+    401: {
+        success: false;
+        message: string;
+    };
+    /**
+     * Default Response
+     */
+    402: {
+        success: false;
+        message: string;
+    };
+    /**
+     * Default Response
+     */
+    403: {
+        success: false;
+        message: string;
+    };
+    /**
+     * Default Response
+     */
+    404: {
+        success: false;
+        message: string;
+    };
+    /**
+     * Default Response
+     */
+    409: {
+        success: false;
+        message: string;
+    };
+    /**
+     * Default Response
+     */
+    503: {
+        success: false;
+        message: string;
+    };
+};
+
+export type DeleteV1ReportsByIdError = DeleteV1ReportsByIdErrors[keyof DeleteV1ReportsByIdErrors];
+
+export type DeleteV1ReportsByIdResponses = {
+    /**
+     * Default Response
+     */
+    200: {
+        success: true;
+        data: {
+            deleted: boolean;
+        };
+    };
+};
+
+export type DeleteV1ReportsByIdResponse = DeleteV1ReportsByIdResponses[keyof DeleteV1ReportsByIdResponses];
+
+export type GetV1ReportsByIdData = {
+    body?: never;
+    path: {
+        id: string;
+    };
+    query: {
+        brandId: string;
+    };
+    url: '/v1/reports/{id}';
+};
+
+export type GetV1ReportsByIdErrors = {
+    /**
+     * Default Response
+     */
+    400: {
+        success: false;
+        message: string;
+    };
+    /**
+     * Default Response
+     */
+    401: {
+        success: false;
+        message: string;
+    };
+    /**
+     * Default Response
+     */
+    402: {
+        success: false;
+        message: string;
+    };
+    /**
+     * Default Response
+     */
+    403: {
+        success: false;
+        message: string;
+    };
+    /**
+     * Default Response
+     */
+    404: {
+        success: false;
+        message: string;
+    };
+    /**
+     * Default Response
+     */
+    409: {
+        success: false;
+        message: string;
+    };
+    /**
+     * Default Response
+     */
+    503: {
+        success: false;
+        message: string;
+    };
+};
+
+export type GetV1ReportsByIdError = GetV1ReportsByIdErrors[keyof GetV1ReportsByIdErrors];
+
+export type GetV1ReportsByIdResponses = {
+    /**
+     * Default Response
+     */
+    200: {
+        success: true;
+        data: {
+            report: {
+                id: string;
+                revision: number;
+                createdAt: string;
+                updatedAt: string;
+                name: string;
+                promptIds: Array<string>;
+                engines: Array<'chatgpt' | 'claude' | 'gemini' | 'perplexity' | 'grok'>;
+                models?: {
+                    chatgpt?: string;
+                    claude?: string;
+                    gemini?: string;
+                    perplexity?: string;
+                    grok?: string;
+                };
+                webSearch: boolean;
+                webEngines?: Array<'chatgpt' | 'claude' | 'gemini' | 'perplexity' | 'grok'>;
+                country?: string;
+                language?: string;
+                schedule?: 'daily' | 'weekly' | null;
+                time?: string;
+                weekday?: number;
+                timeZone?: string;
+                nextRunAt?: string | null;
+                archivedAt?: string;
+                estimatedCredits: number;
+            };
+            prompts: Array<{
+                id: string;
+                revision: number;
+                createdAt: string;
+                updatedAt: string;
+                text: string;
+                category?: string;
+                historyOnly?: boolean;
+                tags?: Array<string>;
+                intent?: string;
+                type?: string;
+                tracking?: {
+                    scheduled: boolean;
+                    engines: Array<'chatgpt' | 'claude' | 'gemini' | 'perplexity' | 'grok'>;
+                    lastRun?: string;
+                };
+            }>;
+        };
+    };
+};
+
+export type GetV1ReportsByIdResponse = GetV1ReportsByIdResponses[keyof GetV1ReportsByIdResponses];
+
+export type PatchV1ReportsByIdData = {
+    body: {
+        name: string;
+        promptIds?: Array<string>;
+        promptTexts?: Array<string>;
+        models: {
+            chatgpt?: string;
+            claude?: string;
+            gemini?: string;
+            perplexity?: string;
+            grok?: string;
+        };
+        webEngines: Array<'chatgpt' | 'claude' | 'gemini' | 'perplexity' | 'grok'>;
+        country?: string;
+        language?: string;
+        schedule: 'daily' | 'weekly' | null;
+        time: string;
+        weekday: number;
+        timeZone?: string;
+        revision: number;
+    };
+    path: {
+        id: string;
+    };
+    query: {
+        brandId: string;
+    };
+    url: '/v1/reports/{id}';
+};
+
+export type PatchV1ReportsByIdErrors = {
+    /**
+     * Default Response
+     */
+    400: {
+        success: false;
+        message: string;
+    };
+    /**
+     * Default Response
+     */
+    401: {
+        success: false;
+        message: string;
+    };
+    /**
+     * Default Response
+     */
+    402: {
+        success: false;
+        message: string;
+    };
+    /**
+     * Default Response
+     */
+    403: {
+        success: false;
+        message: string;
+    };
+    /**
+     * Default Response
+     */
+    404: {
+        success: false;
+        message: string;
+    };
+    /**
+     * Default Response
+     */
+    409: {
+        success: false;
+        message: string;
+    };
+    /**
+     * Default Response
+     */
+    503: {
+        success: false;
+        message: string;
+    };
+};
+
+export type PatchV1ReportsByIdError = PatchV1ReportsByIdErrors[keyof PatchV1ReportsByIdErrors];
+
+export type PatchV1ReportsByIdResponses = {
+    /**
+     * Default Response
+     */
+    200: {
+        success: true;
+        data: {
+            id: string;
+            revision: number;
+            createdAt: string;
+            updatedAt: string;
+            name: string;
+            promptIds: Array<string>;
+            engines: Array<'chatgpt' | 'claude' | 'gemini' | 'perplexity' | 'grok'>;
+            models?: {
+                chatgpt?: string;
+                claude?: string;
+                gemini?: string;
+                perplexity?: string;
+                grok?: string;
+            };
+            webSearch: boolean;
+            webEngines?: Array<'chatgpt' | 'claude' | 'gemini' | 'perplexity' | 'grok'>;
+            country?: string;
+            language?: string;
+            schedule?: 'daily' | 'weekly' | null;
+            time?: string;
+            weekday?: number;
+            timeZone?: string;
+            nextRunAt?: string | null;
+            archivedAt?: string;
+            estimatedCredits: number;
+        };
+    };
+};
+
+export type PatchV1ReportsByIdResponse = PatchV1ReportsByIdResponses[keyof PatchV1ReportsByIdResponses];
+
+export type PostV1ReportsByIdPromptsData = {
+    body: {
+        revision: number;
+        text: string;
+    };
+    path: {
+        id: string;
+    };
+    query: {
+        brandId: string;
+    };
+    url: '/v1/reports/{id}/prompts';
+};
+
+export type PostV1ReportsByIdPromptsErrors = {
+    /**
+     * Default Response
+     */
+    400: {
+        success: false;
+        message: string;
+    };
+    /**
+     * Default Response
+     */
+    401: {
+        success: false;
+        message: string;
+    };
+    /**
+     * Default Response
+     */
+    402: {
+        success: false;
+        message: string;
+    };
+    /**
+     * Default Response
+     */
+    403: {
+        success: false;
+        message: string;
+    };
+    /**
+     * Default Response
+     */
+    404: {
+        success: false;
+        message: string;
+    };
+    /**
+     * Default Response
+     */
+    409: {
+        success: false;
+        message: string;
+    };
+    /**
+     * Default Response
+     */
+    503: {
+        success: false;
+        message: string;
+    };
+};
+
+export type PostV1ReportsByIdPromptsError = PostV1ReportsByIdPromptsErrors[keyof PostV1ReportsByIdPromptsErrors];
+
+export type PostV1ReportsByIdPromptsResponses = {
+    /**
+     * Default Response
+     */
+    200: {
+        success: true;
+        data: {
+            id: string;
+            revision: number;
+            createdAt: string;
+            updatedAt: string;
+            name: string;
+            promptIds: Array<string>;
+            engines: Array<'chatgpt' | 'claude' | 'gemini' | 'perplexity' | 'grok'>;
+            models?: {
+                chatgpt?: string;
+                claude?: string;
+                gemini?: string;
+                perplexity?: string;
+                grok?: string;
+            };
+            webSearch: boolean;
+            webEngines?: Array<'chatgpt' | 'claude' | 'gemini' | 'perplexity' | 'grok'>;
+            country?: string;
+            language?: string;
+            schedule?: 'daily' | 'weekly' | null;
+            time?: string;
+            weekday?: number;
+            timeZone?: string;
+            nextRunAt?: string | null;
+            archivedAt?: string;
+            estimatedCredits: number;
+        };
+    };
+};
+
+export type PostV1ReportsByIdPromptsResponse = PostV1ReportsByIdPromptsResponses[keyof PostV1ReportsByIdPromptsResponses];
+
+export type PostV1ReportsByIdRunData = {
+    body: {
+        requestKey: string;
+        revision: number;
+    };
+    path: {
+        id: string;
+    };
+    query: {
+        brandId: string;
+    };
+    url: '/v1/reports/{id}/run';
+};
+
+export type PostV1ReportsByIdRunErrors = {
+    /**
+     * Default Response
+     */
+    400: {
+        success: false;
+        message: string;
+    };
+    /**
+     * Default Response
+     */
+    401: {
+        success: false;
+        message: string;
+    };
+    /**
+     * Default Response
+     */
+    402: {
+        success: false;
+        message: string;
+    };
+    /**
+     * Default Response
+     */
+    403: {
+        success: false;
+        message: string;
+    };
+    /**
+     * Default Response
+     */
+    404: {
+        success: false;
+        message: string;
+    };
+    /**
+     * Default Response
+     */
+    409: {
+        success: false;
+        message: string;
+    };
+    /**
+     * Default Response
+     */
+    503: {
+        success: false;
+        message: string;
+    };
+};
+
+export type PostV1ReportsByIdRunError = PostV1ReportsByIdRunErrors[keyof PostV1ReportsByIdRunErrors];
+
+export type PostV1ReportsByIdRunResponses = {
+    /**
+     * Default Response
+     */
+    200: {
+        success: true;
+        data: {
+            runId: string;
+        };
+    };
+};
+
+export type PostV1ReportsByIdRunResponse = PostV1ReportsByIdRunResponses[keyof PostV1ReportsByIdRunResponses];
+
+export type GetV1ReportsByIdRunsData = {
+    body?: never;
+    path: {
+        id: string;
+    };
+    query: {
+        page?: number;
+        limit?: number;
+        brandId: string;
+    };
+    url: '/v1/reports/{id}/runs';
+};
+
+export type GetV1ReportsByIdRunsErrors = {
+    /**
+     * Default Response
+     */
+    400: {
+        success: false;
+        message: string;
+    };
+    /**
+     * Default Response
+     */
+    401: {
+        success: false;
+        message: string;
+    };
+    /**
+     * Default Response
+     */
+    402: {
+        success: false;
+        message: string;
+    };
+    /**
+     * Default Response
+     */
+    403: {
+        success: false;
+        message: string;
+    };
+    /**
+     * Default Response
+     */
+    404: {
+        success: false;
+        message: string;
+    };
+    /**
+     * Default Response
+     */
+    409: {
+        success: false;
+        message: string;
+    };
+    /**
+     * Default Response
+     */
+    503: {
+        success: false;
+        message: string;
+    };
+};
+
+export type GetV1ReportsByIdRunsError = GetV1ReportsByIdRunsErrors[keyof GetV1ReportsByIdRunsErrors];
+
+export type GetV1ReportsByIdRunsResponses = {
+    /**
+     * Default Response
+     */
+    200: {
+        success: true;
+        data: {
+            runs: Array<{
+                id: string;
+                status: 'pending' | 'running' | 'settling' | 'complete' | 'partial' | 'failed' | 'blocked' | 'review' | 'analyzing';
+                createdAt: string;
+                estimatedCredits: number;
+                creditsCharged?: number;
+            }>;
+            active: boolean;
+            page: number;
+            limit: number;
+            more: boolean;
+        };
+    };
+};
+
+export type GetV1ReportsByIdRunsResponse = GetV1ReportsByIdRunsResponses[keyof GetV1ReportsByIdRunsResponses];
+
+export type GetV1ReportsByIdRunsByRunIdData = {
+    body?: never;
+    path: {
+        id: string;
+        runId: string;
+    };
+    query: {
+        brandId: string;
+    };
+    url: '/v1/reports/{id}/runs/{runId}';
+};
+
+export type GetV1ReportsByIdRunsByRunIdErrors = {
+    /**
+     * Default Response
+     */
+    400: {
+        success: false;
+        message: string;
+    };
+    /**
+     * Default Response
+     */
+    401: {
+        success: false;
+        message: string;
+    };
+    /**
+     * Default Response
+     */
+    402: {
+        success: false;
+        message: string;
+    };
+    /**
+     * Default Response
+     */
+    403: {
+        success: false;
+        message: string;
+    };
+    /**
+     * Default Response
+     */
+    404: {
+        success: false;
+        message: string;
+    };
+    /**
+     * Default Response
+     */
+    409: {
+        success: false;
+        message: string;
+    };
+    /**
+     * Default Response
+     */
+    503: {
+        success: false;
+        message: string;
+    };
+};
+
+export type GetV1ReportsByIdRunsByRunIdError = GetV1ReportsByIdRunsByRunIdErrors[keyof GetV1ReportsByIdRunsByRunIdErrors];
+
+export type GetV1ReportsByIdRunsByRunIdResponses = {
+    /**
+     * Default Response
+     */
+    200: {
+        success: true;
+        data: {
+            id: string;
+            status: 'pending' | 'running' | 'settling' | 'complete' | 'partial' | 'failed' | 'blocked' | 'review' | 'analyzing';
+            createdAt: string;
+            estimatedCredits: number;
+            creditsCharged?: number;
+            brandName: string;
+            reportId: string;
+            trigger: 'manual' | 'scheduled';
+            startedAt?: string;
+            completedAt?: string;
+            reason?: string;
+            settlement?: {
+                at: string;
+                amount: number;
+            };
+            checks: Array<{
+                id: string;
+                promptId: string;
+                engine: 'chatgpt' | 'claude' | 'gemini' | 'perplexity' | 'grok';
+                model: string;
+                webSearch?: boolean;
+                status: string;
+            }>;
+            report: {
+                id: string;
+                revision: number;
+                createdAt: string;
+                updatedAt: string;
+                name: string;
+                promptIds: Array<string>;
+                engines: Array<'chatgpt' | 'claude' | 'gemini' | 'perplexity' | 'grok'>;
+                models?: {
+                    chatgpt?: string;
+                    claude?: string;
+                    gemini?: string;
+                    perplexity?: string;
+                    grok?: string;
+                };
+                webSearch: boolean;
+                webEngines?: Array<'chatgpt' | 'claude' | 'gemini' | 'perplexity' | 'grok'>;
+                country?: string;
+                language?: string;
+                schedule?: 'daily' | 'weekly' | null;
+                time?: string;
+                weekday?: number;
+                timeZone?: string;
+                nextRunAt?: string | null;
+                archivedAt?: string;
+                estimatedCredits: number;
+            };
+            prompts: Array<{
+                id: string;
+                revision: number;
+                createdAt: string;
+                updatedAt: string;
+                text: string;
+                category?: string;
+                historyOnly?: boolean;
+                tags?: Array<string>;
+                intent?: string;
+                type?: string;
+                tracking?: {
+                    scheduled: boolean;
+                    engines: Array<'chatgpt' | 'claude' | 'gemini' | 'perplexity' | 'grok'>;
+                    lastRun?: string;
+                };
+            }>;
+            totals: Array<{
+                id: string;
+                answers: number;
+                mentions: number;
+                averagePosition: number | null;
+                citations: number;
+                engines: Array<'chatgpt' | 'claude' | 'gemini' | 'perplexity' | 'grok'>;
+                mentionedEngines: Array<'chatgpt' | 'claude' | 'gemini' | 'perplexity' | 'grok'>;
+                missedCompetitors: Array<string>;
+            }>;
+            domains: {
+                [key: string]: string | null;
+            };
+            summary?: {
+                answers: number;
+                mentions: number;
+                visibilityPct: number | null;
+                averagePosition: number | null;
+                competitors: Array<{
+                    name: string;
+                    answers: number;
+                    together: number;
+                    withoutBrand: number;
+                    sharePct: number;
+                }>;
+                domains: Array<{
+                    domain: string;
+                    answers: number;
+                }>;
+            };
+        };
+    };
+};
+
+export type GetV1ReportsByIdRunsByRunIdResponse = GetV1ReportsByIdRunsByRunIdResponses[keyof GetV1ReportsByIdRunsByRunIdResponses];
+
+export type PostV1ReportsByIdRunsByRunIdRetrySettlementData = {
+    body?: never;
+    path: {
+        id: string;
+        runId: string;
+    };
+    query: {
+        brandId: string;
+    };
+    url: '/v1/reports/{id}/runs/{runId}/retry-settlement';
+};
+
+export type PostV1ReportsByIdRunsByRunIdRetrySettlementErrors = {
+    /**
+     * Default Response
+     */
+    400: {
+        success: false;
+        message: string;
+    };
+    /**
+     * Default Response
+     */
+    401: {
+        success: false;
+        message: string;
+    };
+    /**
+     * Default Response
+     */
+    402: {
+        success: false;
+        message: string;
+    };
+    /**
+     * Default Response
+     */
+    403: {
+        success: false;
+        message: string;
+    };
+    /**
+     * Default Response
+     */
+    404: {
+        success: false;
+        message: string;
+    };
+    /**
+     * Default Response
+     */
+    409: {
+        success: false;
+        message: string;
+    };
+    /**
+     * Default Response
+     */
+    503: {
+        success: false;
+        message: string;
+    };
+};
+
+export type PostV1ReportsByIdRunsByRunIdRetrySettlementError = PostV1ReportsByIdRunsByRunIdRetrySettlementErrors[keyof PostV1ReportsByIdRunsByRunIdRetrySettlementErrors];
+
+export type PostV1ReportsByIdRunsByRunIdRetrySettlementResponses = {
+    /**
+     * Default Response
+     */
+    200: {
+        success: true;
+        data: {
+            runId: string;
+        };
+    };
+};
+
+export type PostV1ReportsByIdRunsByRunIdRetrySettlementResponse = PostV1ReportsByIdRunsByRunIdRetrySettlementResponses[keyof PostV1ReportsByIdRunsByRunIdRetrySettlementResponses];
 
 export type GetV1UsageData = {
     body?: never;
@@ -172,6 +2904,8 @@ export type GetV1BrandsResponses = {
         success: true;
         data: {
             brands: Array<{
+                slug?: string;
+                quickSetupDismissed: boolean;
                 id: string;
                 name: string;
                 domain: string | null;
@@ -241,6 +2975,8 @@ export type PostV1BrandsResponses = {
     200: {
         success: true;
         data: {
+            slug?: string;
+            quickSetupDismissed: boolean;
             id: string;
             name: string;
             domain: string | null;
@@ -351,6 +3087,8 @@ export type GetV1BrandsByIdResponses = {
     200: {
         success: true;
         data: {
+            slug?: string;
+            quickSetupDismissed: boolean;
             id: string;
             name: string;
             domain: string | null;
@@ -380,6 +3118,7 @@ export type PatchV1BrandsByIdData = {
         prompts?: Array<string>;
         competitors?: Array<string>;
         keywords?: Array<string>;
+        quickSetupDismissed?: boolean;
     };
     path: {
         id: string;
@@ -428,6 +3167,8 @@ export type PatchV1BrandsByIdResponses = {
     200: {
         success: true;
         data: {
+            slug?: string;
+            quickSetupDismissed: boolean;
             id: string;
             name: string;
             domain: string | null;
@@ -773,34 +3514,20 @@ export type PutV1BrandsByIdKeywordsResponses = {
 
 export type PutV1BrandsByIdKeywordsResponse = PutV1BrandsByIdKeywordsResponses[keyof PutV1BrandsByIdKeywordsResponses];
 
-export type GetV1BrandsByIdTimelineData = {
+export type GetV1BrandDiscoveriesLatestData = {
     body?: never;
-    path: {
-        id: string;
+    path?: never;
+    query: {
+        brandId: string;
+        /**
+         * Only consider completed discoveries.
+         */
+        completedOnly?: boolean;
     };
-    query?: {
-        engine?: 'chatgpt' | 'claude' | 'gemini' | 'perplexity' | 'grok';
-        from?: string;
-        to?: string;
-    };
-    url: '/v1/brands/{id}/timeline';
+    url: '/v1/brand-discoveries/latest';
 };
 
-export type GetV1BrandsByIdTimelineErrors = {
-    /**
-     * Default Response
-     */
-    401: {
-        success: false;
-        message: string;
-    };
-    /**
-     * Default Response
-     */
-    403: {
-        success: false;
-        message: string;
-    };
+export type GetV1BrandDiscoveriesLatestErrors = {
     /**
      * Default Response
      */
@@ -810,116 +3537,1128 @@ export type GetV1BrandsByIdTimelineErrors = {
     };
 };
 
-export type GetV1BrandsByIdTimelineError = GetV1BrandsByIdTimelineErrors[keyof GetV1BrandsByIdTimelineErrors];
+export type GetV1BrandDiscoveriesLatestError = GetV1BrandDiscoveriesLatestErrors[keyof GetV1BrandDiscoveriesLatestErrors];
 
-export type GetV1BrandsByIdTimelineResponses = {
+export type GetV1BrandDiscoveriesLatestResponses = {
     /**
      * Default Response
      */
     200: {
         success: true;
         data: {
+            id: string;
             brandId: string;
-            points: Array<{
-                date: string;
-                engine: string;
-                checks: number;
-                mentioned: number;
-                mention_rate: number;
-                avg_position: number | null;
-                share_of_voice?: number | null;
-                sentiment?: {
-                    positive?: number;
-                    neutral?: number;
-                    negative?: number;
-                };
-            }>;
-        };
-    };
-};
-
-export type GetV1BrandsByIdTimelineResponse = GetV1BrandsByIdTimelineResponses[keyof GetV1BrandsByIdTimelineResponses];
-
-export type GetV1BrandsByIdOverviewData = {
-    body?: never;
-    path: {
-        id: string;
-    };
-    query?: {
-        engine?: 'chatgpt' | 'claude' | 'gemini' | 'perplexity' | 'grok';
-        from?: string;
-        to?: string;
-    };
-    url: '/v1/brands/{id}/overview';
-};
-
-export type GetV1BrandsByIdOverviewErrors = {
-    /**
-     * Default Response
-     */
-    401: {
-        success: false;
-        message: string;
-    };
-    /**
-     * Default Response
-     */
-    403: {
-        success: false;
-        message: string;
-    };
-    /**
-     * Default Response
-     */
-    404: {
-        success: false;
-        message: string;
-    };
-};
-
-export type GetV1BrandsByIdOverviewError = GetV1BrandsByIdOverviewErrors[keyof GetV1BrandsByIdOverviewErrors];
-
-export type GetV1BrandsByIdOverviewResponses = {
-    /**
-     * Default Response
-     */
-    200: {
-        success: true;
-        data: {
-            brandId: string;
-            checks: number;
-            mentioned: number;
-            coverage_pct: number;
-            avg_position: number | null;
-            share_of_voice: number | null;
-            sentiment: {
-                positive?: number;
-                neutral?: number;
-                negative?: number;
-                overall?: string | null;
+            status: 'pending' | 'running' | 'completed' | 'failed';
+            done: boolean;
+            maxPrompts: number;
+            maxCompetitors: number;
+            profile: unknown | {
+                category: string;
+                summary: string;
+                audiences: Array<string>;
+                capabilities: Array<string>;
+                problems: Array<string>;
+                provenance: 'website' | 'brand_profile';
             };
-            by_engine: Array<{
-                engine?: string;
-                checks?: number;
-                mentioned?: number;
-                mention_rate?: number;
-                avg_position?: number | null;
+            prompts: Array<{
+                text: string;
+                topic: string;
+                intent: 'category' | 'recommendation' | 'comparison' | 'alternatives' | 'problem' | 'pricing' | 'trust';
+                provenance: 'seo_data' | 'generated';
+                confidence: number | null;
+                reason_codes: Array<string>;
             }>;
-            top_competitors: Array<{
-                name?: string;
-                count?: number;
+            competitors: Array<{
+                name: string;
+                domain: string | null;
+                type: 'direct' | 'indirect' | 'publisher' | 'platform' | 'other';
+                provenance: 'seo_data' | 'generated';
+                confidence: number;
+                intersections: number | null;
+                reason_codes: Array<string>;
             }>;
-            first_checked_at?: string | null;
-            last_checked_at?: string | null;
+            warnings: Array<string>;
+            error: string | null;
+            creditsCharged: number;
+            createdAt: string;
+            startedAt: string | null;
+            completedAt: string | null;
+        } | null;
+    };
+};
+
+export type GetV1BrandDiscoveriesLatestResponse = GetV1BrandDiscoveriesLatestResponses[keyof GetV1BrandDiscoveriesLatestResponses];
+
+export type PostV1BrandDiscoveriesData = {
+    body: {
+        brand_id: string;
+        max_prompts?: number;
+        max_competitors?: number;
+    };
+    path?: never;
+    query?: never;
+    url: '/v1/brand-discoveries/';
+};
+
+export type PostV1BrandDiscoveriesErrors = {
+    /**
+     * Default Response
+     */
+    400: {
+        success: false;
+        message: string;
+    };
+    /**
+     * Default Response
+     */
+    401: {
+        success: false;
+        message: string;
+    };
+    /**
+     * Default Response
+     */
+    402: {
+        success: false;
+        message: string;
+    };
+    /**
+     * Default Response
+     */
+    403: {
+        success: false;
+        message: string;
+    };
+    /**
+     * Default Response
+     */
+    404: {
+        success: false;
+        message: string;
+    };
+    /**
+     * Default Response
+     */
+    503: {
+        success: false;
+        message: string;
+        queued?: false;
+    };
+};
+
+export type PostV1BrandDiscoveriesError = PostV1BrandDiscoveriesErrors[keyof PostV1BrandDiscoveriesErrors];
+
+export type PostV1BrandDiscoveriesResponses = {
+    /**
+     * Default Response
+     */
+    202: {
+        success: true;
+        credits: {
+            charged: number;
+            remaining: number;
+        };
+        cost: number;
+        reused: boolean;
+        data: {
+            id: string;
+            brandId: string;
+            status: 'pending' | 'running' | 'completed' | 'failed';
+            done: boolean;
+            maxPrompts: number;
+            maxCompetitors: number;
+            profile: unknown | {
+                category: string;
+                summary: string;
+                audiences: Array<string>;
+                capabilities: Array<string>;
+                problems: Array<string>;
+                provenance: 'website' | 'brand_profile';
+            };
+            prompts: Array<{
+                text: string;
+                topic: string;
+                intent: 'category' | 'recommendation' | 'comparison' | 'alternatives' | 'problem' | 'pricing' | 'trust';
+                provenance: 'seo_data' | 'generated';
+                confidence: number | null;
+                reason_codes: Array<string>;
+            }>;
+            competitors: Array<{
+                name: string;
+                domain: string | null;
+                type: 'direct' | 'indirect' | 'publisher' | 'platform' | 'other';
+                provenance: 'seo_data' | 'generated';
+                confidence: number;
+                intersections: number | null;
+                reason_codes: Array<string>;
+            }>;
+            warnings: Array<string>;
+            error: string | null;
+            creditsCharged: number;
+            createdAt: string;
+            startedAt: string | null;
+            completedAt: string | null;
         };
     };
 };
 
-export type GetV1BrandsByIdOverviewResponse = GetV1BrandsByIdOverviewResponses[keyof GetV1BrandsByIdOverviewResponses];
+export type PostV1BrandDiscoveriesResponse = PostV1BrandDiscoveriesResponses[keyof PostV1BrandDiscoveriesResponses];
+
+export type GetV1BrandDiscoveriesByIdData = {
+    body?: never;
+    path: {
+        id: string;
+    };
+    query?: never;
+    url: '/v1/brand-discoveries/{id}';
+};
+
+export type GetV1BrandDiscoveriesByIdErrors = {
+    /**
+     * Default Response
+     */
+    401: {
+        success: false;
+        message: string;
+    };
+    /**
+     * Default Response
+     */
+    403: {
+        success: false;
+        message: string;
+    };
+    /**
+     * Default Response
+     */
+    404: {
+        success: false;
+        message: string;
+    };
+};
+
+export type GetV1BrandDiscoveriesByIdError = GetV1BrandDiscoveriesByIdErrors[keyof GetV1BrandDiscoveriesByIdErrors];
+
+export type GetV1BrandDiscoveriesByIdResponses = {
+    /**
+     * Default Response
+     */
+    200: {
+        success: true;
+        data: {
+            id: string;
+            brandId: string;
+            status: 'pending' | 'running' | 'completed' | 'failed';
+            done: boolean;
+            maxPrompts: number;
+            maxCompetitors: number;
+            profile: unknown | {
+                category: string;
+                summary: string;
+                audiences: Array<string>;
+                capabilities: Array<string>;
+                problems: Array<string>;
+                provenance: 'website' | 'brand_profile';
+            };
+            prompts: Array<{
+                text: string;
+                topic: string;
+                intent: 'category' | 'recommendation' | 'comparison' | 'alternatives' | 'problem' | 'pricing' | 'trust';
+                provenance: 'seo_data' | 'generated';
+                confidence: number | null;
+                reason_codes: Array<string>;
+            }>;
+            competitors: Array<{
+                name: string;
+                domain: string | null;
+                type: 'direct' | 'indirect' | 'publisher' | 'platform' | 'other';
+                provenance: 'seo_data' | 'generated';
+                confidence: number;
+                intersections: number | null;
+                reason_codes: Array<string>;
+            }>;
+            warnings: Array<string>;
+            error: string | null;
+            creditsCharged: number;
+            createdAt: string;
+            startedAt: string | null;
+            completedAt: string | null;
+        };
+    };
+};
+
+export type GetV1BrandDiscoveriesByIdResponse = GetV1BrandDiscoveriesByIdResponses[keyof GetV1BrandDiscoveriesByIdResponses];
+
+export type PostV1IntegrationsConnectLinkData = {
+    body: {
+        brandId: string;
+        externalCustomerRef?: string;
+        /**
+         * Absolute URL to send the user back to after connecting.
+         */
+        returnTo?: string;
+        /**
+         * Which services to offer on the page. Defaults to both.
+         */
+        services?: Array<'ga4' | 'gsc'>;
+    };
+    path?: never;
+    query?: never;
+    url: '/v1/integrations/connect-link';
+};
+
+export type PostV1IntegrationsConnectLinkErrors = {
+    /**
+     * Default Response
+     */
+    400: {
+        success: false;
+        message: string;
+    };
+    /**
+     * Default Response
+     */
+    401: {
+        success: false;
+        message: string;
+    };
+    /**
+     * Default Response
+     */
+    403: {
+        success: false;
+        message: string;
+    };
+    /**
+     * Default Response
+     */
+    404: {
+        success: false;
+        message: string;
+    };
+};
+
+export type PostV1IntegrationsConnectLinkError = PostV1IntegrationsConnectLinkErrors[keyof PostV1IntegrationsConnectLinkErrors];
+
+export type PostV1IntegrationsConnectLinkResponses = {
+    /**
+     * Default Response
+     */
+    200: {
+        success: true;
+        data: {
+            url: string;
+            expiresAt: string;
+        };
+    };
+};
+
+export type PostV1IntegrationsConnectLinkResponse = PostV1IntegrationsConnectLinkResponses[keyof PostV1IntegrationsConnectLinkResponses];
+
+export type GetV1IntegrationsData = {
+    body?: never;
+    path?: never;
+    query?: {
+        brandId?: string;
+    };
+    url: '/v1/integrations/';
+};
+
+export type GetV1IntegrationsErrors = {
+    /**
+     * Default Response
+     */
+    401: {
+        success: false;
+        message: string;
+    };
+    /**
+     * Default Response
+     */
+    403: {
+        success: false;
+        message: string;
+    };
+};
+
+export type GetV1IntegrationsError = GetV1IntegrationsErrors[keyof GetV1IntegrationsErrors];
+
+export type GetV1IntegrationsResponses = {
+    /**
+     * Default Response
+     */
+    200: {
+        success: true;
+        data: {
+            integrations: Array<{
+                id: string;
+                brandId: string;
+                provider: 'google_analytics' | 'google_search_console';
+                service: 'ga4' | 'gsc';
+                googleAccountEmail: string | null;
+                status: string;
+                grantedScopes: Array<string>;
+                ga4Connected: boolean;
+                ga4PropertyId: string | null;
+                ga4PropertyName: string | null;
+                gscConnected: boolean;
+                gscSiteUrl: string | null;
+                needsResourceSelection: boolean;
+                externalCustomerRef: string | null;
+                lastSyncedAt: string | null;
+                createdAt: string;
+                updatedAt: string;
+            }>;
+        };
+    };
+};
+
+export type GetV1IntegrationsResponse = GetV1IntegrationsResponses[keyof GetV1IntegrationsResponses];
+
+export type DeleteV1IntegrationsByIdData = {
+    body?: never;
+    path: {
+        id: string;
+    };
+    query?: never;
+    url: '/v1/integrations/{id}';
+};
+
+export type DeleteV1IntegrationsByIdErrors = {
+    /**
+     * Default Response
+     */
+    401: {
+        success: false;
+        message: string;
+    };
+    /**
+     * Default Response
+     */
+    403: {
+        success: false;
+        message: string;
+    };
+    /**
+     * Default Response
+     */
+    404: {
+        success: false;
+        message: string;
+    };
+};
+
+export type DeleteV1IntegrationsByIdError = DeleteV1IntegrationsByIdErrors[keyof DeleteV1IntegrationsByIdErrors];
+
+export type DeleteV1IntegrationsByIdResponses = {
+    /**
+     * Default Response
+     */
+    200: {
+        success: true;
+        data: {
+            id: string;
+            deleted: boolean;
+        };
+    };
+};
+
+export type DeleteV1IntegrationsByIdResponse = DeleteV1IntegrationsByIdResponses[keyof DeleteV1IntegrationsByIdResponses];
+
+export type GetV1IntegrationsByIdData = {
+    body?: never;
+    path: {
+        id: string;
+    };
+    query?: never;
+    url: '/v1/integrations/{id}';
+};
+
+export type GetV1IntegrationsByIdErrors = {
+    /**
+     * Default Response
+     */
+    401: {
+        success: false;
+        message: string;
+    };
+    /**
+     * Default Response
+     */
+    403: {
+        success: false;
+        message: string;
+    };
+    /**
+     * Default Response
+     */
+    404: {
+        success: false;
+        message: string;
+    };
+};
+
+export type GetV1IntegrationsByIdError = GetV1IntegrationsByIdErrors[keyof GetV1IntegrationsByIdErrors];
+
+export type GetV1IntegrationsByIdResponses = {
+    /**
+     * Default Response
+     */
+    200: {
+        success: true;
+        data: {
+            id: string;
+            brandId: string;
+            provider: 'google_analytics' | 'google_search_console';
+            service: 'ga4' | 'gsc';
+            googleAccountEmail: string | null;
+            status: string;
+            grantedScopes: Array<string>;
+            ga4Connected: boolean;
+            ga4PropertyId: string | null;
+            ga4PropertyName: string | null;
+            gscConnected: boolean;
+            gscSiteUrl: string | null;
+            needsResourceSelection: boolean;
+            externalCustomerRef: string | null;
+            lastSyncedAt: string | null;
+            createdAt: string;
+            updatedAt: string;
+        };
+    };
+};
+
+export type GetV1IntegrationsByIdResponse = GetV1IntegrationsByIdResponses[keyof GetV1IntegrationsByIdResponses];
+
+export type PatchV1IntegrationsByIdData = {
+    body: {
+        ga4PropertyId?: string;
+        ga4PropertyName?: string;
+        gscSiteUrl?: string;
+    };
+    path: {
+        id: string;
+    };
+    query?: never;
+    url: '/v1/integrations/{id}';
+};
+
+export type PatchV1IntegrationsByIdErrors = {
+    /**
+     * Default Response
+     */
+    400: {
+        success: false;
+        message: string;
+    };
+    /**
+     * Default Response
+     */
+    401: {
+        success: false;
+        message: string;
+    };
+    /**
+     * Default Response
+     */
+    403: {
+        success: false;
+        message: string;
+    };
+    /**
+     * Default Response
+     */
+    404: {
+        success: false;
+        message: string;
+    };
+};
+
+export type PatchV1IntegrationsByIdError = PatchV1IntegrationsByIdErrors[keyof PatchV1IntegrationsByIdErrors];
+
+export type PatchV1IntegrationsByIdResponses = {
+    /**
+     * Default Response
+     */
+    200: {
+        success: true;
+        data: {
+            id: string;
+            brandId: string;
+            provider: 'google_analytics' | 'google_search_console';
+            service: 'ga4' | 'gsc';
+            googleAccountEmail: string | null;
+            status: string;
+            grantedScopes: Array<string>;
+            ga4Connected: boolean;
+            ga4PropertyId: string | null;
+            ga4PropertyName: string | null;
+            gscConnected: boolean;
+            gscSiteUrl: string | null;
+            needsResourceSelection: boolean;
+            externalCustomerRef: string | null;
+            lastSyncedAt: string | null;
+            createdAt: string;
+            updatedAt: string;
+        };
+    };
+};
+
+export type PatchV1IntegrationsByIdResponse = PatchV1IntegrationsByIdResponses[keyof PatchV1IntegrationsByIdResponses];
+
+export type GetV1IntegrationsByIdGa4PropertiesData = {
+    body?: never;
+    path: {
+        id: string;
+    };
+    query?: never;
+    url: '/v1/integrations/{id}/ga4/properties';
+};
+
+export type GetV1IntegrationsByIdGa4PropertiesErrors = {
+    /**
+     * Default Response
+     */
+    400: {
+        success: false;
+        message: string;
+    };
+    /**
+     * Default Response
+     */
+    401: {
+        success: false;
+        message: string;
+    };
+    /**
+     * Default Response
+     */
+    403: {
+        success: false;
+        message: string;
+    };
+    /**
+     * Default Response
+     */
+    404: {
+        success: false;
+        message: string;
+    };
+    /**
+     * Default Response
+     */
+    409: {
+        success: false;
+        message: string;
+        code: string;
+    };
+    /**
+     * Default Response
+     */
+    502: {
+        success: false;
+        message: string;
+    };
+};
+
+export type GetV1IntegrationsByIdGa4PropertiesError = GetV1IntegrationsByIdGa4PropertiesErrors[keyof GetV1IntegrationsByIdGa4PropertiesErrors];
+
+export type GetV1IntegrationsByIdGa4PropertiesResponses = {
+    /**
+     * Default Response
+     */
+    200: {
+        success: true;
+        data: {
+            properties: Array<{
+                property: string;
+                displayName: string;
+                account?: string;
+                accountName?: string;
+            }>;
+        };
+    };
+};
+
+export type GetV1IntegrationsByIdGa4PropertiesResponse = GetV1IntegrationsByIdGa4PropertiesResponses[keyof GetV1IntegrationsByIdGa4PropertiesResponses];
+
+export type GetV1IntegrationsByIdGscSitesData = {
+    body?: never;
+    path: {
+        id: string;
+    };
+    query?: never;
+    url: '/v1/integrations/{id}/gsc/sites';
+};
+
+export type GetV1IntegrationsByIdGscSitesErrors = {
+    /**
+     * Default Response
+     */
+    400: {
+        success: false;
+        message: string;
+    };
+    /**
+     * Default Response
+     */
+    401: {
+        success: false;
+        message: string;
+    };
+    /**
+     * Default Response
+     */
+    403: {
+        success: false;
+        message: string;
+    };
+    /**
+     * Default Response
+     */
+    404: {
+        success: false;
+        message: string;
+    };
+    /**
+     * Default Response
+     */
+    409: {
+        success: false;
+        message: string;
+        code: string;
+    };
+    /**
+     * Default Response
+     */
+    502: {
+        success: false;
+        message: string;
+    };
+};
+
+export type GetV1IntegrationsByIdGscSitesError = GetV1IntegrationsByIdGscSitesErrors[keyof GetV1IntegrationsByIdGscSitesErrors];
+
+export type GetV1IntegrationsByIdGscSitesResponses = {
+    /**
+     * Default Response
+     */
+    200: {
+        success: true;
+        data: {
+            sites: Array<{
+                siteUrl: string;
+                permissionLevel: string;
+            }>;
+        };
+    };
+};
+
+export type GetV1IntegrationsByIdGscSitesResponse = GetV1IntegrationsByIdGscSitesResponses[keyof GetV1IntegrationsByIdGscSitesResponses];
+
+export type GetV1IntegrationsByIdGa4TrafficData = {
+    body?: never;
+    path: {
+        id: string;
+    };
+    query?: {
+        /**
+         * YYYY-MM-DD (inclusive)
+         */
+        startDate?: string;
+        /**
+         * YYYY-MM-DD (inclusive)
+         */
+        endDate?: string;
+    };
+    url: '/v1/integrations/{id}/ga4/traffic';
+};
+
+export type GetV1IntegrationsByIdGa4TrafficErrors = {
+    /**
+     * Default Response
+     */
+    400: {
+        success: false;
+        message: string;
+    };
+    /**
+     * Default Response
+     */
+    401: {
+        success: false;
+        message: string;
+    };
+    /**
+     * Default Response
+     */
+    403: {
+        success: false;
+        message: string;
+    };
+    /**
+     * Default Response
+     */
+    404: {
+        success: false;
+        message: string;
+    };
+    /**
+     * Default Response
+     */
+    409: {
+        success: false;
+        message: string;
+        code: string;
+    };
+    /**
+     * Default Response
+     */
+    502: {
+        success: false;
+        message: string;
+    };
+};
+
+export type GetV1IntegrationsByIdGa4TrafficError = GetV1IntegrationsByIdGa4TrafficErrors[keyof GetV1IntegrationsByIdGa4TrafficErrors];
+
+export type GetV1IntegrationsByIdGa4TrafficResponses = {
+    /**
+     * Default Response
+     */
+    200: {
+        success: true;
+        data: {
+            range: {
+                startDate?: string;
+                endDate?: string;
+            };
+            totals: {
+                sessions?: number;
+                totalUsers?: number;
+                pageViews?: number;
+            };
+            rows: Array<{
+                source?: string;
+                channel?: string;
+                landingPage?: string;
+                sessions?: number;
+                totalUsers?: number;
+                pageViews?: number;
+            }>;
+            byLandingPage: Array<{
+                landingPage?: string;
+                sessions?: number;
+                totalUsers?: number;
+                pageViews?: number;
+            }>;
+        };
+    };
+};
+
+export type GetV1IntegrationsByIdGa4TrafficResponse = GetV1IntegrationsByIdGa4TrafficResponses[keyof GetV1IntegrationsByIdGa4TrafficResponses];
+
+export type GetV1IntegrationsByIdGscQueriesData = {
+    body?: never;
+    path: {
+        id: string;
+    };
+    query?: {
+        startDate?: string;
+        endDate?: string;
+        segment?: 'pageTwo' | 'impressionsNoClick' | 'climbing';
+    };
+    url: '/v1/integrations/{id}/gsc/queries';
+};
+
+export type GetV1IntegrationsByIdGscQueriesErrors = {
+    /**
+     * Default Response
+     */
+    400: {
+        success: false;
+        message: string;
+    };
+    /**
+     * Default Response
+     */
+    401: {
+        success: false;
+        message: string;
+    };
+    /**
+     * Default Response
+     */
+    403: {
+        success: false;
+        message: string;
+    };
+    /**
+     * Default Response
+     */
+    404: {
+        success: false;
+        message: string;
+    };
+    /**
+     * Default Response
+     */
+    409: {
+        success: false;
+        message: string;
+        code: string;
+    };
+    /**
+     * Default Response
+     */
+    502: {
+        success: false;
+        message: string;
+    };
+};
+
+export type GetV1IntegrationsByIdGscQueriesError = GetV1IntegrationsByIdGscQueriesErrors[keyof GetV1IntegrationsByIdGscQueriesErrors];
+
+export type GetV1IntegrationsByIdGscQueriesResponses = {
+    /**
+     * Default Response
+     */
+    200: {
+        success: true;
+        data: {
+            range: {
+                startDate?: string;
+                endDate?: string;
+            };
+            segment: string | null;
+            rows: Array<{
+                query?: string;
+                page?: string | null;
+                clicks?: number;
+                impressions?: number;
+                ctr?: number;
+                position?: number;
+                previousPosition?: number;
+                positionDelta?: number;
+            }>;
+        };
+    };
+};
+
+export type GetV1IntegrationsByIdGscQueriesResponse = GetV1IntegrationsByIdGscQueriesResponses[keyof GetV1IntegrationsByIdGscQueriesResponses];
+
+export type PostV1IntegrationsByIdGscTrackAsPromptData = {
+    body: {
+        query: string;
+    };
+    path: {
+        id: string;
+    };
+    query?: never;
+    url: '/v1/integrations/{id}/gsc/track-as-prompt';
+};
+
+export type PostV1IntegrationsByIdGscTrackAsPromptErrors = {
+    /**
+     * Default Response
+     */
+    400: {
+        success: false;
+        message: string;
+    };
+    /**
+     * Default Response
+     */
+    401: {
+        success: false;
+        message: string;
+    };
+    /**
+     * Default Response
+     */
+    403: {
+        success: false;
+        message: string;
+    };
+    /**
+     * Default Response
+     */
+    404: {
+        success: false;
+        message: string;
+    };
+};
+
+export type PostV1IntegrationsByIdGscTrackAsPromptError = PostV1IntegrationsByIdGscTrackAsPromptErrors[keyof PostV1IntegrationsByIdGscTrackAsPromptErrors];
+
+export type PostV1IntegrationsByIdGscTrackAsPromptResponses = {
+    /**
+     * Default Response
+     */
+    200: {
+        success: true;
+        data: {
+            brandId: string;
+            prompts: Array<string>;
+        };
+    };
+};
+
+export type PostV1IntegrationsByIdGscTrackAsPromptResponse = PostV1IntegrationsByIdGscTrackAsPromptResponses[keyof PostV1IntegrationsByIdGscTrackAsPromptResponses];
+
+export type PostV1IntegrationsByIdGscTrackAsKeywordData = {
+    body: {
+        query: string;
+    };
+    path: {
+        id: string;
+    };
+    query?: never;
+    url: '/v1/integrations/{id}/gsc/track-as-keyword';
+};
+
+export type PostV1IntegrationsByIdGscTrackAsKeywordErrors = {
+    /**
+     * Default Response
+     */
+    400: {
+        success: false;
+        message: string;
+    };
+    /**
+     * Default Response
+     */
+    401: {
+        success: false;
+        message: string;
+    };
+    /**
+     * Default Response
+     */
+    403: {
+        success: false;
+        message: string;
+    };
+    /**
+     * Default Response
+     */
+    404: {
+        success: false;
+        message: string;
+    };
+};
+
+export type PostV1IntegrationsByIdGscTrackAsKeywordError = PostV1IntegrationsByIdGscTrackAsKeywordErrors[keyof PostV1IntegrationsByIdGscTrackAsKeywordErrors];
+
+export type PostV1IntegrationsByIdGscTrackAsKeywordResponses = {
+    /**
+     * Default Response
+     */
+    200: {
+        success: true;
+        data: {
+            brandId: string;
+            keywords: Array<string>;
+        };
+    };
+};
+
+export type PostV1IntegrationsByIdGscTrackAsKeywordResponse = PostV1IntegrationsByIdGscTrackAsKeywordResponses[keyof PostV1IntegrationsByIdGscTrackAsKeywordResponses];
+
+export type GetV1IntegrationsByIdGscSitemapsData = {
+    body?: never;
+    path: {
+        id: string;
+    };
+    query?: never;
+    url: '/v1/integrations/{id}/gsc/sitemaps';
+};
+
+export type GetV1IntegrationsByIdGscSitemapsErrors = {
+    /**
+     * Default Response
+     */
+    400: {
+        success: false;
+        message: string;
+    };
+    /**
+     * Default Response
+     */
+    401: {
+        success: false;
+        message: string;
+    };
+    /**
+     * Default Response
+     */
+    403: {
+        success: false;
+        message: string;
+    };
+    /**
+     * Default Response
+     */
+    404: {
+        success: false;
+        message: string;
+    };
+    /**
+     * Default Response
+     */
+    409: {
+        success: false;
+        message: string;
+        code: string;
+    };
+    /**
+     * Default Response
+     */
+    502: {
+        success: false;
+        message: string;
+    };
+};
+
+export type GetV1IntegrationsByIdGscSitemapsError = GetV1IntegrationsByIdGscSitemapsErrors[keyof GetV1IntegrationsByIdGscSitemapsErrors];
+
+export type GetV1IntegrationsByIdGscSitemapsResponses = {
+    /**
+     * Default Response
+     */
+    200: {
+        success: true;
+        data: {
+            sitemaps: Array<{
+                path: string;
+                lastSubmitted: string | null;
+                lastDownloaded: string | null;
+                isPending: boolean;
+                isSitemapsIndex: boolean;
+                errors: number;
+                warnings: number;
+                contents: Array<{
+                    type: string;
+                    submitted: number;
+                    indexed: number;
+                }>;
+            }>;
+        };
+    };
+};
+
+export type GetV1IntegrationsByIdGscSitemapsResponse = GetV1IntegrationsByIdGscSitemapsResponses[keyof GetV1IntegrationsByIdGscSitemapsResponses];
 
 export type PostV1RankData = {
     body: {
-        keyword: string;
+        /**
+         * A single keyword. Use keywords to check several at once.
+         */
+        keyword?: string;
+        /**
+         * Up to 3 keywords, checked together for 1 credit.
+         */
+        keywords?: Array<string>;
         domain?: string;
         /**
          * Use a saved brand's domain instead of passing one. When set and domain is omitted, the brand's domain is used.
@@ -983,15 +4722,28 @@ export type PostV1RankResponses = {
             charged: number;
             remaining: number;
         };
+        /**
+         * The top-level fields describe the first keyword. results has one entry per keyword.
+         */
         data: {
             keyword: string;
-            domain: string;
             position: number | null;
             url: string | null;
             ai_overview: {
                 present: boolean;
                 cited: boolean;
             };
+            domain: string;
+            results: Array<{
+                keyword: string;
+                position: number | null;
+                url: string | null;
+                ai_overview: {
+                    present: boolean;
+                    cited: boolean;
+                };
+                error: string | null;
+            }>;
         };
     };
 };
@@ -1254,7 +5006,7 @@ export type PostV1VisibilityData = {
          */
         sentiment?: boolean;
         /**
-         * Optional saved brand ID. Saves answers and citations to prompt history and snapshots to the timeline.
+         * Optional saved brand ID. Adds the question to Prompts on submission. Saves answers and citations to history.
          */
         brandId?: string;
         /**
@@ -1359,7 +5111,7 @@ export type PostV1VisibilityResponse = PostV1VisibilityResponses[keyof PostV1Vis
 export type PostV1PromptsRunData = {
     body: {
         /**
-         * Saved brand ID. Include it to store the prompt, answers and citations in this brand’s prompt history.
+         * Saved brand ID. Adds the question to Prompts on submission. Answers and citations appear after processing.
          */
         brandId?: string;
         prompt: string;
@@ -1495,1334 +5247,6 @@ export type GetV1ModelsResponses = {
 };
 
 export type GetV1ModelsResponse = GetV1ModelsResponses[keyof GetV1ModelsResponses];
-
-export type GetV1SnapshotsData = {
-    body?: never;
-    path?: never;
-    query?: {
-        brand_id?: string;
-        engine?: 'chatgpt' | 'claude' | 'gemini' | 'perplexity' | 'grok';
-        prompt?: string;
-        mentioned?: boolean;
-        from?: string;
-        to?: string;
-        limit?: number;
-        offset?: number;
-    };
-    url: '/v1/snapshots/';
-};
-
-export type GetV1SnapshotsErrors = {
-    /**
-     * Default Response
-     */
-    401: {
-        success: false;
-        message: string;
-    };
-    /**
-     * Default Response
-     */
-    403: {
-        success: false;
-        message: string;
-    };
-};
-
-export type GetV1SnapshotsError = GetV1SnapshotsErrors[keyof GetV1SnapshotsErrors];
-
-export type GetV1SnapshotsResponses = {
-    /**
-     * Default Response
-     */
-    200: {
-        success: true;
-        data: {
-            total: number;
-            limit: number;
-            offset: number;
-            snapshots: Array<{
-                id: string;
-                brandId: string;
-                brand: string;
-                prompt: string;
-                engine: string;
-                model: string | null;
-                mentioned: boolean;
-                position: number | null;
-                sources_count: number;
-                sentiment?: string | null;
-                competitors_found?: Array<string>;
-                checkedAt: string;
-            }>;
-        };
-    };
-};
-
-export type GetV1SnapshotsResponse = GetV1SnapshotsResponses[keyof GetV1SnapshotsResponses];
-
-export type GetV1TrackersData = {
-    body?: never;
-    path?: never;
-    query?: never;
-    url: '/v1/trackers/';
-};
-
-export type GetV1TrackersErrors = {
-    /**
-     * Default Response
-     */
-    401: {
-        success: false;
-        message: string;
-    };
-    /**
-     * Default Response
-     */
-    403: {
-        success: false;
-        message: string;
-    };
-};
-
-export type GetV1TrackersError = GetV1TrackersErrors[keyof GetV1TrackersErrors];
-
-export type GetV1TrackersResponses = {
-    /**
-     * Default Response
-     */
-    200: {
-        success: true;
-        data: {
-            trackers: Array<{
-                id: string;
-                organizationId: string;
-                brandId: string;
-                name: string | null;
-                intervalMinutes: number;
-                enabled: boolean;
-                prompts?: Array<string>;
-                engines?: Array<string>;
-                models?: {
-                    chatgpt?: string;
-                    claude?: string;
-                    gemini?: string;
-                    perplexity?: string;
-                };
-                captureSentiment?: boolean;
-                lastRunAt: string | null;
-                nextRunAt: string | null;
-                lastStatus: string | null;
-                lastError: string | null;
-                runCount: number;
-                createdAt: string;
-                updatedAt: string;
-            }>;
-        };
-    };
-};
-
-export type GetV1TrackersResponse = GetV1TrackersResponses[keyof GetV1TrackersResponses];
-
-export type PostV1TrackersData = {
-    body: {
-        brandId: string;
-        name?: string;
-        intervalMinutes: number;
-        enabled?: boolean;
-        /**
-         * Override the brand's prompts for this tracker (empty = use the brand's).
-         */
-        prompts?: Array<string>;
-        /**
-         * Override the brand's engines for this tracker (empty = use the brand's).
-         */
-        engines?: Array<'chatgpt' | 'claude' | 'gemini' | 'perplexity'>;
-        /**
-         * Optional per-engine model override, e.g. { "chatgpt": "gpt-4o" }. See GET /v1/models for supported models. Defaults are used for engines you omit.
-         */
-        models?: {
-            chatgpt?: string;
-            claude?: string;
-            gemini?: string;
-            perplexity?: string;
-        };
-        /**
-         * Include sentiment. Sentiment is included in visibility pricing.
-         */
-        captureSentiment?: boolean;
-    };
-    path?: never;
-    query?: never;
-    url: '/v1/trackers/';
-};
-
-export type PostV1TrackersErrors = {
-    /**
-     * Default Response
-     */
-    400: {
-        success: false;
-        message: string;
-    };
-    /**
-     * Default Response
-     */
-    401: {
-        success: false;
-        message: string;
-    };
-    /**
-     * Default Response
-     */
-    403: {
-        success: false;
-        message: string;
-    };
-    /**
-     * Default Response
-     */
-    404: {
-        success: false;
-        message: string;
-    };
-};
-
-export type PostV1TrackersError = PostV1TrackersErrors[keyof PostV1TrackersErrors];
-
-export type PostV1TrackersResponses = {
-    /**
-     * Default Response
-     */
-    200: {
-        success: true;
-        data: {
-            id: string;
-            organizationId: string;
-            brandId: string;
-            name: string | null;
-            intervalMinutes: number;
-            enabled: boolean;
-            prompts?: Array<string>;
-            engines?: Array<string>;
-            models?: {
-                chatgpt?: string;
-                claude?: string;
-                gemini?: string;
-                perplexity?: string;
-            };
-            captureSentiment?: boolean;
-            lastRunAt: string | null;
-            nextRunAt: string | null;
-            lastStatus: string | null;
-            lastError: string | null;
-            runCount: number;
-            createdAt: string;
-            updatedAt: string;
-        };
-    };
-};
-
-export type PostV1TrackersResponse = PostV1TrackersResponses[keyof PostV1TrackersResponses];
-
-export type DeleteV1TrackersByIdData = {
-    body?: never;
-    path: {
-        id: string;
-    };
-    query?: never;
-    url: '/v1/trackers/{id}';
-};
-
-export type DeleteV1TrackersByIdErrors = {
-    /**
-     * Default Response
-     */
-    401: {
-        success: false;
-        message: string;
-    };
-    /**
-     * Default Response
-     */
-    403: {
-        success: false;
-        message: string;
-    };
-    /**
-     * Default Response
-     */
-    404: {
-        success: false;
-        message: string;
-    };
-};
-
-export type DeleteV1TrackersByIdError = DeleteV1TrackersByIdErrors[keyof DeleteV1TrackersByIdErrors];
-
-export type DeleteV1TrackersByIdResponses = {
-    /**
-     * Default Response
-     */
-    200: {
-        success: true;
-        data: {
-            id: string;
-            deleted: boolean;
-        };
-    };
-};
-
-export type DeleteV1TrackersByIdResponse = DeleteV1TrackersByIdResponses[keyof DeleteV1TrackersByIdResponses];
-
-export type GetV1TrackersByIdData = {
-    body?: never;
-    path: {
-        id: string;
-    };
-    query?: never;
-    url: '/v1/trackers/{id}';
-};
-
-export type GetV1TrackersByIdErrors = {
-    /**
-     * Default Response
-     */
-    401: {
-        success: false;
-        message: string;
-    };
-    /**
-     * Default Response
-     */
-    403: {
-        success: false;
-        message: string;
-    };
-    /**
-     * Default Response
-     */
-    404: {
-        success: false;
-        message: string;
-    };
-};
-
-export type GetV1TrackersByIdError = GetV1TrackersByIdErrors[keyof GetV1TrackersByIdErrors];
-
-export type GetV1TrackersByIdResponses = {
-    /**
-     * Default Response
-     */
-    200: {
-        success: true;
-        data: {
-            id: string;
-            organizationId: string;
-            brandId: string;
-            name: string | null;
-            intervalMinutes: number;
-            enabled: boolean;
-            prompts?: Array<string>;
-            engines?: Array<string>;
-            models?: {
-                chatgpt?: string;
-                claude?: string;
-                gemini?: string;
-                perplexity?: string;
-            };
-            captureSentiment?: boolean;
-            lastRunAt: string | null;
-            nextRunAt: string | null;
-            lastStatus: string | null;
-            lastError: string | null;
-            runCount: number;
-            createdAt: string;
-            updatedAt: string;
-        };
-    };
-};
-
-export type GetV1TrackersByIdResponse = GetV1TrackersByIdResponses[keyof GetV1TrackersByIdResponses];
-
-export type PatchV1TrackersByIdData = {
-    body: {
-        name?: string;
-        intervalMinutes?: number;
-        enabled?: boolean;
-        prompts?: Array<string>;
-        engines?: Array<'chatgpt' | 'claude' | 'gemini' | 'perplexity'>;
-        /**
-         * Optional per-engine model override, e.g. { "chatgpt": "gpt-4o" }. See GET /v1/models for supported models. Defaults are used for engines you omit.
-         */
-        models?: {
-            chatgpt?: string;
-            claude?: string;
-            gemini?: string;
-            perplexity?: string;
-        };
-        /**
-         * Include sentiment. Sentiment is included in visibility pricing.
-         */
-        captureSentiment?: boolean;
-    };
-    path: {
-        id: string;
-    };
-    query?: never;
-    url: '/v1/trackers/{id}';
-};
-
-export type PatchV1TrackersByIdErrors = {
-    /**
-     * Default Response
-     */
-    400: {
-        success: false;
-        message: string;
-    };
-    /**
-     * Default Response
-     */
-    401: {
-        success: false;
-        message: string;
-    };
-    /**
-     * Default Response
-     */
-    403: {
-        success: false;
-        message: string;
-    };
-    /**
-     * Default Response
-     */
-    404: {
-        success: false;
-        message: string;
-    };
-};
-
-export type PatchV1TrackersByIdError = PatchV1TrackersByIdErrors[keyof PatchV1TrackersByIdErrors];
-
-export type PatchV1TrackersByIdResponses = {
-    /**
-     * Default Response
-     */
-    200: {
-        success: true;
-        data: {
-            id: string;
-            organizationId: string;
-            brandId: string;
-            name: string | null;
-            intervalMinutes: number;
-            enabled: boolean;
-            prompts?: Array<string>;
-            engines?: Array<string>;
-            models?: {
-                chatgpt?: string;
-                claude?: string;
-                gemini?: string;
-                perplexity?: string;
-            };
-            captureSentiment?: boolean;
-            lastRunAt: string | null;
-            nextRunAt: string | null;
-            lastStatus: string | null;
-            lastError: string | null;
-            runCount: number;
-            createdAt: string;
-            updatedAt: string;
-        };
-    };
-};
-
-export type PatchV1TrackersByIdResponse = PatchV1TrackersByIdResponses[keyof PatchV1TrackersByIdResponses];
-
-export type PostV1TrackersByIdRunData = {
-    body?: never;
-    path: {
-        id: string;
-    };
-    query?: never;
-    url: '/v1/trackers/{id}/run';
-};
-
-export type PostV1TrackersByIdRunErrors = {
-    /**
-     * Default Response
-     */
-    401: {
-        success: false;
-        message: string;
-    };
-    /**
-     * Default Response
-     */
-    403: {
-        success: false;
-        message: string;
-    };
-    /**
-     * Default Response
-     */
-    404: {
-        success: false;
-        message: string;
-    };
-};
-
-export type PostV1TrackersByIdRunError = PostV1TrackersByIdRunErrors[keyof PostV1TrackersByIdRunErrors];
-
-export type PostV1TrackersByIdRunResponses = {
-    /**
-     * Default Response
-     */
-    200: {
-        success: true;
-        data: {
-            id: string;
-            queued: boolean;
-        };
-    };
-};
-
-export type PostV1TrackersByIdRunResponse = PostV1TrackersByIdRunResponses[keyof PostV1TrackersByIdRunResponses];
-
-export type GetV1ScansData = {
-    body?: never;
-    path?: never;
-    query?: {
-        limit?: number;
-        offset?: number;
-    };
-    url: '/v1/scans/';
-};
-
-export type GetV1ScansErrors = {
-    /**
-     * Default Response
-     */
-    401: {
-        success: false;
-        message: string;
-    };
-    /**
-     * Default Response
-     */
-    403: {
-        success: false;
-        message: string;
-    };
-};
-
-export type GetV1ScansError = GetV1ScansErrors[keyof GetV1ScansErrors];
-
-export type GetV1ScansResponses = {
-    /**
-     * Default Response
-     */
-    200: {
-        success: true;
-        data: {
-            total: number;
-            scans: Array<{
-                id: string;
-                brandId?: string | null;
-                brand: string;
-                domain?: string | null;
-                status: string;
-                progress: {
-                    total?: number;
-                    completed?: number;
-                    failed?: number;
-                    pending?: number;
-                };
-                done: boolean;
-                prompts?: Array<string>;
-                engines?: Array<string>;
-                models?: {
-                    chatgpt?: string;
-                    claude?: string;
-                    gemini?: string;
-                };
-                results: Array<{
-                    prompt: string;
-                    engine: string;
-                    status: string;
-                    mentioned?: boolean | null;
-                    position?: number | null;
-                    competitors_found?: Array<string>;
-                    sentiment?: string | null;
-                    sources_count?: number;
-                    error?: string | null;
-                }>;
-                createdAt?: string;
-                completedAt?: string | null;
-            }>;
-        };
-    };
-};
-
-export type GetV1ScansResponse = GetV1ScansResponses[keyof GetV1ScansResponses];
-
-export type PostV1ScansData = {
-    body: {
-        brand: string;
-        domain?: string;
-        prompts: Array<string>;
-        /**
-         * Async-capable engines only (chatgpt, claude, gemini). Use /v1/visibility for Perplexity or Grok.
-         */
-        engines?: Array<'chatgpt' | 'claude' | 'gemini'>;
-        competitors?: Array<string>;
-        sentiment?: boolean;
-        web_search?: boolean;
-        /**
-         * Optional saved brand id. Completed checks are stored as snapshots for history and timeline.
-         */
-        brandId?: string;
-        /**
-         * Optional per-engine model override, e.g. { "chatgpt": "gpt-6.2-sol" }. See GET /v1/models for supported models. Defaults are used for engines you omit.
-         */
-        models?: {
-            chatgpt?: string;
-            claude?: string;
-            gemini?: string;
-        };
-    };
-    path?: never;
-    query?: never;
-    url: '/v1/scans/';
-};
-
-export type PostV1ScansErrors = {
-    /**
-     * Default Response
-     */
-    400: {
-        success: false;
-        message: string;
-    };
-    /**
-     * Default Response
-     */
-    401: {
-        success: false;
-        message: string;
-    };
-    /**
-     * Default Response
-     */
-    402: {
-        success: false;
-        message: string;
-    };
-    /**
-     * Default Response
-     */
-    403: {
-        success: false;
-        message: string;
-    };
-};
-
-export type PostV1ScansError = PostV1ScansErrors[keyof PostV1ScansErrors];
-
-export type PostV1ScansResponses = {
-    /**
-     * Default Response
-     */
-    200: {
-        success: true;
-        credits: {
-            charged: number;
-            remaining: number;
-        };
-        data: {
-            id: string;
-            brandId?: string | null;
-            brand: string;
-            domain?: string | null;
-            status: string;
-            progress: {
-                total?: number;
-                completed?: number;
-                failed?: number;
-                pending?: number;
-            };
-            done: boolean;
-            prompts?: Array<string>;
-            engines?: Array<string>;
-            models?: {
-                chatgpt?: string;
-                claude?: string;
-                gemini?: string;
-            };
-            results: Array<{
-                prompt: string;
-                engine: string;
-                status: string;
-                mentioned?: boolean | null;
-                position?: number | null;
-                competitors_found?: Array<string>;
-                sentiment?: string | null;
-                sources_count?: number;
-                error?: string | null;
-            }>;
-            createdAt?: string;
-            completedAt?: string | null;
-        };
-    };
-};
-
-export type PostV1ScansResponse = PostV1ScansResponses[keyof PostV1ScansResponses];
-
-export type GetV1ScansByIdData = {
-    body?: never;
-    path: {
-        id: string;
-    };
-    query?: never;
-    url: '/v1/scans/{id}';
-};
-
-export type GetV1ScansByIdErrors = {
-    /**
-     * Default Response
-     */
-    401: {
-        success: false;
-        message: string;
-    };
-    /**
-     * Default Response
-     */
-    403: {
-        success: false;
-        message: string;
-    };
-    /**
-     * Default Response
-     */
-    404: {
-        success: false;
-        message: string;
-    };
-};
-
-export type GetV1ScansByIdError = GetV1ScansByIdErrors[keyof GetV1ScansByIdErrors];
-
-export type GetV1ScansByIdResponses = {
-    /**
-     * Default Response
-     */
-    200: {
-        success: true;
-        data: {
-            id: string;
-            brandId?: string | null;
-            brand: string;
-            domain?: string | null;
-            status: string;
-            progress: {
-                total?: number;
-                completed?: number;
-                failed?: number;
-                pending?: number;
-            };
-            done: boolean;
-            prompts?: Array<string>;
-            engines?: Array<string>;
-            models?: {
-                chatgpt?: string;
-                claude?: string;
-                gemini?: string;
-            };
-            results: Array<{
-                prompt: string;
-                engine: string;
-                status: string;
-                mentioned?: boolean | null;
-                position?: number | null;
-                competitors_found?: Array<string>;
-                sentiment?: string | null;
-                sources_count?: number;
-                error?: string | null;
-            }>;
-            createdAt?: string;
-            completedAt?: string | null;
-        };
-    };
-};
-
-export type GetV1ScansByIdResponse = GetV1ScansByIdResponses[keyof GetV1ScansByIdResponses];
-
-export type GetV1AlertsData = {
-    body?: never;
-    path?: never;
-    query?: {
-        brand_id?: string;
-        type?: 'mention_lost' | 'mention_gained' | 'position_changed' | 'competitor_new' | 'sentiment_changed';
-        from?: string;
-        to?: string;
-        limit?: number;
-        offset?: number;
-    };
-    url: '/v1/alerts/';
-};
-
-export type GetV1AlertsErrors = {
-    /**
-     * Default Response
-     */
-    400: {
-        success: false;
-        message: string;
-    };
-    /**
-     * Default Response
-     */
-    401: {
-        success: false;
-        message: string;
-    };
-    /**
-     * Default Response
-     */
-    403: {
-        success: false;
-        message: string;
-    };
-};
-
-export type GetV1AlertsError = GetV1AlertsErrors[keyof GetV1AlertsErrors];
-
-export type GetV1AlertsResponses = {
-    /**
-     * Default Response
-     */
-    200: {
-        success: true;
-        data: {
-            total: number;
-            limit: number;
-            offset: number;
-            alerts: Array<{
-                id: string;
-                brandId: string;
-                brand: string;
-                trackerId: string;
-                prompt: string;
-                engine: string;
-                type: string;
-                message: string;
-                createdAt: string;
-            }>;
-        };
-    };
-};
-
-export type GetV1AlertsResponse = GetV1AlertsResponses[keyof GetV1AlertsResponses];
-
-export type PostV1RecommendationsData = {
-    body: {
-        brandId: string;
-        from?: string;
-        to?: string;
-    };
-    path?: never;
-    query?: never;
-    url: '/v1/recommendations/';
-};
-
-export type PostV1RecommendationsErrors = {
-    /**
-     * Default Response
-     */
-    400: {
-        success: false;
-        message: string;
-    };
-    /**
-     * Default Response
-     */
-    401: {
-        success: false;
-        message: string;
-    };
-    /**
-     * Default Response
-     */
-    403: {
-        success: false;
-        message: string;
-    };
-    /**
-     * Default Response
-     */
-    404: {
-        success: false;
-        message: string;
-    };
-};
-
-export type PostV1RecommendationsError = PostV1RecommendationsErrors[keyof PostV1RecommendationsErrors];
-
-export type PostV1RecommendationsResponses = {
-    /**
-     * Default Response
-     */
-    200: {
-        success: true;
-        data: {
-            brandId: string;
-            brand: string;
-            count: number;
-            recommendations: Array<{
-                category: string;
-                priority: string;
-                title: string;
-                detail: string;
-                evidence?: {
-                    [key: string]: unknown;
-                };
-            }>;
-        };
-    };
-};
-
-export type PostV1RecommendationsResponse = PostV1RecommendationsResponses[keyof PostV1RecommendationsResponses];
-
-export type GetV1NotificationsData = {
-    body?: never;
-    path?: never;
-    query?: never;
-    url: '/v1/notifications/';
-};
-
-export type GetV1NotificationsErrors = {
-    /**
-     * Default Response
-     */
-    401: {
-        success: false;
-        message: string;
-    };
-    /**
-     * Default Response
-     */
-    403: {
-        success: false;
-        message: string;
-    };
-};
-
-export type GetV1NotificationsError = GetV1NotificationsErrors[keyof GetV1NotificationsErrors];
-
-export type GetV1NotificationsResponses = {
-    /**
-     * Default Response
-     */
-    200: {
-        success: true;
-        data: {
-            subscriptions: Array<{
-                id: string;
-                enabled: boolean;
-                channel: 'email' | 'webhook';
-                eventTypes: Array<'mention_lost' | 'mention_gained' | 'position_changed' | 'competitor_new' | 'sentiment_changed'>;
-                brandId: string | null;
-                emailRecipients: Array<string>;
-                webhookUrl: string | null;
-                webhookSecret: string | null;
-                lastTestAt?: string | null;
-                lastTestStatus?: string | null;
-                createdAt: string;
-                updatedAt: string;
-            }>;
-        };
-    };
-};
-
-export type GetV1NotificationsResponse = GetV1NotificationsResponses[keyof GetV1NotificationsResponses];
-
-export type PostV1NotificationsData = {
-    body: {
-        channel: 'email' | 'webhook';
-        enabled?: boolean;
-        /**
-         * Which visibility changes to deliver.
-         */
-        eventTypes?: Array<'mention_lost' | 'mention_gained' | 'position_changed' | 'competitor_new' | 'sentiment_changed'>;
-        /**
-         * Scope to one brand, or null for every brand.
-         */
-        brandId?: string | null;
-        /**
-         * Email addresses to notify (email channel).
-         */
-        emailRecipients?: Array<string>;
-        /**
-         * HTTPS URL that receives signed alert payloads.
-         */
-        webhookUrl?: string | null;
-    };
-    path?: never;
-    query?: never;
-    url: '/v1/notifications/';
-};
-
-export type PostV1NotificationsErrors = {
-    /**
-     * Default Response
-     */
-    400: {
-        success: false;
-        message: string;
-    };
-    /**
-     * Default Response
-     */
-    401: {
-        success: false;
-        message: string;
-    };
-    /**
-     * Default Response
-     */
-    403: {
-        success: false;
-        message: string;
-    };
-};
-
-export type PostV1NotificationsError = PostV1NotificationsErrors[keyof PostV1NotificationsErrors];
-
-export type PostV1NotificationsResponses = {
-    /**
-     * Default Response
-     */
-    200: {
-        success: true;
-        data: {
-            id: string;
-            enabled: boolean;
-            channel: 'email' | 'webhook';
-            eventTypes: Array<'mention_lost' | 'mention_gained' | 'position_changed' | 'competitor_new' | 'sentiment_changed'>;
-            brandId: string | null;
-            emailRecipients: Array<string>;
-            webhookUrl: string | null;
-            webhookSecret: string | null;
-            lastTestAt?: string | null;
-            lastTestStatus?: string | null;
-            createdAt: string;
-            updatedAt: string;
-        };
-    };
-};
-
-export type PostV1NotificationsResponse = PostV1NotificationsResponses[keyof PostV1NotificationsResponses];
-
-export type DeleteV1NotificationsByIdData = {
-    body?: never;
-    path: {
-        id: string;
-    };
-    query?: never;
-    url: '/v1/notifications/{id}';
-};
-
-export type DeleteV1NotificationsByIdErrors = {
-    /**
-     * Default Response
-     */
-    401: {
-        success: false;
-        message: string;
-    };
-    /**
-     * Default Response
-     */
-    403: {
-        success: false;
-        message: string;
-    };
-    /**
-     * Default Response
-     */
-    404: {
-        success: false;
-        message: string;
-    };
-};
-
-export type DeleteV1NotificationsByIdError = DeleteV1NotificationsByIdErrors[keyof DeleteV1NotificationsByIdErrors];
-
-export type DeleteV1NotificationsByIdResponses = {
-    /**
-     * Default Response
-     */
-    200: {
-        success: true;
-        data: {
-            id: string;
-            deleted: boolean;
-        };
-    };
-};
-
-export type DeleteV1NotificationsByIdResponse = DeleteV1NotificationsByIdResponses[keyof DeleteV1NotificationsByIdResponses];
-
-export type GetV1NotificationsByIdData = {
-    body?: never;
-    path: {
-        id: string;
-    };
-    query?: never;
-    url: '/v1/notifications/{id}';
-};
-
-export type GetV1NotificationsByIdErrors = {
-    /**
-     * Default Response
-     */
-    401: {
-        success: false;
-        message: string;
-    };
-    /**
-     * Default Response
-     */
-    403: {
-        success: false;
-        message: string;
-    };
-    /**
-     * Default Response
-     */
-    404: {
-        success: false;
-        message: string;
-    };
-};
-
-export type GetV1NotificationsByIdError = GetV1NotificationsByIdErrors[keyof GetV1NotificationsByIdErrors];
-
-export type GetV1NotificationsByIdResponses = {
-    /**
-     * Default Response
-     */
-    200: {
-        success: true;
-        data: {
-            id: string;
-            enabled: boolean;
-            channel: 'email' | 'webhook';
-            eventTypes: Array<'mention_lost' | 'mention_gained' | 'position_changed' | 'competitor_new' | 'sentiment_changed'>;
-            brandId: string | null;
-            emailRecipients: Array<string>;
-            webhookUrl: string | null;
-            webhookSecret: string | null;
-            lastTestAt?: string | null;
-            lastTestStatus?: string | null;
-            createdAt: string;
-            updatedAt: string;
-        };
-    };
-};
-
-export type GetV1NotificationsByIdResponse = GetV1NotificationsByIdResponses[keyof GetV1NotificationsByIdResponses];
-
-export type PatchV1NotificationsByIdData = {
-    body: {
-        enabled?: boolean;
-        /**
-         * Which visibility changes to deliver.
-         */
-        eventTypes?: Array<'mention_lost' | 'mention_gained' | 'position_changed' | 'competitor_new' | 'sentiment_changed'>;
-        brandId?: string | null;
-        /**
-         * Email addresses to notify (email channel).
-         */
-        emailRecipients?: Array<string>;
-        webhookUrl?: string | null;
-    };
-    path: {
-        id: string;
-    };
-    query?: never;
-    url: '/v1/notifications/{id}';
-};
-
-export type PatchV1NotificationsByIdErrors = {
-    /**
-     * Default Response
-     */
-    400: {
-        success: false;
-        message: string;
-    };
-    /**
-     * Default Response
-     */
-    401: {
-        success: false;
-        message: string;
-    };
-    /**
-     * Default Response
-     */
-    403: {
-        success: false;
-        message: string;
-    };
-    /**
-     * Default Response
-     */
-    404: {
-        success: false;
-        message: string;
-    };
-};
-
-export type PatchV1NotificationsByIdError = PatchV1NotificationsByIdErrors[keyof PatchV1NotificationsByIdErrors];
-
-export type PatchV1NotificationsByIdResponses = {
-    /**
-     * Default Response
-     */
-    200: {
-        success: true;
-        data: {
-            id: string;
-            enabled: boolean;
-            channel: 'email' | 'webhook';
-            eventTypes: Array<'mention_lost' | 'mention_gained' | 'position_changed' | 'competitor_new' | 'sentiment_changed'>;
-            brandId: string | null;
-            emailRecipients: Array<string>;
-            webhookUrl: string | null;
-            webhookSecret: string | null;
-            lastTestAt?: string | null;
-            lastTestStatus?: string | null;
-            createdAt: string;
-            updatedAt: string;
-        };
-    };
-};
-
-export type PatchV1NotificationsByIdResponse = PatchV1NotificationsByIdResponses[keyof PatchV1NotificationsByIdResponses];
-
-export type PostV1NotificationsByIdRotateSecretData = {
-    body?: never;
-    path: {
-        id: string;
-    };
-    query?: never;
-    url: '/v1/notifications/{id}/rotate-secret';
-};
-
-export type PostV1NotificationsByIdRotateSecretErrors = {
-    /**
-     * Default Response
-     */
-    401: {
-        success: false;
-        message: string;
-    };
-    /**
-     * Default Response
-     */
-    403: {
-        success: false;
-        message: string;
-    };
-    /**
-     * Default Response
-     */
-    404: {
-        success: false;
-        message: string;
-    };
-};
-
-export type PostV1NotificationsByIdRotateSecretError = PostV1NotificationsByIdRotateSecretErrors[keyof PostV1NotificationsByIdRotateSecretErrors];
-
-export type PostV1NotificationsByIdRotateSecretResponses = {
-    /**
-     * Default Response
-     */
-    200: {
-        success: true;
-        data: {
-            id: string;
-            enabled: boolean;
-            channel: 'email' | 'webhook';
-            eventTypes: Array<'mention_lost' | 'mention_gained' | 'position_changed' | 'competitor_new' | 'sentiment_changed'>;
-            brandId: string | null;
-            emailRecipients: Array<string>;
-            webhookUrl: string | null;
-            webhookSecret: string | null;
-            lastTestAt?: string | null;
-            lastTestStatus?: string | null;
-            createdAt: string;
-            updatedAt: string;
-        };
-    };
-};
-
-export type PostV1NotificationsByIdRotateSecretResponse = PostV1NotificationsByIdRotateSecretResponses[keyof PostV1NotificationsByIdRotateSecretResponses];
-
-export type PostV1NotificationsByIdTestData = {
-    body?: never;
-    path: {
-        id: string;
-    };
-    query?: never;
-    url: '/v1/notifications/{id}/test';
-};
-
-export type PostV1NotificationsByIdTestErrors = {
-    /**
-     * Default Response
-     */
-    401: {
-        success: false;
-        message: string;
-    };
-    /**
-     * Default Response
-     */
-    403: {
-        success: false;
-        message: string;
-    };
-    /**
-     * Default Response
-     */
-    404: {
-        success: false;
-        message: string;
-    };
-};
-
-export type PostV1NotificationsByIdTestError = PostV1NotificationsByIdTestErrors[keyof PostV1NotificationsByIdTestErrors];
-
-export type PostV1NotificationsByIdTestResponses = {
-    /**
-     * Default Response
-     */
-    200: {
-        success: true;
-        data: {
-            status: 'sent' | 'failed';
-        };
-    };
-};
-
-export type PostV1NotificationsByIdTestResponse = PostV1NotificationsByIdTestResponses[keyof PostV1NotificationsByIdTestResponses];
 
 export type PostV1BacklinksData = {
     body: {
@@ -3508,3 +5932,3805 @@ export type PostV1CompetitorsResponses = {
 };
 
 export type PostV1CompetitorsResponse = PostV1CompetitorsResponses[keyof PostV1CompetitorsResponses];
+
+export type GetV1ContentAccessData = {
+    body?: never;
+    path?: never;
+    query?: never;
+    url: '/v1/content/access';
+};
+
+export type GetV1ContentAccessErrors = {
+    /**
+     * Default Response
+     */
+    400: {
+        success: false;
+        message: string;
+    };
+    /**
+     * Default Response
+     */
+    401: {
+        success: false;
+        message: string;
+    };
+    /**
+     * Default Response
+     */
+    402: {
+        success: false;
+        message: string;
+    };
+    /**
+     * Default Response
+     */
+    403: {
+        success: false;
+        message: string;
+    };
+    /**
+     * Default Response
+     */
+    404: {
+        success: false;
+        message: string;
+    };
+    /**
+     * Default Response
+     */
+    409: {
+        success: false;
+        message: string;
+    };
+};
+
+export type GetV1ContentAccessError = GetV1ContentAccessErrors[keyof GetV1ContentAccessErrors];
+
+export type GetV1ContentAccessResponses = {
+    /**
+     * Default Response
+     */
+    200: {
+        success: true;
+        data: {
+            allowed: boolean;
+            ready: {
+                writing: boolean;
+                images: boolean;
+                background: boolean;
+            };
+            types: Array<'guide' | 'list' | 'comparison' | 'landing'>;
+            searches: Array<'alternatives' | 'versus' | 'best' | 'pricing' | 'integrations' | 'use_cases'>;
+            /**
+             * Credits
+             */
+            prices: {
+                [key: string]: number;
+            };
+        };
+    };
+};
+
+export type GetV1ContentAccessResponse = GetV1ContentAccessResponses[keyof GetV1ContentAccessResponses];
+
+export type GetV1ContentSettingsData = {
+    body?: never;
+    path?: never;
+    query: {
+        brandId: string;
+    };
+    url: '/v1/content/settings';
+};
+
+export type GetV1ContentSettingsErrors = {
+    /**
+     * Default Response
+     */
+    400: {
+        success: false;
+        message: string;
+    };
+    /**
+     * Default Response
+     */
+    401: {
+        success: false;
+        message: string;
+    };
+    /**
+     * Default Response
+     */
+    402: {
+        success: false;
+        message: string;
+    };
+    /**
+     * Default Response
+     */
+    403: {
+        success: false;
+        message: string;
+    };
+    /**
+     * Default Response
+     */
+    404: {
+        success: false;
+        message: string;
+    };
+    /**
+     * Default Response
+     */
+    409: {
+        success: false;
+        message: string;
+    };
+};
+
+export type GetV1ContentSettingsError = GetV1ContentSettingsErrors[keyof GetV1ContentSettingsErrors];
+
+export type GetV1ContentSettingsResponses = {
+    /**
+     * Default Response
+     */
+    200: {
+        success: true;
+        data: ContentSettings;
+    };
+};
+
+export type GetV1ContentSettingsResponse = GetV1ContentSettingsResponses[keyof GetV1ContentSettingsResponses];
+
+export type PutV1ContentSettingsData = {
+    body: {
+        voice?: string;
+        language?: string;
+        avoid?: Array<string>;
+        facts?: Array<string>;
+        privateNotes?: Array<string>;
+        coverStyle?: string;
+        coverReference?: string;
+        callToAction?: string;
+        blockedSites?: Array<string>;
+        searchBrands?: Array<string>;
+        knowledge?: Array<{
+            id?: string;
+            title: string;
+            text: string;
+            style?: boolean;
+        }>;
+        article?: {
+            instructions?: string;
+            length?: 'auto' | 'short' | 'medium' | 'long';
+            links?: number;
+            faq?: boolean;
+            firstPerson?: boolean;
+            competitors?: boolean;
+            screenshots?: boolean;
+        };
+        autopilot?: {
+            enabled: boolean;
+            articlesPerMonth: number;
+        };
+        autoPublish?: {
+            enabled: boolean;
+            targetId?: string;
+        };
+        emails?: boolean;
+        emailRecipients?: Array<string>;
+        setupHidden?: boolean;
+    };
+    path?: never;
+    query: {
+        brandId: string;
+    };
+    url: '/v1/content/settings';
+};
+
+export type PutV1ContentSettingsErrors = {
+    /**
+     * Default Response
+     */
+    400: {
+        success: false;
+        message: string;
+    };
+    /**
+     * Default Response
+     */
+    401: {
+        success: false;
+        message: string;
+    };
+    /**
+     * Default Response
+     */
+    402: {
+        success: false;
+        message: string;
+    };
+    /**
+     * Default Response
+     */
+    403: {
+        success: false;
+        message: string;
+    };
+    /**
+     * Default Response
+     */
+    404: {
+        success: false;
+        message: string;
+    };
+    /**
+     * Default Response
+     */
+    409: {
+        success: false;
+        message: string;
+    };
+};
+
+export type PutV1ContentSettingsError = PutV1ContentSettingsErrors[keyof PutV1ContentSettingsErrors];
+
+export type PutV1ContentSettingsResponses = {
+    /**
+     * Default Response
+     */
+    200: {
+        success: true;
+        data: ContentSettings;
+    };
+};
+
+export type PutV1ContentSettingsResponse = PutV1ContentSettingsResponses[keyof PutV1ContentSettingsResponses];
+
+export type GetV1ContentBudgetData = {
+    body?: never;
+    path?: never;
+    query: {
+        brandId: string;
+    };
+    url: '/v1/content/budget';
+};
+
+export type GetV1ContentBudgetErrors = {
+    /**
+     * Default Response
+     */
+    400: {
+        success: false;
+        message: string;
+    };
+    /**
+     * Default Response
+     */
+    401: {
+        success: false;
+        message: string;
+    };
+    /**
+     * Default Response
+     */
+    402: {
+        success: false;
+        message: string;
+    };
+    /**
+     * Default Response
+     */
+    403: {
+        success: false;
+        message: string;
+    };
+    /**
+     * Default Response
+     */
+    404: {
+        success: false;
+        message: string;
+    };
+    /**
+     * Default Response
+     */
+    409: {
+        success: false;
+        message: string;
+    };
+};
+
+export type GetV1ContentBudgetError = GetV1ContentBudgetErrors[keyof GetV1ContentBudgetErrors];
+
+export type GetV1ContentBudgetResponses = {
+    /**
+     * Default Response
+     */
+    200: {
+        success: true;
+        data: {
+            available: number;
+            monthly: number;
+            /**
+             * Bought credits that are left
+             */
+            extra: number;
+            committed: {
+                otherBrands: number;
+                brands: number;
+                checks: number;
+            };
+            /**
+             * Articles a month these credits can pay for
+             */
+            maxArticles: number;
+        };
+    };
+};
+
+export type GetV1ContentBudgetResponse = GetV1ContentBudgetResponses[keyof GetV1ContentBudgetResponses];
+
+export type GetV1ContentKnowledgeData = {
+    body?: never;
+    path?: never;
+    query: {
+        brandId: string;
+    };
+    url: '/v1/content/knowledge';
+};
+
+export type GetV1ContentKnowledgeErrors = {
+    /**
+     * Default Response
+     */
+    400: {
+        success: false;
+        message: string;
+    };
+    /**
+     * Default Response
+     */
+    401: {
+        success: false;
+        message: string;
+    };
+    /**
+     * Default Response
+     */
+    402: {
+        success: false;
+        message: string;
+    };
+    /**
+     * Default Response
+     */
+    403: {
+        success: false;
+        message: string;
+    };
+    /**
+     * Default Response
+     */
+    404: {
+        success: false;
+        message: string;
+    };
+    /**
+     * Default Response
+     */
+    409: {
+        success: false;
+        message: string;
+    };
+};
+
+export type GetV1ContentKnowledgeError = GetV1ContentKnowledgeErrors[keyof GetV1ContentKnowledgeErrors];
+
+export type GetV1ContentKnowledgeResponses = {
+    /**
+     * Default Response
+     */
+    200: {
+        success: true;
+        data: ContentKnowledge;
+    };
+};
+
+export type GetV1ContentKnowledgeResponse = GetV1ContentKnowledgeResponses[keyof GetV1ContentKnowledgeResponses];
+
+export type PostV1ContentKnowledgeReadData = {
+    body: {
+        brandId: string;
+    };
+    path?: never;
+    query?: never;
+    url: '/v1/content/knowledge/read';
+};
+
+export type PostV1ContentKnowledgeReadErrors = {
+    /**
+     * Default Response
+     */
+    400: {
+        success: false;
+        message: string;
+    };
+    /**
+     * Default Response
+     */
+    401: {
+        success: false;
+        message: string;
+    };
+    /**
+     * Default Response
+     */
+    402: {
+        success: false;
+        message: string;
+    };
+    /**
+     * Default Response
+     */
+    403: {
+        success: false;
+        message: string;
+    };
+    /**
+     * Default Response
+     */
+    404: {
+        success: false;
+        message: string;
+    };
+    /**
+     * Default Response
+     */
+    409: {
+        success: false;
+        message: string;
+    };
+};
+
+export type PostV1ContentKnowledgeReadError = PostV1ContentKnowledgeReadErrors[keyof PostV1ContentKnowledgeReadErrors];
+
+export type PostV1ContentKnowledgeReadResponses = {
+    /**
+     * Default Response
+     */
+    202: {
+        success: true;
+        data: ContentKnowledge;
+    };
+};
+
+export type PostV1ContentKnowledgeReadResponse = PostV1ContentKnowledgeReadResponses[keyof PostV1ContentKnowledgeReadResponses];
+
+export type DeleteV1ContentKnowledgeFactsByFactIdData = {
+    body?: never;
+    path: {
+        factId: string;
+    };
+    query: {
+        brandId: string;
+    };
+    url: '/v1/content/knowledge/facts/{factId}';
+};
+
+export type DeleteV1ContentKnowledgeFactsByFactIdErrors = {
+    /**
+     * Default Response
+     */
+    400: {
+        success: false;
+        message: string;
+    };
+    /**
+     * Default Response
+     */
+    401: {
+        success: false;
+        message: string;
+    };
+    /**
+     * Default Response
+     */
+    402: {
+        success: false;
+        message: string;
+    };
+    /**
+     * Default Response
+     */
+    403: {
+        success: false;
+        message: string;
+    };
+    /**
+     * Default Response
+     */
+    404: {
+        success: false;
+        message: string;
+    };
+    /**
+     * Default Response
+     */
+    409: {
+        success: false;
+        message: string;
+    };
+};
+
+export type DeleteV1ContentKnowledgeFactsByFactIdError = DeleteV1ContentKnowledgeFactsByFactIdErrors[keyof DeleteV1ContentKnowledgeFactsByFactIdErrors];
+
+export type DeleteV1ContentKnowledgeFactsByFactIdResponses = {
+    /**
+     * Default Response
+     */
+    200: {
+        success: true;
+        data: ContentKnowledge;
+    };
+};
+
+export type DeleteV1ContentKnowledgeFactsByFactIdResponse = DeleteV1ContentKnowledgeFactsByFactIdResponses[keyof DeleteV1ContentKnowledgeFactsByFactIdResponses];
+
+export type PatchV1ContentKnowledgeFactsByFactIdData = {
+    body: {
+        brandId: string;
+        on?: boolean;
+        text?: string;
+        group?: 'product' | 'prices' | 'how' | 'customers' | 'proof' | 'company' | 'policies';
+    };
+    path: {
+        factId: string;
+    };
+    query?: never;
+    url: '/v1/content/knowledge/facts/{factId}';
+};
+
+export type PatchV1ContentKnowledgeFactsByFactIdErrors = {
+    /**
+     * Default Response
+     */
+    400: {
+        success: false;
+        message: string;
+    };
+    /**
+     * Default Response
+     */
+    401: {
+        success: false;
+        message: string;
+    };
+    /**
+     * Default Response
+     */
+    402: {
+        success: false;
+        message: string;
+    };
+    /**
+     * Default Response
+     */
+    403: {
+        success: false;
+        message: string;
+    };
+    /**
+     * Default Response
+     */
+    404: {
+        success: false;
+        message: string;
+    };
+    /**
+     * Default Response
+     */
+    409: {
+        success: false;
+        message: string;
+    };
+};
+
+export type PatchV1ContentKnowledgeFactsByFactIdError = PatchV1ContentKnowledgeFactsByFactIdErrors[keyof PatchV1ContentKnowledgeFactsByFactIdErrors];
+
+export type PatchV1ContentKnowledgeFactsByFactIdResponses = {
+    /**
+     * Default Response
+     */
+    200: {
+        success: true;
+        data: ContentKnowledge;
+    };
+};
+
+export type PatchV1ContentKnowledgeFactsByFactIdResponse = PatchV1ContentKnowledgeFactsByFactIdResponses[keyof PatchV1ContentKnowledgeFactsByFactIdResponses];
+
+export type GetV1ContentCalendarFillData = {
+    body?: never;
+    path?: never;
+    query: {
+        brandId: string;
+        month?: string;
+    };
+    url: '/v1/content/calendar/fill';
+};
+
+export type GetV1ContentCalendarFillErrors = {
+    /**
+     * Default Response
+     */
+    400: {
+        success: false;
+        message: string;
+    };
+    /**
+     * Default Response
+     */
+    401: {
+        success: false;
+        message: string;
+    };
+    /**
+     * Default Response
+     */
+    402: {
+        success: false;
+        message: string;
+    };
+    /**
+     * Default Response
+     */
+    403: {
+        success: false;
+        message: string;
+    };
+    /**
+     * Default Response
+     */
+    404: {
+        success: false;
+        message: string;
+    };
+    /**
+     * Default Response
+     */
+    409: {
+        success: false;
+        message: string;
+    };
+};
+
+export type GetV1ContentCalendarFillError = GetV1ContentCalendarFillErrors[keyof GetV1ContentCalendarFillErrors];
+
+export type GetV1ContentCalendarFillResponses = {
+    /**
+     * Default Response
+     */
+    200: {
+        success: true;
+        data: {
+            month: string;
+            /**
+             * Articles a month from the settings
+             */
+            perMonth: number;
+            have: number;
+            free: number;
+            topics: Array<{
+                id: string;
+                planId: string | null;
+                title: string;
+                type: 'guide' | 'list' | 'comparison' | 'landing';
+                keyword: string;
+                clicks: number | null;
+                /**
+                 * ISO 8601 date and time
+                 */
+                plannedFor: string;
+            }>;
+            /**
+             * Free days without a topic
+             */
+            missing: number;
+            prices: {
+                article: number;
+                search: number;
+            };
+            available: number;
+            monthly: number;
+            autoPublish: boolean;
+        };
+    };
+};
+
+export type GetV1ContentCalendarFillResponse = GetV1ContentCalendarFillResponses[keyof GetV1ContentCalendarFillResponses];
+
+export type PostV1ContentCalendarFillData = {
+    body: {
+        brandId: string;
+        month?: string;
+        topicIds?: Array<string>;
+        search?: boolean;
+    };
+    path?: never;
+    query?: never;
+    url: '/v1/content/calendar/fill';
+};
+
+export type PostV1ContentCalendarFillErrors = {
+    /**
+     * Default Response
+     */
+    400: {
+        success: false;
+        message: string;
+    };
+    /**
+     * Default Response
+     */
+    401: {
+        success: false;
+        message: string;
+    };
+    /**
+     * Default Response
+     */
+    402: {
+        success: false;
+        message: string;
+    };
+    /**
+     * Default Response
+     */
+    403: {
+        success: false;
+        message: string;
+    };
+    /**
+     * Default Response
+     */
+    404: {
+        success: false;
+        message: string;
+    };
+    /**
+     * Default Response
+     */
+    409: {
+        success: false;
+        message: string;
+    };
+};
+
+export type PostV1ContentCalendarFillError = PostV1ContentCalendarFillErrors[keyof PostV1ContentCalendarFillErrors];
+
+export type PostV1ContentCalendarFillResponses = {
+    /**
+     * Default Response
+     */
+    201: {
+        success: true;
+        data: {
+            month: string;
+            planned: Array<{
+                id: string;
+                topic: string;
+                /**
+                 * ISO 8601 date and time
+                 */
+                plannedFor: string;
+            }>;
+            /**
+             * The topic search, when it needs one
+             */
+            job: {
+                id: string;
+                brandId: string;
+                userId: string | null;
+                source: 'Dashboard' | 'API' | 'MCP' | 'Schedule';
+                kind: 'plan' | 'brief' | 'write' | 'edit' | 'cover' | 'citations' | 'voice' | 'image' | 'setup' | 'knowledge';
+                targetId: string;
+                status: 'pending' | 'running' | 'completed' | 'failed';
+                progress: string;
+                error: string | null;
+                creditsCharged: number;
+                /**
+                 * ISO 8601 date and time
+                 */
+                chargeClaimedAt: string | null;
+                result: {
+                    [key: string]: unknown;
+                } | null;
+                /**
+                 * ISO 8601 date and time
+                 */
+                startedAt: string | null;
+                /**
+                 * ISO 8601 date and time
+                 */
+                completedAt: string | null;
+                /**
+                 * ISO 8601 date and time
+                 */
+                createdAt: string;
+                /**
+                 * ISO 8601 date and time
+                 */
+                updatedAt: string;
+            } | null;
+        };
+    };
+    /**
+     * Default Response
+     */
+    202: {
+        success: true;
+        data: {
+            month: string;
+            planned: Array<{
+                id: string;
+                topic: string;
+                /**
+                 * ISO 8601 date and time
+                 */
+                plannedFor: string;
+            }>;
+            /**
+             * The topic search, when it needs one
+             */
+            job: {
+                id: string;
+                brandId: string;
+                userId: string | null;
+                source: 'Dashboard' | 'API' | 'MCP' | 'Schedule';
+                kind: 'plan' | 'brief' | 'write' | 'edit' | 'cover' | 'citations' | 'voice' | 'image' | 'setup' | 'knowledge';
+                targetId: string;
+                status: 'pending' | 'running' | 'completed' | 'failed';
+                progress: string;
+                error: string | null;
+                creditsCharged: number;
+                /**
+                 * ISO 8601 date and time
+                 */
+                chargeClaimedAt: string | null;
+                result: {
+                    [key: string]: unknown;
+                } | null;
+                /**
+                 * ISO 8601 date and time
+                 */
+                startedAt: string | null;
+                /**
+                 * ISO 8601 date and time
+                 */
+                completedAt: string | null;
+                /**
+                 * ISO 8601 date and time
+                 */
+                createdAt: string;
+                /**
+                 * ISO 8601 date and time
+                 */
+                updatedAt: string;
+            } | null;
+        };
+    };
+};
+
+export type PostV1ContentCalendarFillResponse = PostV1ContentCalendarFillResponses[keyof PostV1ContentCalendarFillResponses];
+
+export type GetV1ContentOpportunitiesData = {
+    body?: never;
+    path?: never;
+    query: {
+        brandId: string;
+    };
+    url: '/v1/content/opportunities';
+};
+
+export type GetV1ContentOpportunitiesErrors = {
+    /**
+     * Default Response
+     */
+    400: {
+        success: false;
+        message: string;
+    };
+    /**
+     * Default Response
+     */
+    401: {
+        success: false;
+        message: string;
+    };
+    /**
+     * Default Response
+     */
+    402: {
+        success: false;
+        message: string;
+    };
+    /**
+     * Default Response
+     */
+    403: {
+        success: false;
+        message: string;
+    };
+    /**
+     * Default Response
+     */
+    404: {
+        success: false;
+        message: string;
+    };
+    /**
+     * Default Response
+     */
+    409: {
+        success: false;
+        message: string;
+    };
+};
+
+export type GetV1ContentOpportunitiesError = GetV1ContentOpportunitiesErrors[keyof GetV1ContentOpportunitiesErrors];
+
+export type GetV1ContentOpportunitiesResponses = {
+    /**
+     * Default Response
+     */
+    200: {
+        success: true;
+        data: {
+            /**
+             * ISO 8601 date and time
+             */
+            checkedAt: string | null;
+            checking: boolean;
+            google: 'ok' | 'not_connected' | 'reconnect' | 'error';
+            aiAnswers: number;
+            items: Array<{
+                id: string;
+                kind: 'broken' | 'falling' | 'low_clicks' | 'nearly' | 'lost_citation' | 'ai_gap' | 'links' | 'new' | 'update';
+                action: 'new' | 'update' | 'links' | 'open';
+                title: string;
+                url: string | null;
+                type: 'guide' | 'list' | 'comparison' | 'landing';
+                keyword: string;
+                volume: number | null;
+                difficulty: number | null;
+                questions: Array<string>;
+                why: string;
+                evidence: Array<string>;
+                /**
+                 * Extra Google clicks a month, estimated
+                 */
+                clicks: number | null;
+                links: Array<string>;
+                planId: string | null;
+                older: boolean;
+            }>;
+            removed: Array<{
+                id: string;
+                planId: string | null;
+                title: string;
+                reason: string;
+            }>;
+        };
+    };
+};
+
+export type GetV1ContentOpportunitiesResponse = GetV1ContentOpportunitiesResponses[keyof GetV1ContentOpportunitiesResponses];
+
+export type PatchV1ContentOpportunitiesByIdData = {
+    body: {
+        brandId: string;
+        status: 'open' | 'removed';
+        reason?: string;
+    };
+    path: {
+        id: string;
+    };
+    query?: never;
+    url: '/v1/content/opportunities/{id}';
+};
+
+export type PatchV1ContentOpportunitiesByIdErrors = {
+    /**
+     * Default Response
+     */
+    400: {
+        success: false;
+        message: string;
+    };
+    /**
+     * Default Response
+     */
+    401: {
+        success: false;
+        message: string;
+    };
+    /**
+     * Default Response
+     */
+    402: {
+        success: false;
+        message: string;
+    };
+    /**
+     * Default Response
+     */
+    403: {
+        success: false;
+        message: string;
+    };
+    /**
+     * Default Response
+     */
+    404: {
+        success: false;
+        message: string;
+    };
+    /**
+     * Default Response
+     */
+    409: {
+        success: false;
+        message: string;
+    };
+};
+
+export type PatchV1ContentOpportunitiesByIdError = PatchV1ContentOpportunitiesByIdErrors[keyof PatchV1ContentOpportunitiesByIdErrors];
+
+export type PatchV1ContentOpportunitiesByIdResponses = {
+    /**
+     * Default Response
+     */
+    200: {
+        success: true;
+        data: {
+            id: string;
+            status: 'open' | 'removed';
+        };
+    };
+};
+
+export type PatchV1ContentOpportunitiesByIdResponse = PatchV1ContentOpportunitiesByIdResponses[keyof PatchV1ContentOpportunitiesByIdResponses];
+
+export type GetV1ContentPlansData = {
+    body?: never;
+    path?: never;
+    query: {
+        brandId: string;
+    };
+    url: '/v1/content/plans';
+};
+
+export type GetV1ContentPlansErrors = {
+    /**
+     * Default Response
+     */
+    400: {
+        success: false;
+        message: string;
+    };
+    /**
+     * Default Response
+     */
+    401: {
+        success: false;
+        message: string;
+    };
+    /**
+     * Default Response
+     */
+    402: {
+        success: false;
+        message: string;
+    };
+    /**
+     * Default Response
+     */
+    403: {
+        success: false;
+        message: string;
+    };
+    /**
+     * Default Response
+     */
+    404: {
+        success: false;
+        message: string;
+    };
+    /**
+     * Default Response
+     */
+    409: {
+        success: false;
+        message: string;
+    };
+};
+
+export type GetV1ContentPlansError = GetV1ContentPlansErrors[keyof GetV1ContentPlansErrors];
+
+export type GetV1ContentPlansResponses = {
+    /**
+     * Default Response
+     */
+    200: {
+        success: true;
+        data: Array<ContentPlan>;
+    };
+};
+
+export type GetV1ContentPlansResponse = GetV1ContentPlansResponses[keyof GetV1ContentPlansResponses];
+
+export type PostV1ContentPlansData = {
+    body: {
+        brandId: string;
+        focus?: string;
+        search?: 'alternatives' | 'versus' | 'best' | 'pricing' | 'integrations' | 'use_cases';
+    };
+    path?: never;
+    query?: never;
+    url: '/v1/content/plans';
+};
+
+export type PostV1ContentPlansErrors = {
+    /**
+     * Default Response
+     */
+    400: {
+        success: false;
+        message: string;
+    };
+    /**
+     * Default Response
+     */
+    401: {
+        success: false;
+        message: string;
+    };
+    /**
+     * Default Response
+     */
+    402: {
+        success: false;
+        message: string;
+    };
+    /**
+     * Default Response
+     */
+    403: {
+        success: false;
+        message: string;
+    };
+    /**
+     * Default Response
+     */
+    404: {
+        success: false;
+        message: string;
+    };
+    /**
+     * Default Response
+     */
+    409: {
+        success: false;
+        message: string;
+    };
+};
+
+export type PostV1ContentPlansError = PostV1ContentPlansErrors[keyof PostV1ContentPlansErrors];
+
+export type PostV1ContentPlansResponses = {
+    /**
+     * Default Response
+     */
+    202: {
+        success: true;
+        data: ContentPlan;
+    };
+};
+
+export type PostV1ContentPlansResponse = PostV1ContentPlansResponses[keyof PostV1ContentPlansResponses];
+
+export type GetV1ContentPlansByIdData = {
+    body?: never;
+    path: {
+        id: string;
+    };
+    query?: never;
+    url: '/v1/content/plans/{id}';
+};
+
+export type GetV1ContentPlansByIdErrors = {
+    /**
+     * Default Response
+     */
+    400: {
+        success: false;
+        message: string;
+    };
+    /**
+     * Default Response
+     */
+    401: {
+        success: false;
+        message: string;
+    };
+    /**
+     * Default Response
+     */
+    402: {
+        success: false;
+        message: string;
+    };
+    /**
+     * Default Response
+     */
+    403: {
+        success: false;
+        message: string;
+    };
+    /**
+     * Default Response
+     */
+    404: {
+        success: false;
+        message: string;
+    };
+    /**
+     * Default Response
+     */
+    409: {
+        success: false;
+        message: string;
+    };
+};
+
+export type GetV1ContentPlansByIdError = GetV1ContentPlansByIdErrors[keyof GetV1ContentPlansByIdErrors];
+
+export type GetV1ContentPlansByIdResponses = {
+    /**
+     * Default Response
+     */
+    200: {
+        success: true;
+        data: ContentPlan;
+    };
+};
+
+export type GetV1ContentPlansByIdResponse = GetV1ContentPlansByIdResponses[keyof GetV1ContentPlansByIdResponses];
+
+export type PatchV1ContentPlansByIdIdeasByIdeaIdData = {
+    body: {
+        status: 'suggested' | 'dismissed';
+        reason?: string;
+    };
+    path: {
+        id: string;
+    };
+    query?: never;
+    url: '/v1/content/plans/{id}/ideas/{ideaId}';
+};
+
+export type PatchV1ContentPlansByIdIdeasByIdeaIdErrors = {
+    /**
+     * Default Response
+     */
+    400: {
+        success: false;
+        message: string;
+    };
+    /**
+     * Default Response
+     */
+    401: {
+        success: false;
+        message: string;
+    };
+    /**
+     * Default Response
+     */
+    402: {
+        success: false;
+        message: string;
+    };
+    /**
+     * Default Response
+     */
+    403: {
+        success: false;
+        message: string;
+    };
+    /**
+     * Default Response
+     */
+    404: {
+        success: false;
+        message: string;
+    };
+    /**
+     * Default Response
+     */
+    409: {
+        success: false;
+        message: string;
+    };
+};
+
+export type PatchV1ContentPlansByIdIdeasByIdeaIdError = PatchV1ContentPlansByIdIdeasByIdeaIdErrors[keyof PatchV1ContentPlansByIdIdeasByIdeaIdErrors];
+
+export type PatchV1ContentPlansByIdIdeasByIdeaIdResponses = {
+    /**
+     * Default Response
+     */
+    200: {
+        success: true;
+        data: {
+            id: string;
+            brandId: string;
+            focus: string;
+            search: 'alternatives' | 'versus' | 'best' | 'pricing' | 'integrations' | 'use_cases';
+            status: 'running' | 'ready' | 'failed';
+            ideas: Array<{
+                id: string;
+                title: string;
+                action: 'new' | 'update';
+                url: string | null;
+                type: 'guide' | 'list' | 'comparison' | 'landing';
+                keyword: string;
+                /**
+                 * Google searches a month
+                 */
+                volume: number | null;
+                /**
+                 * 0 is easy, 100 is hard
+                 */
+                difficulty: number | null;
+                questions: Array<string>;
+                why: string;
+                evidence: Array<string>;
+                status: 'suggested' | 'accepted' | 'dismissed';
+                reason?: string;
+                articleId: string | null;
+            }>;
+            rejected: Array<{
+                topic: string;
+                reason: string;
+            }>;
+            research: {
+                answers: Array<{
+                    question: string;
+                    engine: string;
+                    /**
+                     * The answer names your brand
+                     */
+                    mentioned: boolean;
+                    answer: string;
+                    sources: Array<string>;
+                }>;
+                topDomains: Array<{
+                    domain: string;
+                    count: number;
+                }>;
+                namedBrands: Array<{
+                    name: string;
+                    count: number;
+                }>;
+                rankedKeywords: number;
+                sitePages: number;
+                warnings: Array<string>;
+            } | null;
+            /**
+             * ISO 8601 date and time
+             */
+            createdAt: string;
+            /**
+             * ISO 8601 date and time
+             */
+            updatedAt: string;
+        };
+    };
+};
+
+export type PatchV1ContentPlansByIdIdeasByIdeaIdResponse = PatchV1ContentPlansByIdIdeasByIdeaIdResponses[keyof PatchV1ContentPlansByIdIdeasByIdeaIdResponses];
+
+export type GetV1ContentArticlesData = {
+    body?: never;
+    path?: never;
+    query: {
+        brandId: string;
+    };
+    url: '/v1/content/articles';
+};
+
+export type GetV1ContentArticlesErrors = {
+    /**
+     * Default Response
+     */
+    400: {
+        success: false;
+        message: string;
+    };
+    /**
+     * Default Response
+     */
+    401: {
+        success: false;
+        message: string;
+    };
+    /**
+     * Default Response
+     */
+    402: {
+        success: false;
+        message: string;
+    };
+    /**
+     * Default Response
+     */
+    403: {
+        success: false;
+        message: string;
+    };
+    /**
+     * Default Response
+     */
+    404: {
+        success: false;
+        message: string;
+    };
+    /**
+     * Default Response
+     */
+    409: {
+        success: false;
+        message: string;
+    };
+};
+
+export type GetV1ContentArticlesError = GetV1ContentArticlesErrors[keyof GetV1ContentArticlesErrors];
+
+export type GetV1ContentArticlesResponses = {
+    /**
+     * Default Response
+     */
+    200: {
+        success: true;
+        data: Array<{
+            id: string;
+            brandId: string;
+            planId: string | null;
+            type: 'guide' | 'list' | 'comparison' | 'landing';
+            action: 'new' | 'update';
+            url: string | null;
+            topic: string;
+            keyword: string;
+            status: 'planned' | 'briefing' | 'brief_ready' | 'writing' | 'review' | 'approved' | 'scheduled' | 'published' | 'failed';
+            /**
+             * Started by autopilot
+             */
+            auto: boolean;
+            approval: {
+                userId: string;
+                /**
+                 * ISO 8601 date and time
+                 */
+                at: string;
+                auto?: boolean;
+            } | null;
+            schedule: {
+                /**
+                 * ISO 8601 date and time
+                 */
+                at: string;
+                targetId: string;
+                live: boolean;
+            } | null;
+            /**
+             * The day on the calendar
+             */
+            plannedFor: string | null;
+            /**
+             * When a planned article is written
+             */
+            writeAt: string | null;
+            publications: Array<{
+                id: string;
+                targetId: string;
+                kind: 'webhook' | 'wordpress' | 'github';
+                live: boolean;
+                url: string | null;
+                externalId: string | null;
+                /**
+                 * ISO 8601 date and time
+                 */
+                at: string;
+            }>;
+            error: string | null;
+            /**
+             * ISO 8601 date and time
+             */
+            createdAt: string;
+            /**
+             * ISO 8601 date and time
+             */
+            updatedAt: string;
+            content?: {
+                title: string;
+            } | null;
+        }>;
+    };
+};
+
+export type GetV1ContentArticlesResponse = GetV1ContentArticlesResponses[keyof GetV1ContentArticlesResponses];
+
+export type PostV1ContentArticlesData = {
+    body: {
+        brandId: string;
+        planId?: string;
+        ideaId?: string;
+        opportunityId?: string;
+        topic?: string;
+        type?: 'guide' | 'list' | 'comparison' | 'landing';
+        keyword?: string;
+        questions?: Array<string>;
+        notes?: string;
+        url?: string;
+        markdown?: string;
+        plannedFor?: string;
+    };
+    path?: never;
+    query?: never;
+    url: '/v1/content/articles';
+};
+
+export type PostV1ContentArticlesErrors = {
+    /**
+     * Default Response
+     */
+    400: {
+        success: false;
+        message: string;
+    };
+    /**
+     * Default Response
+     */
+    401: {
+        success: false;
+        message: string;
+    };
+    /**
+     * Default Response
+     */
+    402: {
+        success: false;
+        message: string;
+    };
+    /**
+     * Default Response
+     */
+    403: {
+        success: false;
+        message: string;
+    };
+    /**
+     * Default Response
+     */
+    404: {
+        success: false;
+        message: string;
+    };
+    /**
+     * Default Response
+     */
+    409: {
+        success: false;
+        message: string;
+    };
+};
+
+export type PostV1ContentArticlesError = PostV1ContentArticlesErrors[keyof PostV1ContentArticlesErrors];
+
+export type PostV1ContentArticlesResponses = {
+    /**
+     * Default Response
+     */
+    201: {
+        success: true;
+        data: ContentArticle;
+    };
+    /**
+     * Default Response
+     */
+    202: {
+        success: true;
+        data: ContentArticle;
+    };
+};
+
+export type PostV1ContentArticlesResponse = PostV1ContentArticlesResponses[keyof PostV1ContentArticlesResponses];
+
+export type GetV1ContentQuestionsData = {
+    body?: never;
+    path?: never;
+    query: {
+        brandId: string;
+    };
+    url: '/v1/content/questions';
+};
+
+export type GetV1ContentQuestionsErrors = {
+    /**
+     * Default Response
+     */
+    400: {
+        success: false;
+        message: string;
+    };
+    /**
+     * Default Response
+     */
+    401: {
+        success: false;
+        message: string;
+    };
+    /**
+     * Default Response
+     */
+    402: {
+        success: false;
+        message: string;
+    };
+    /**
+     * Default Response
+     */
+    403: {
+        success: false;
+        message: string;
+    };
+    /**
+     * Default Response
+     */
+    404: {
+        success: false;
+        message: string;
+    };
+    /**
+     * Default Response
+     */
+    409: {
+        success: false;
+        message: string;
+    };
+};
+
+export type GetV1ContentQuestionsError = GetV1ContentQuestionsErrors[keyof GetV1ContentQuestionsErrors];
+
+export type GetV1ContentQuestionsResponses = {
+    /**
+     * Default Response
+     */
+    200: {
+        success: true;
+        data: Array<{
+            articleId: string;
+            topic: string;
+            id: string;
+            question: string;
+        }>;
+    };
+};
+
+export type GetV1ContentQuestionsResponse = GetV1ContentQuestionsResponses[keyof GetV1ContentQuestionsResponses];
+
+export type DeleteV1ContentArticlesByIdData = {
+    body?: never;
+    path: {
+        id: string;
+    };
+    query?: never;
+    url: '/v1/content/articles/{id}';
+};
+
+export type DeleteV1ContentArticlesByIdErrors = {
+    /**
+     * Default Response
+     */
+    400: {
+        success: false;
+        message: string;
+    };
+    /**
+     * Default Response
+     */
+    401: {
+        success: false;
+        message: string;
+    };
+    /**
+     * Default Response
+     */
+    402: {
+        success: false;
+        message: string;
+    };
+    /**
+     * Default Response
+     */
+    403: {
+        success: false;
+        message: string;
+    };
+    /**
+     * Default Response
+     */
+    404: {
+        success: false;
+        message: string;
+    };
+    /**
+     * Default Response
+     */
+    409: {
+        success: false;
+        message: string;
+    };
+};
+
+export type DeleteV1ContentArticlesByIdError = DeleteV1ContentArticlesByIdErrors[keyof DeleteV1ContentArticlesByIdErrors];
+
+export type DeleteV1ContentArticlesByIdResponses = {
+    /**
+     * Default Response
+     */
+    200: {
+        success: true;
+        data: {
+            id: string;
+            deleted: boolean;
+        };
+    };
+};
+
+export type DeleteV1ContentArticlesByIdResponse = DeleteV1ContentArticlesByIdResponses[keyof DeleteV1ContentArticlesByIdResponses];
+
+export type GetV1ContentArticlesByIdData = {
+    body?: never;
+    path: {
+        id: string;
+    };
+    query?: never;
+    url: '/v1/content/articles/{id}';
+};
+
+export type GetV1ContentArticlesByIdErrors = {
+    /**
+     * Default Response
+     */
+    400: {
+        success: false;
+        message: string;
+    };
+    /**
+     * Default Response
+     */
+    401: {
+        success: false;
+        message: string;
+    };
+    /**
+     * Default Response
+     */
+    402: {
+        success: false;
+        message: string;
+    };
+    /**
+     * Default Response
+     */
+    403: {
+        success: false;
+        message: string;
+    };
+    /**
+     * Default Response
+     */
+    404: {
+        success: false;
+        message: string;
+    };
+    /**
+     * Default Response
+     */
+    409: {
+        success: false;
+        message: string;
+    };
+};
+
+export type GetV1ContentArticlesByIdError = GetV1ContentArticlesByIdErrors[keyof GetV1ContentArticlesByIdErrors];
+
+export type GetV1ContentArticlesByIdResponses = {
+    /**
+     * Default Response
+     */
+    200: {
+        success: true;
+        data: ContentArticle;
+    };
+};
+
+export type GetV1ContentArticlesByIdResponse = GetV1ContentArticlesByIdResponses[keyof GetV1ContentArticlesByIdResponses];
+
+export type PatchV1ContentArticlesByIdData = {
+    body: {
+        topic?: string;
+        type?: 'guide' | 'list' | 'comparison' | 'landing';
+        notes?: string;
+        wordTarget?: number;
+        revision?: string;
+        plannedFor?: string | null;
+        answers?: Array<{
+            id: string;
+            answer: string;
+        }>;
+        outline?: Array<{
+            heading: string;
+            points: Array<string>;
+        }>;
+        content?: {
+            title?: string;
+            metaDescription?: string;
+            slug?: string;
+            markdown?: string;
+        };
+    };
+    path: {
+        id: string;
+    };
+    query?: never;
+    url: '/v1/content/articles/{id}';
+};
+
+export type PatchV1ContentArticlesByIdErrors = {
+    /**
+     * Default Response
+     */
+    400: {
+        success: false;
+        message: string;
+    };
+    /**
+     * Default Response
+     */
+    401: {
+        success: false;
+        message: string;
+    };
+    /**
+     * Default Response
+     */
+    402: {
+        success: false;
+        message: string;
+    };
+    /**
+     * Default Response
+     */
+    403: {
+        success: false;
+        message: string;
+    };
+    /**
+     * Default Response
+     */
+    404: {
+        success: false;
+        message: string;
+    };
+    /**
+     * Default Response
+     */
+    409: {
+        success: false;
+        message: string;
+    };
+};
+
+export type PatchV1ContentArticlesByIdError = PatchV1ContentArticlesByIdErrors[keyof PatchV1ContentArticlesByIdErrors];
+
+export type PatchV1ContentArticlesByIdResponses = {
+    /**
+     * Default Response
+     */
+    200: {
+        success: true;
+        data: ContentArticle;
+    };
+};
+
+export type PatchV1ContentArticlesByIdResponse = PatchV1ContentArticlesByIdResponses[keyof PatchV1ContentArticlesByIdResponses];
+
+export type PostV1ContentArticlesByIdBriefData = {
+    body?: never;
+    path: {
+        id: string;
+    };
+    query?: never;
+    url: '/v1/content/articles/{id}/brief';
+};
+
+export type PostV1ContentArticlesByIdBriefErrors = {
+    /**
+     * Default Response
+     */
+    400: {
+        success: false;
+        message: string;
+    };
+    /**
+     * Default Response
+     */
+    401: {
+        success: false;
+        message: string;
+    };
+    /**
+     * Default Response
+     */
+    402: {
+        success: false;
+        message: string;
+    };
+    /**
+     * Default Response
+     */
+    403: {
+        success: false;
+        message: string;
+    };
+    /**
+     * Default Response
+     */
+    404: {
+        success: false;
+        message: string;
+    };
+    /**
+     * Default Response
+     */
+    409: {
+        success: false;
+        message: string;
+    };
+};
+
+export type PostV1ContentArticlesByIdBriefError = PostV1ContentArticlesByIdBriefErrors[keyof PostV1ContentArticlesByIdBriefErrors];
+
+export type PostV1ContentArticlesByIdBriefResponses = {
+    /**
+     * Default Response
+     */
+    202: {
+        success: true;
+        data: ContentArticle;
+    };
+};
+
+export type PostV1ContentArticlesByIdBriefResponse = PostV1ContentArticlesByIdBriefResponses[keyof PostV1ContentArticlesByIdBriefResponses];
+
+export type PostV1ContentArticlesByIdWriteData = {
+    body?: never;
+    path: {
+        id: string;
+    };
+    query?: never;
+    url: '/v1/content/articles/{id}/write';
+};
+
+export type PostV1ContentArticlesByIdWriteErrors = {
+    /**
+     * Default Response
+     */
+    400: {
+        success: false;
+        message: string;
+    };
+    /**
+     * Default Response
+     */
+    401: {
+        success: false;
+        message: string;
+    };
+    /**
+     * Default Response
+     */
+    402: {
+        success: false;
+        message: string;
+    };
+    /**
+     * Default Response
+     */
+    403: {
+        success: false;
+        message: string;
+    };
+    /**
+     * Default Response
+     */
+    404: {
+        success: false;
+        message: string;
+    };
+    /**
+     * Default Response
+     */
+    409: {
+        success: false;
+        message: string;
+    };
+};
+
+export type PostV1ContentArticlesByIdWriteError = PostV1ContentArticlesByIdWriteErrors[keyof PostV1ContentArticlesByIdWriteErrors];
+
+export type PostV1ContentArticlesByIdWriteResponses = {
+    /**
+     * Default Response
+     */
+    202: {
+        success: true;
+        data: ContentArticle;
+    };
+};
+
+export type PostV1ContentArticlesByIdWriteResponse = PostV1ContentArticlesByIdWriteResponses[keyof PostV1ContentArticlesByIdWriteResponses];
+
+export type PostV1ContentArticlesByIdEditData = {
+    body: {
+        instruction: string;
+        section?: string;
+        selection?: string;
+        review?: boolean;
+    };
+    path: {
+        id: string;
+    };
+    query?: never;
+    url: '/v1/content/articles/{id}/edit';
+};
+
+export type PostV1ContentArticlesByIdEditErrors = {
+    /**
+     * Default Response
+     */
+    400: {
+        success: false;
+        message: string;
+    };
+    /**
+     * Default Response
+     */
+    401: {
+        success: false;
+        message: string;
+    };
+    /**
+     * Default Response
+     */
+    402: {
+        success: false;
+        message: string;
+    };
+    /**
+     * Default Response
+     */
+    403: {
+        success: false;
+        message: string;
+    };
+    /**
+     * Default Response
+     */
+    404: {
+        success: false;
+        message: string;
+    };
+    /**
+     * Default Response
+     */
+    409: {
+        success: false;
+        message: string;
+    };
+};
+
+export type PostV1ContentArticlesByIdEditError = PostV1ContentArticlesByIdEditErrors[keyof PostV1ContentArticlesByIdEditErrors];
+
+export type PostV1ContentArticlesByIdEditResponses = {
+    /**
+     * Default Response
+     */
+    202: {
+        success: true;
+        data: ContentArticle;
+    };
+};
+
+export type PostV1ContentArticlesByIdEditResponse = PostV1ContentArticlesByIdEditResponses[keyof PostV1ContentArticlesByIdEditResponses];
+
+export type PostV1ContentArticlesByIdProposalData = {
+    body: {
+        proposalId: string;
+        accept: Array<number>;
+    };
+    path: {
+        id: string;
+    };
+    query?: never;
+    url: '/v1/content/articles/{id}/proposal';
+};
+
+export type PostV1ContentArticlesByIdProposalErrors = {
+    /**
+     * Default Response
+     */
+    400: {
+        success: false;
+        message: string;
+    };
+    /**
+     * Default Response
+     */
+    401: {
+        success: false;
+        message: string;
+    };
+    /**
+     * Default Response
+     */
+    402: {
+        success: false;
+        message: string;
+    };
+    /**
+     * Default Response
+     */
+    403: {
+        success: false;
+        message: string;
+    };
+    /**
+     * Default Response
+     */
+    404: {
+        success: false;
+        message: string;
+    };
+    /**
+     * Default Response
+     */
+    409: {
+        success: false;
+        message: string;
+    };
+};
+
+export type PostV1ContentArticlesByIdProposalError = PostV1ContentArticlesByIdProposalErrors[keyof PostV1ContentArticlesByIdProposalErrors];
+
+export type PostV1ContentArticlesByIdProposalResponses = {
+    /**
+     * Default Response
+     */
+    200: {
+        success: true;
+        data: ContentArticle;
+    };
+};
+
+export type PostV1ContentArticlesByIdProposalResponse = PostV1ContentArticlesByIdProposalResponses[keyof PostV1ContentArticlesByIdProposalResponses];
+
+export type PostV1ContentArticlesByIdImagesData = {
+    body: {
+        instruction: string;
+        from?: string;
+    };
+    path: {
+        id: string;
+    };
+    query?: never;
+    url: '/v1/content/articles/{id}/images';
+};
+
+export type PostV1ContentArticlesByIdImagesErrors = {
+    /**
+     * Default Response
+     */
+    400: {
+        success: false;
+        message: string;
+    };
+    /**
+     * Default Response
+     */
+    401: {
+        success: false;
+        message: string;
+    };
+    /**
+     * Default Response
+     */
+    402: {
+        success: false;
+        message: string;
+    };
+    /**
+     * Default Response
+     */
+    403: {
+        success: false;
+        message: string;
+    };
+    /**
+     * Default Response
+     */
+    404: {
+        success: false;
+        message: string;
+    };
+    /**
+     * Default Response
+     */
+    409: {
+        success: false;
+        message: string;
+    };
+};
+
+export type PostV1ContentArticlesByIdImagesError = PostV1ContentArticlesByIdImagesErrors[keyof PostV1ContentArticlesByIdImagesErrors];
+
+export type PostV1ContentArticlesByIdImagesResponses = {
+    /**
+     * Default Response
+     */
+    202: {
+        success: true;
+        data: ContentArticle;
+    };
+};
+
+export type PostV1ContentArticlesByIdImagesResponse = PostV1ContentArticlesByIdImagesResponses[keyof PostV1ContentArticlesByIdImagesResponses];
+
+export type PostV1ContentArticlesByIdImagesUploadData = {
+    body: {
+        data: string;
+        alt?: string;
+    };
+    path: {
+        id: string;
+    };
+    query?: never;
+    url: '/v1/content/articles/{id}/images/upload';
+};
+
+export type PostV1ContentArticlesByIdImagesUploadErrors = {
+    /**
+     * Default Response
+     */
+    400: {
+        success: false;
+        message: string;
+    };
+    /**
+     * Default Response
+     */
+    401: {
+        success: false;
+        message: string;
+    };
+    /**
+     * Default Response
+     */
+    402: {
+        success: false;
+        message: string;
+    };
+    /**
+     * Default Response
+     */
+    403: {
+        success: false;
+        message: string;
+    };
+    /**
+     * Default Response
+     */
+    404: {
+        success: false;
+        message: string;
+    };
+    /**
+     * Default Response
+     */
+    409: {
+        success: false;
+        message: string;
+    };
+};
+
+export type PostV1ContentArticlesByIdImagesUploadError = PostV1ContentArticlesByIdImagesUploadErrors[keyof PostV1ContentArticlesByIdImagesUploadErrors];
+
+export type PostV1ContentArticlesByIdImagesUploadResponses = {
+    /**
+     * Default Response
+     */
+    201: {
+        success: true;
+        data: {
+            token: string;
+            alt: string;
+            url: string;
+            /**
+             * ISO 8601 date and time
+             */
+            at: string;
+            page?: string;
+        };
+    };
+};
+
+export type PostV1ContentArticlesByIdImagesUploadResponse = PostV1ContentArticlesByIdImagesUploadResponses[keyof PostV1ContentArticlesByIdImagesUploadResponses];
+
+export type PostV1ContentArticlesByIdCoverData = {
+    body: {
+        instruction?: string;
+        change?: boolean;
+    };
+    path: {
+        id: string;
+    };
+    query?: never;
+    url: '/v1/content/articles/{id}/cover';
+};
+
+export type PostV1ContentArticlesByIdCoverErrors = {
+    /**
+     * Default Response
+     */
+    400: {
+        success: false;
+        message: string;
+    };
+    /**
+     * Default Response
+     */
+    401: {
+        success: false;
+        message: string;
+    };
+    /**
+     * Default Response
+     */
+    402: {
+        success: false;
+        message: string;
+    };
+    /**
+     * Default Response
+     */
+    403: {
+        success: false;
+        message: string;
+    };
+    /**
+     * Default Response
+     */
+    404: {
+        success: false;
+        message: string;
+    };
+    /**
+     * Default Response
+     */
+    409: {
+        success: false;
+        message: string;
+    };
+};
+
+export type PostV1ContentArticlesByIdCoverError = PostV1ContentArticlesByIdCoverErrors[keyof PostV1ContentArticlesByIdCoverErrors];
+
+export type PostV1ContentArticlesByIdCoverResponses = {
+    /**
+     * Default Response
+     */
+    202: {
+        success: true;
+        data: ContentArticle;
+    };
+};
+
+export type PostV1ContentArticlesByIdCoverResponse = PostV1ContentArticlesByIdCoverResponses[keyof PostV1ContentArticlesByIdCoverResponses];
+
+export type PostV1ContentArticlesByIdSelectData = {
+    body: {
+        draftId: string;
+    };
+    path: {
+        id: string;
+    };
+    query?: never;
+    url: '/v1/content/articles/{id}/select';
+};
+
+export type PostV1ContentArticlesByIdSelectErrors = {
+    /**
+     * Default Response
+     */
+    400: {
+        success: false;
+        message: string;
+    };
+    /**
+     * Default Response
+     */
+    401: {
+        success: false;
+        message: string;
+    };
+    /**
+     * Default Response
+     */
+    402: {
+        success: false;
+        message: string;
+    };
+    /**
+     * Default Response
+     */
+    403: {
+        success: false;
+        message: string;
+    };
+    /**
+     * Default Response
+     */
+    404: {
+        success: false;
+        message: string;
+    };
+    /**
+     * Default Response
+     */
+    409: {
+        success: false;
+        message: string;
+    };
+};
+
+export type PostV1ContentArticlesByIdSelectError = PostV1ContentArticlesByIdSelectErrors[keyof PostV1ContentArticlesByIdSelectErrors];
+
+export type PostV1ContentArticlesByIdSelectResponses = {
+    /**
+     * Default Response
+     */
+    200: {
+        success: true;
+        data: ContentArticle;
+    };
+};
+
+export type PostV1ContentArticlesByIdSelectResponse = PostV1ContentArticlesByIdSelectResponses[keyof PostV1ContentArticlesByIdSelectResponses];
+
+export type PostV1ContentArticlesByIdRestoreData = {
+    body: {
+        versionId: string;
+    };
+    path: {
+        id: string;
+    };
+    query?: never;
+    url: '/v1/content/articles/{id}/restore';
+};
+
+export type PostV1ContentArticlesByIdRestoreErrors = {
+    /**
+     * Default Response
+     */
+    400: {
+        success: false;
+        message: string;
+    };
+    /**
+     * Default Response
+     */
+    401: {
+        success: false;
+        message: string;
+    };
+    /**
+     * Default Response
+     */
+    402: {
+        success: false;
+        message: string;
+    };
+    /**
+     * Default Response
+     */
+    403: {
+        success: false;
+        message: string;
+    };
+    /**
+     * Default Response
+     */
+    404: {
+        success: false;
+        message: string;
+    };
+    /**
+     * Default Response
+     */
+    409: {
+        success: false;
+        message: string;
+    };
+};
+
+export type PostV1ContentArticlesByIdRestoreError = PostV1ContentArticlesByIdRestoreErrors[keyof PostV1ContentArticlesByIdRestoreErrors];
+
+export type PostV1ContentArticlesByIdRestoreResponses = {
+    /**
+     * Default Response
+     */
+    200: {
+        success: true;
+        data: ContentArticle;
+    };
+};
+
+export type PostV1ContentArticlesByIdRestoreResponse = PostV1ContentArticlesByIdRestoreResponses[keyof PostV1ContentArticlesByIdRestoreResponses];
+
+export type PostV1ContentArticlesByIdPublishData = {
+    body: {
+        targetId: string;
+        live?: boolean;
+        overwrite?: boolean;
+    };
+    path: {
+        id: string;
+    };
+    query?: never;
+    url: '/v1/content/articles/{id}/publish';
+};
+
+export type PostV1ContentArticlesByIdPublishErrors = {
+    /**
+     * Default Response
+     */
+    400: {
+        success: false;
+        message: string;
+    };
+    /**
+     * Default Response
+     */
+    401: {
+        success: false;
+        message: string;
+    };
+    /**
+     * Default Response
+     */
+    402: {
+        success: false;
+        message: string;
+    };
+    /**
+     * Default Response
+     */
+    403: {
+        success: false;
+        message: string;
+    };
+    /**
+     * Default Response
+     */
+    404: {
+        success: false;
+        message: string;
+    };
+    /**
+     * Default Response
+     */
+    409: {
+        success: false;
+        message: string;
+    };
+};
+
+export type PostV1ContentArticlesByIdPublishError = PostV1ContentArticlesByIdPublishErrors[keyof PostV1ContentArticlesByIdPublishErrors];
+
+export type PostV1ContentArticlesByIdPublishResponses = {
+    /**
+     * Default Response
+     */
+    200: {
+        success: true;
+        data: {
+            note: string;
+            article: {
+                id: string;
+                brandId: string;
+                planId: string | null;
+                type: 'guide' | 'list' | 'comparison' | 'landing';
+                action: 'new' | 'update';
+                url: string | null;
+                topic: string;
+                keyword: string;
+                status: 'planned' | 'briefing' | 'brief_ready' | 'writing' | 'review' | 'approved' | 'scheduled' | 'published' | 'failed';
+                /**
+                 * Started by autopilot
+                 */
+                auto: boolean;
+                approval: {
+                    userId: string;
+                    /**
+                     * ISO 8601 date and time
+                     */
+                    at: string;
+                    auto?: boolean;
+                } | null;
+                schedule: {
+                    /**
+                     * ISO 8601 date and time
+                     */
+                    at: string;
+                    targetId: string;
+                    live: boolean;
+                } | null;
+                /**
+                 * The day on the calendar
+                 */
+                plannedFor: string | null;
+                /**
+                 * When a planned article is written
+                 */
+                writeAt: string | null;
+                publications: Array<{
+                    id: string;
+                    targetId: string;
+                    kind: 'webhook' | 'wordpress' | 'github';
+                    live: boolean;
+                    url: string | null;
+                    externalId: string | null;
+                    /**
+                     * ISO 8601 date and time
+                     */
+                    at: string;
+                }>;
+                error: string | null;
+                /**
+                 * ISO 8601 date and time
+                 */
+                createdAt: string;
+                /**
+                 * ISO 8601 date and time
+                 */
+                updatedAt: string;
+                ideaId: string | null;
+                questions: Array<string>;
+                notes: string;
+                source: 'API' | 'MCP';
+                brief: {
+                    angle: string;
+                    gap: string;
+                    audience: string;
+                    wordTarget: number;
+                    outline: Array<{
+                        heading: string;
+                        points: Array<string>;
+                    }>;
+                    /**
+                     * Answer these for a better article
+                     */
+                    questions: Array<{
+                        id: string;
+                        question: string;
+                        answer: string;
+                    }>;
+                    sources: Array<{
+                        url: string;
+                        title: string;
+                        facts: Array<string>;
+                        official?: string;
+                    }>;
+                    internalLinks: Array<{
+                        url: string;
+                        title: string;
+                    }>;
+                    linkFrom: Array<string>;
+                    serp: Array<{
+                        position: number;
+                        url: string;
+                        title: string;
+                    }>;
+                    answers: Array<{
+                        question: string;
+                        engine: string;
+                        /**
+                         * The answer names your brand
+                         */
+                        mentioned: boolean;
+                        answer: string;
+                        sources: Array<string>;
+                    }>;
+                    warnings: Array<string>;
+                    products?: Array<{
+                        name: string;
+                        domain: string;
+                    }>;
+                } | null;
+                original: {
+                    title: string;
+                    metaDescription: string;
+                    slug: string;
+                    markdown: string;
+                } | null;
+                /**
+                 * ISO 8601 date and time
+                 */
+                originalAt: string | null;
+                content: {
+                    title: string;
+                    metaDescription: string;
+                    slug: string;
+                    markdown: string;
+                } | null;
+                checks: Array<{
+                    level: 'blocker' | 'warning';
+                    code: string;
+                    message: string;
+                }>;
+                /**
+                 * Sentences without a source. Check them before you publish.
+                 */
+                unsupported: Array<{
+                    text: string;
+                    reason: string;
+                    personal?: boolean;
+                }>;
+                drafts: Array<{
+                    id: string;
+                    title: string;
+                    metaDescription: string;
+                    slug: string;
+                    markdown: string;
+                    words: number;
+                    checks: Array<{
+                        level: 'blocker' | 'warning';
+                        code: string;
+                        message: string;
+                    }>;
+                    unsupported: Array<{
+                        text: string;
+                        reason: string;
+                        personal?: boolean;
+                    }>;
+                    scores: {
+                        total: number;
+                        usefulness: number;
+                        accuracy: number;
+                        originality: number;
+                        clarity: number;
+                        voice?: number;
+                    } | null;
+                    judgeNotes: Array<string>;
+                    /**
+                     * ISO 8601 date and time
+                     */
+                    createdAt: string;
+                }>;
+                selectedDraftId: string | null;
+                versions: Array<{
+                    id: string;
+                    title: string;
+                    metaDescription: string;
+                    slug: string;
+                    markdown: string;
+                    /**
+                     * ISO 8601 date and time
+                     */
+                    at: string;
+                    note: string;
+                    unsupported?: Array<{
+                        text: string;
+                        reason: string;
+                        personal?: boolean;
+                    }>;
+                }>;
+                cover: {
+                    token: string;
+                    alt: string;
+                    url: string;
+                } | null;
+                coverCount: number;
+                images: Array<{
+                    token: string;
+                    alt: string;
+                    url: string;
+                    /**
+                     * ISO 8601 date and time
+                     */
+                    at: string;
+                    page?: string;
+                }>;
+                editCount: number;
+                chat: Array<{
+                    id: string;
+                    from: 'you' | 'ai';
+                    text: string;
+                    about?: string;
+                    proposalId?: string;
+                    result?: {
+                        used: number;
+                        of: number;
+                    };
+                    failed?: boolean;
+                    /**
+                     * ISO 8601 date and time
+                     */
+                    at: string;
+                }>;
+                /**
+                 * Suggested changes that wait for you
+                 */
+                proposal: {
+                    id: string;
+                    instruction: string;
+                    /**
+                     * ISO 8601 date and time
+                     */
+                    at: string;
+                    parts: Array<{
+                        change: null;
+                        html: string;
+                    } | {
+                        change: number;
+                        before: string;
+                        after: string;
+                    }>;
+                } | null;
+                /**
+                 * ISO 8601 date and time
+                 */
+                publishing: string | null;
+                revision: string;
+                words: number;
+                html: string;
+                sections: Array<string>;
+                /**
+                 * The newest work on this article
+                 */
+                job: {
+                    id: string;
+                    brandId: string;
+                    userId: string | null;
+                    source: 'Dashboard' | 'API' | 'MCP' | 'Schedule';
+                    kind: 'plan' | 'brief' | 'write' | 'edit' | 'cover' | 'citations' | 'voice' | 'image' | 'setup' | 'knowledge';
+                    targetId: string;
+                    status: 'pending' | 'running' | 'completed' | 'failed';
+                    progress: string;
+                    error: string | null;
+                    creditsCharged: number;
+                    /**
+                     * ISO 8601 date and time
+                     */
+                    chargeClaimedAt: string | null;
+                    result: {
+                        [key: string]: unknown;
+                    } | null;
+                    /**
+                     * ISO 8601 date and time
+                     */
+                    startedAt: string | null;
+                    /**
+                     * ISO 8601 date and time
+                     */
+                    completedAt: string | null;
+                    /**
+                     * ISO 8601 date and time
+                     */
+                    createdAt: string;
+                    /**
+                     * ISO 8601 date and time
+                     */
+                    updatedAt: string;
+                } | null;
+                /**
+                 * Credits for the next one of each. 0 is free.
+                 */
+                prices: {
+                    write: number;
+                    edit: number;
+                    cover: number;
+                    image: number;
+                };
+            };
+        };
+    };
+};
+
+export type PostV1ContentArticlesByIdPublishResponse = PostV1ContentArticlesByIdPublishResponses[keyof PostV1ContentArticlesByIdPublishResponses];
+
+export type DeleteV1ContentArticlesByIdScheduleData = {
+    body?: never;
+    path: {
+        id: string;
+    };
+    query?: never;
+    url: '/v1/content/articles/{id}/schedule';
+};
+
+export type DeleteV1ContentArticlesByIdScheduleErrors = {
+    /**
+     * Default Response
+     */
+    400: {
+        success: false;
+        message: string;
+    };
+    /**
+     * Default Response
+     */
+    401: {
+        success: false;
+        message: string;
+    };
+    /**
+     * Default Response
+     */
+    402: {
+        success: false;
+        message: string;
+    };
+    /**
+     * Default Response
+     */
+    403: {
+        success: false;
+        message: string;
+    };
+    /**
+     * Default Response
+     */
+    404: {
+        success: false;
+        message: string;
+    };
+    /**
+     * Default Response
+     */
+    409: {
+        success: false;
+        message: string;
+    };
+};
+
+export type DeleteV1ContentArticlesByIdScheduleError = DeleteV1ContentArticlesByIdScheduleErrors[keyof DeleteV1ContentArticlesByIdScheduleErrors];
+
+export type DeleteV1ContentArticlesByIdScheduleResponses = {
+    /**
+     * Default Response
+     */
+    200: {
+        success: true;
+        data: ContentArticle;
+    };
+};
+
+export type DeleteV1ContentArticlesByIdScheduleResponse = DeleteV1ContentArticlesByIdScheduleResponses[keyof DeleteV1ContentArticlesByIdScheduleResponses];
+
+export type PostV1ContentArticlesByIdScheduleData = {
+    body: {
+        at: string;
+        targetId: string;
+        live?: boolean;
+    };
+    path: {
+        id: string;
+    };
+    query?: never;
+    url: '/v1/content/articles/{id}/schedule';
+};
+
+export type PostV1ContentArticlesByIdScheduleErrors = {
+    /**
+     * Default Response
+     */
+    400: {
+        success: false;
+        message: string;
+    };
+    /**
+     * Default Response
+     */
+    401: {
+        success: false;
+        message: string;
+    };
+    /**
+     * Default Response
+     */
+    402: {
+        success: false;
+        message: string;
+    };
+    /**
+     * Default Response
+     */
+    403: {
+        success: false;
+        message: string;
+    };
+    /**
+     * Default Response
+     */
+    404: {
+        success: false;
+        message: string;
+    };
+    /**
+     * Default Response
+     */
+    409: {
+        success: false;
+        message: string;
+    };
+};
+
+export type PostV1ContentArticlesByIdScheduleError = PostV1ContentArticlesByIdScheduleErrors[keyof PostV1ContentArticlesByIdScheduleErrors];
+
+export type PostV1ContentArticlesByIdScheduleResponses = {
+    /**
+     * Default Response
+     */
+    200: {
+        success: true;
+        data: ContentArticle;
+    };
+};
+
+export type PostV1ContentArticlesByIdScheduleResponse = PostV1ContentArticlesByIdScheduleResponses[keyof PostV1ContentArticlesByIdScheduleResponses];
+
+export type PostV1ContentArticlesByIdLiveData = {
+    body: {
+        url: string;
+    };
+    path: {
+        id: string;
+    };
+    query?: never;
+    url: '/v1/content/articles/{id}/live';
+};
+
+export type PostV1ContentArticlesByIdLiveErrors = {
+    /**
+     * Default Response
+     */
+    400: {
+        success: false;
+        message: string;
+    };
+    /**
+     * Default Response
+     */
+    401: {
+        success: false;
+        message: string;
+    };
+    /**
+     * Default Response
+     */
+    402: {
+        success: false;
+        message: string;
+    };
+    /**
+     * Default Response
+     */
+    403: {
+        success: false;
+        message: string;
+    };
+    /**
+     * Default Response
+     */
+    404: {
+        success: false;
+        message: string;
+    };
+    /**
+     * Default Response
+     */
+    409: {
+        success: false;
+        message: string;
+    };
+};
+
+export type PostV1ContentArticlesByIdLiveError = PostV1ContentArticlesByIdLiveErrors[keyof PostV1ContentArticlesByIdLiveErrors];
+
+export type PostV1ContentArticlesByIdLiveResponses = {
+    /**
+     * Default Response
+     */
+    200: {
+        success: true;
+        data: ContentArticle;
+    };
+};
+
+export type PostV1ContentArticlesByIdLiveResponse = PostV1ContentArticlesByIdLiveResponses[keyof PostV1ContentArticlesByIdLiveResponses];
+
+export type GetV1ContentArticlesByIdExportData = {
+    body?: never;
+    path: {
+        id: string;
+    };
+    query?: {
+        format?: 'md' | 'mdx' | 'html';
+    };
+    url: '/v1/content/articles/{id}/export';
+};
+
+export type GetV1ContentArticlesByIdExportErrors = {
+    /**
+     * Default Response
+     */
+    400: {
+        success: false;
+        message: string;
+    };
+    /**
+     * Default Response
+     */
+    401: {
+        success: false;
+        message: string;
+    };
+    /**
+     * Default Response
+     */
+    402: {
+        success: false;
+        message: string;
+    };
+    /**
+     * Default Response
+     */
+    403: {
+        success: false;
+        message: string;
+    };
+    /**
+     * Default Response
+     */
+    404: {
+        success: false;
+        message: string;
+    };
+    /**
+     * Default Response
+     */
+    409: {
+        success: false;
+        message: string;
+    };
+};
+
+export type GetV1ContentArticlesByIdExportError = GetV1ContentArticlesByIdExportErrors[keyof GetV1ContentArticlesByIdExportErrors];
+
+export type GetV1ContentArticlesByIdExportResponses = {
+    /**
+     * Default Response
+     */
+    200: {
+        success: true;
+        data: {
+            filename: string;
+            content: string;
+        };
+    };
+};
+
+export type GetV1ContentArticlesByIdExportResponse = GetV1ContentArticlesByIdExportResponses[keyof GetV1ContentArticlesByIdExportResponses];
+
+export type GetV1ContentTargetsData = {
+    body?: never;
+    path?: never;
+    query: {
+        brandId: string;
+    };
+    url: '/v1/content/targets';
+};
+
+export type GetV1ContentTargetsErrors = {
+    /**
+     * Default Response
+     */
+    400: {
+        success: false;
+        message: string;
+    };
+    /**
+     * Default Response
+     */
+    401: {
+        success: false;
+        message: string;
+    };
+    /**
+     * Default Response
+     */
+    402: {
+        success: false;
+        message: string;
+    };
+    /**
+     * Default Response
+     */
+    403: {
+        success: false;
+        message: string;
+    };
+    /**
+     * Default Response
+     */
+    404: {
+        success: false;
+        message: string;
+    };
+    /**
+     * Default Response
+     */
+    409: {
+        success: false;
+        message: string;
+    };
+};
+
+export type GetV1ContentTargetsError = GetV1ContentTargetsErrors[keyof GetV1ContentTargetsErrors];
+
+export type GetV1ContentTargetsResponses = {
+    /**
+     * Default Response
+     */
+    200: {
+        success: true;
+        data: Array<{
+            id: string;
+            brandId: string;
+            kind: 'webhook' | 'wordpress' | 'github';
+            name: string;
+            config: {
+                [key: string]: string;
+            };
+            lastTest: {
+                ok: boolean;
+                message: string;
+                /**
+                 * ISO 8601 date and time
+                 */
+                at: string;
+            } | null;
+            /**
+             * ISO 8601 date and time
+             */
+            createdAt: string;
+            /**
+             * ISO 8601 date and time
+             */
+            updatedAt: string;
+        }>;
+    };
+};
+
+export type GetV1ContentTargetsResponse = GetV1ContentTargetsResponses[keyof GetV1ContentTargetsResponses];
+
+export type GetV1ContentPagesData = {
+    body?: never;
+    path?: never;
+    query: {
+        brandId: string;
+    };
+    url: '/v1/content/pages';
+};
+
+export type GetV1ContentPagesErrors = {
+    /**
+     * Default Response
+     */
+    400: {
+        success: false;
+        message: string;
+    };
+    /**
+     * Default Response
+     */
+    401: {
+        success: false;
+        message: string;
+    };
+    /**
+     * Default Response
+     */
+    402: {
+        success: false;
+        message: string;
+    };
+    /**
+     * Default Response
+     */
+    403: {
+        success: false;
+        message: string;
+    };
+    /**
+     * Default Response
+     */
+    404: {
+        success: false;
+        message: string;
+    };
+    /**
+     * Default Response
+     */
+    409: {
+        success: false;
+        message: string;
+    };
+};
+
+export type GetV1ContentPagesError = GetV1ContentPagesErrors[keyof GetV1ContentPagesErrors];
+
+export type GetV1ContentPagesResponses = {
+    /**
+     * Default Response
+     */
+    200: {
+        success: true;
+        data: Array<WatchedPage>;
+    };
+};
+
+export type GetV1ContentPagesResponse = GetV1ContentPagesResponses[keyof GetV1ContentPagesResponses];
+
+export type PostV1ContentPagesData = {
+    body: {
+        brandId: string;
+        url: string;
+        questions?: Array<string>;
+        checkEveryDays?: 0 | 7 | 14 | 30;
+    };
+    path?: never;
+    query?: never;
+    url: '/v1/content/pages';
+};
+
+export type PostV1ContentPagesErrors = {
+    /**
+     * Default Response
+     */
+    400: {
+        success: false;
+        message: string;
+    };
+    /**
+     * Default Response
+     */
+    401: {
+        success: false;
+        message: string;
+    };
+    /**
+     * Default Response
+     */
+    402: {
+        success: false;
+        message: string;
+    };
+    /**
+     * Default Response
+     */
+    403: {
+        success: false;
+        message: string;
+    };
+    /**
+     * Default Response
+     */
+    404: {
+        success: false;
+        message: string;
+    };
+    /**
+     * Default Response
+     */
+    409: {
+        success: false;
+        message: string;
+    };
+};
+
+export type PostV1ContentPagesError = PostV1ContentPagesErrors[keyof PostV1ContentPagesErrors];
+
+export type PostV1ContentPagesResponses = {
+    /**
+     * Default Response
+     */
+    201: {
+        success: true;
+        data: WatchedPage;
+    };
+};
+
+export type PostV1ContentPagesResponse = PostV1ContentPagesResponses[keyof PostV1ContentPagesResponses];
+
+export type DeleteV1ContentPagesByIdData = {
+    body?: never;
+    path: {
+        id: string;
+    };
+    query?: never;
+    url: '/v1/content/pages/{id}';
+};
+
+export type DeleteV1ContentPagesByIdErrors = {
+    /**
+     * Default Response
+     */
+    400: {
+        success: false;
+        message: string;
+    };
+    /**
+     * Default Response
+     */
+    401: {
+        success: false;
+        message: string;
+    };
+    /**
+     * Default Response
+     */
+    402: {
+        success: false;
+        message: string;
+    };
+    /**
+     * Default Response
+     */
+    403: {
+        success: false;
+        message: string;
+    };
+    /**
+     * Default Response
+     */
+    404: {
+        success: false;
+        message: string;
+    };
+    /**
+     * Default Response
+     */
+    409: {
+        success: false;
+        message: string;
+    };
+};
+
+export type DeleteV1ContentPagesByIdError = DeleteV1ContentPagesByIdErrors[keyof DeleteV1ContentPagesByIdErrors];
+
+export type DeleteV1ContentPagesByIdResponses = {
+    /**
+     * Default Response
+     */
+    200: {
+        success: true;
+        data: {
+            id: string;
+            deleted: boolean;
+        };
+    };
+};
+
+export type DeleteV1ContentPagesByIdResponse = DeleteV1ContentPagesByIdResponses[keyof DeleteV1ContentPagesByIdResponses];
+
+export type GetV1ContentPagesByIdData = {
+    body?: never;
+    path: {
+        id: string;
+    };
+    query?: never;
+    url: '/v1/content/pages/{id}';
+};
+
+export type GetV1ContentPagesByIdErrors = {
+    /**
+     * Default Response
+     */
+    400: {
+        success: false;
+        message: string;
+    };
+    /**
+     * Default Response
+     */
+    401: {
+        success: false;
+        message: string;
+    };
+    /**
+     * Default Response
+     */
+    402: {
+        success: false;
+        message: string;
+    };
+    /**
+     * Default Response
+     */
+    403: {
+        success: false;
+        message: string;
+    };
+    /**
+     * Default Response
+     */
+    404: {
+        success: false;
+        message: string;
+    };
+    /**
+     * Default Response
+     */
+    409: {
+        success: false;
+        message: string;
+    };
+};
+
+export type GetV1ContentPagesByIdError = GetV1ContentPagesByIdErrors[keyof GetV1ContentPagesByIdErrors];
+
+export type GetV1ContentPagesByIdResponses = {
+    /**
+     * Default Response
+     */
+    200: {
+        success: true;
+        data: WatchedPage;
+    };
+};
+
+export type GetV1ContentPagesByIdResponse = GetV1ContentPagesByIdResponses[keyof GetV1ContentPagesByIdResponses];
+
+export type PatchV1ContentPagesByIdData = {
+    body: {
+        questions?: Array<string>;
+        checkEveryDays?: 0 | 7 | 14 | 30;
+    };
+    path: {
+        id: string;
+    };
+    query?: never;
+    url: '/v1/content/pages/{id}';
+};
+
+export type PatchV1ContentPagesByIdErrors = {
+    /**
+     * Default Response
+     */
+    400: {
+        success: false;
+        message: string;
+    };
+    /**
+     * Default Response
+     */
+    401: {
+        success: false;
+        message: string;
+    };
+    /**
+     * Default Response
+     */
+    402: {
+        success: false;
+        message: string;
+    };
+    /**
+     * Default Response
+     */
+    403: {
+        success: false;
+        message: string;
+    };
+    /**
+     * Default Response
+     */
+    404: {
+        success: false;
+        message: string;
+    };
+    /**
+     * Default Response
+     */
+    409: {
+        success: false;
+        message: string;
+    };
+};
+
+export type PatchV1ContentPagesByIdError = PatchV1ContentPagesByIdErrors[keyof PatchV1ContentPagesByIdErrors];
+
+export type PatchV1ContentPagesByIdResponses = {
+    /**
+     * Default Response
+     */
+    200: {
+        success: true;
+        data: WatchedPage;
+    };
+};
+
+export type PatchV1ContentPagesByIdResponse = PatchV1ContentPagesByIdResponses[keyof PatchV1ContentPagesByIdResponses];
+
+export type PostV1ContentPagesByIdCheckData = {
+    body?: never;
+    path: {
+        id: string;
+    };
+    query?: never;
+    url: '/v1/content/pages/{id}/check';
+};
+
+export type PostV1ContentPagesByIdCheckErrors = {
+    /**
+     * Default Response
+     */
+    400: {
+        success: false;
+        message: string;
+    };
+    /**
+     * Default Response
+     */
+    401: {
+        success: false;
+        message: string;
+    };
+    /**
+     * Default Response
+     */
+    402: {
+        success: false;
+        message: string;
+    };
+    /**
+     * Default Response
+     */
+    403: {
+        success: false;
+        message: string;
+    };
+    /**
+     * Default Response
+     */
+    404: {
+        success: false;
+        message: string;
+    };
+    /**
+     * Default Response
+     */
+    409: {
+        success: false;
+        message: string;
+    };
+};
+
+export type PostV1ContentPagesByIdCheckError = PostV1ContentPagesByIdCheckErrors[keyof PostV1ContentPagesByIdCheckErrors];
+
+export type PostV1ContentPagesByIdCheckResponses = {
+    /**
+     * Default Response
+     */
+    202: {
+        success: true;
+        data: ContentJob;
+    };
+};
+
+export type PostV1ContentPagesByIdCheckResponse = PostV1ContentPagesByIdCheckResponses[keyof PostV1ContentPagesByIdCheckResponses];
+
+export type PostV1ContentChangesByIdUndoData = {
+    body?: never;
+    path: {
+        id: string;
+    };
+    query?: never;
+    url: '/v1/content/changes/{id}/undo';
+};
+
+export type PostV1ContentChangesByIdUndoErrors = {
+    /**
+     * Default Response
+     */
+    400: {
+        success: false;
+        message: string;
+    };
+    /**
+     * Default Response
+     */
+    401: {
+        success: false;
+        message: string;
+    };
+    /**
+     * Default Response
+     */
+    402: {
+        success: false;
+        message: string;
+    };
+    /**
+     * Default Response
+     */
+    403: {
+        success: false;
+        message: string;
+    };
+    /**
+     * Default Response
+     */
+    404: {
+        success: false;
+        message: string;
+    };
+    /**
+     * Default Response
+     */
+    409: {
+        success: false;
+        message: string;
+    };
+};
+
+export type PostV1ContentChangesByIdUndoError = PostV1ContentChangesByIdUndoErrors[keyof PostV1ContentChangesByIdUndoErrors];
+
+export type PostV1ContentChangesByIdUndoResponses = {
+    /**
+     * Default Response
+     */
+    200: {
+        success: true;
+        data: {
+            note: string;
+        };
+    };
+};
+
+export type PostV1ContentChangesByIdUndoResponse = PostV1ContentChangesByIdUndoResponses[keyof PostV1ContentChangesByIdUndoResponses];

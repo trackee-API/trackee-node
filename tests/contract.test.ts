@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, expectTypeOf, it } from 'vitest';
 import { normalizeSpec } from '../scripts/normalize-spec';
-import { VERSION, type GetV1BrandsByIdResponse, type GetV1ScansByIdResponse } from '../src/index';
+import { VERSION, type GetV1BrandsByIdResponse, type PostV1ReportsData } from '../src/index';
 
 describe('contract generation', () => {
   it('normalizes nullable schemas without mutating the API export', () => {
@@ -15,9 +15,7 @@ describe('contract generation', () => {
   });
   it('keeps nullable response fields strongly typed', () => {
     expectTypeOf<GetV1BrandsByIdResponse['data']['domain']>().toEqualTypeOf<string | null>();
-    expectTypeOf<GetV1ScansByIdResponse['data']['results'][number]['position']>().toEqualTypeOf<
-      number | null | undefined
-    >();
+    expectTypeOf<PostV1ReportsData['body']['schedule']>().toEqualTypeOf<'daily' | 'weekly' | null>();
   });
   it('keeps the user agent version aligned with the package', () => {
     const pkg = JSON.parse(readFileSync(new URL('../package.json', import.meta.url), 'utf8'));

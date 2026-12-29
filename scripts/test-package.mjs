@@ -32,7 +32,11 @@ try {
   }
   const client = new Trackee(options);
   await assert.rejects(
-    client.scans.create({ body: { brand: 'Acme', prompts: ['Best CRM?'] } }),
+    client.reports.run({
+      path: { id: 'report' },
+      query: { brandId: 'acme' },
+      body: { revision: 1, requestKey: crypto.randomUUID() },
+    }),
     PaymentRequiredError,
   );
   console.log('ESM and CommonJS package exports passed local HTTP smoke tests.');

@@ -1,20 +1,13 @@
 import Trackee from '../src/index';
 
-// Set TRACKEE_API_KEY before running this example. Creating scans consumes credits.
+// Free reads only. Set TRACKEE_API_KEY and TRACKEE_BRAND_ID before running.
 const client = new Trackee();
-const { data: brands } = await client.brands.list();
-console.log(brands.data);
-
-const { data: scan } = await client.scans.create({
-  body: {
-    brand: 'Acme',
-    domain: 'acme.com',
-    prompts: ['What are the best project management tools?'],
-    engines: ['chatgpt'],
-  },
-});
-console.log('Scan:', scan.data.id, 'Credits charged:', scan.credits.charged);
-
-// The API returns immediately. Call this later to inspect progress and results.
-const { data: progress } = await client.scans.get({ path: { id: scan.data.id } });
-console.log(progress.data.done, progress.data.results);
+const brandId = process.env['TRACKEE_BRAND_ID'];
+if (!brandId) throw new Error('Set TRACKEE_BRAND_ID to a saved brand ID.');
+const query = { brandId };
+const { data: reports } = await client.reports.list({ query });
+console.log(reports.data);
+const { data: overview } = await client.reports.overview({ query });
+console.log(overview.data.selected?.alerts ?? 'No published report yet');
+const { data: history } = await client.prompts.history({ query: { ...query, includeUnanswered: true } });
+console.log(history.data);
