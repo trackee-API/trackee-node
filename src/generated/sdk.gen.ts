@@ -1443,7 +1443,7 @@ export class Pages extends HeyApiClient {
     /**
      * Watch a page
      *
-     * Free. Scheduled AI checks cost 7 credits per question each time.
+     * Free. Scheduled AI checks cost 6 credits per question each time.
      */
     public watch<ThrowOnError extends boolean = true>(options: Options<PostV1ContentPagesData, ThrowOnError>): RequestResult<PostV1ContentPagesResponses, PostV1ContentPagesErrors, ThrowOnError> {
         return (options.client ?? this.client).post<PostV1ContentPagesResponses, PostV1ContentPagesErrors, ThrowOnError>({
@@ -1503,7 +1503,7 @@ export class Pages extends HeyApiClient {
     /**
      * Check AI citations
      *
-     * Asks AI assistants the questions of the page and sees if they link to it. Costs 7 credits per question. Runs in the background and answers 202 at once. Credits are charged only when the work succeeds.
+     * Asks AI assistants the questions of the page and sees if they link to it. Costs 6 credits per question. Runs in the background and answers 202 at once. Credits are charged only when the work succeeds.
      */
     public checkCitations<ThrowOnError extends boolean = true>(options: Options<PostV1ContentPagesByIdCheckData, ThrowOnError>): RequestResult<PostV1ContentPagesByIdCheckResponses, PostV1ContentPagesByIdCheckErrors, ThrowOnError> {
         return (options.client ?? this.client).post<PostV1ContentPagesByIdCheckResponses, PostV1ContentPagesByIdCheckErrors, ThrowOnError>({
